@@ -655,6 +655,20 @@ select.b-input option {
     transform: none;
   }
 }
+/* Titoli e CTA above the fold: visibili subito (LCP e conversione),
+   solo un leggero movimento senza partire da opacity 0. */
+h1.b-rise,
+.b-cta-row.b-rise {
+  opacity: 1;
+  transform: translate3d(0, 10px, 0);
+  animation: b-shift 0.6s var(--b-ease) forwards;
+  animation-delay: 0s !important;
+}
+@keyframes b-shift {
+  to {
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
