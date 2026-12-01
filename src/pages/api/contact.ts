@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { renderAdminEmail } from '../../emails/adminNotification';
 import { renderCustomerReplyEmail } from '../../emails/customerReply';
 import { checkSubmission, logBlocked } from '../../lib/spamGuard';
+import { runLeadPipeline } from '../../lib/leadPipeline';
 
 export const prerender = false;
 
@@ -60,6 +61,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const interventiMensili = pick(data, 'interventi_mensili');
     const strumentiAttuali = pick(data, 'strumenti_attuali');
     const esigenza = pick(data, 'esigenza');
+    const budget = pick(data, 'budget');
+    const tempi = pick(data, 'tempi');
     const landingPage = pick(data, 'landing_page');
     const referrer = pick(data, 'referrer');
     const utmSource = pick(data, 'utm_source');
@@ -137,12 +140,18 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
     const siteUrl = 'https://bitora.it';
 
+    // Budget e tempi del form contatti: prima venivano scartati
+    const messaggioAdmin = [
+      messaggio,
+      budget || tempi ? `\n—\nBudget: ${budget || 'n/d'}\nTempi: ${tempi || 'n/d'}` : '',
+    ].join('');
+
     const adminHtml = renderAdminEmail({
       nome,
       email,
       telefono,
       argomento: argomentoClean,
-      messaggio,
+      messaggio: messaggioAdmin,
       siteUrl,
       ip: typeof ip === 'string' ? ip : String(ip),
       formType,
@@ -171,6 +180,36 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       siteUrl,
     });
 
+    // DB + Telegram + AI Caller in parallelo alle email: il lead non si perde
+    // anche se Resend fallisce.
+    const pipeline = runLeadPipeline({
+      name: nome,
+      email,
+      phone: telefono,
+      company: azienda,
+      message: messaggio,
+      cta: formType === 'demo' ? 'demo_form' : 'contact_form',
+      topic: argomentoClean,
+      answers: {
+        budget,
+        tempi,
+        ruolo,
+        tecnici,
+        interventi_mensili: interventiMensili,
+        strumenti_attuali: strumentiAttuali,
+        esigenza,
+      },
+      landingPage,
+      referrer,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+      utmTerm,
+      gclid,
+      fbclid,
+    });
+
     const [adminResult, customerResult] = await Promise.all([
       resend.emails.send({
         from: mailFrom,
@@ -194,6 +233,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       }),
     ]);
 
+    await pipeline;
     if (adminResult.error) throw adminResult.error;
     if (customerResult.error) console.error('Errore conferma cliente:', customerResult.error);
 
