@@ -27,10 +27,10 @@
     "test:unit": "tsx --test src/lib/editorial/editorial.test.ts src/lib/spamGuard.test.ts"
   },
   "dependencies": {
-    "@astrojs/node": "^9.5.5",
+    "@astrojs/node": "^11.1.14",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
-    "astro": "^5.16.0",
+    "astro": "^7.4.13",
     "dotenv": "^17.4.2",
     "pg": "^8.23.0",
     "prisma": "^7.10.0",
@@ -40,10 +40,9 @@
     "resend": "^6.12.3"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.5",
-    "@astrojs/react": "^5.0.1",
-    "@astrojs/sitemap": "^3.6.0",
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/unbounded": "^5.3.0",
     "@fontsource/geist-mono": "^5.3.0",
@@ -52,6 +51,8 @@
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "astro-eslint-parser": "^1.2.2",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
     "eslint": "^8.57.0",
     "eslint-plugin-astro": "^0.31.4",
     "lightningcss": "^1.30.1",

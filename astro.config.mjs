@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import node from '@astrojs/node';
@@ -28,10 +27,21 @@ const SITEMAP_EXCLUDE = new Set([
 ]);
 
 // https://astro.build/config
+// Sostituisce @astrojs/tailwind (non compatibile con Astro 7): inietta le basi
+// Tailwind in ogni pagina, compilate da PostCSS (postcss.config.cjs).
+const tailwindBase = {
+  name: 'bitora-tailwind-base',
+  hooks: {
+    'astro:config:setup': ({ injectScript }) => {
+      injectScript('page-ssr', "import '/src/styles/tailwind.css';");
+    },
+  },
+};
+
 export default defineConfig({
   adapter: node({ mode: 'standalone' }),
   integrations: [
-    tailwind(),
+    tailwindBase,
     sitemap({
       filter: page => {
         if (SITEMAP_EXCLUDE.has(page)) return false;
