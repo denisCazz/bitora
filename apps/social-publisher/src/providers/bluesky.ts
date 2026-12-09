@@ -126,6 +126,7 @@ export const bluesky: Provider = {
   auth: 'password',
   maxChars: MAX_GRAPHEMES,
   requiresImage: false,
+  supportsVideo: false,
   notes:
     'Login con handle (es. nome.bsky.social) e password. Meglio una App Password: funziona uguale ed è revocabile.',
 
@@ -137,6 +138,7 @@ export const bluesky: Provider = {
   async publish(creds, post: PostInput) {
     const text = post.text.trim();
     if (!text) throw new ProviderError('Testo vuoto');
+    if (post.videoUrl) throw new ProviderError('Bluesky: i video non sono ancora supportati');
     if (graphemeLength(text) > MAX_GRAPHEMES) {
       throw new ProviderError(`Bluesky: massimo ${MAX_GRAPHEMES} caratteri`);
     }

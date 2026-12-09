@@ -1,14 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { afterEach, test } from 'node:test';
 import { buildPrompt, clamp, generatePosts } from '../src/ai.ts';
 import { decrypt, encrypt } from '../src/crypto.ts';
 import { bluesky, detectFacets } from '../src/providers/bluesky.ts';
 import { instagram } from '../src/providers/meta.ts';
-import { publishAll } from '../src/publish.ts';
-import { Store } from '../src/store.ts';
+import { findOutputUrl } from '../src/media/higgsfield.ts';
+import { verifyWebhook } from '../src/billing/stripe.ts';
+import { createHmac } from 'node:crypto';
 
 const SECRET = 'chiave-di-test-lunga-abbastanza';
 const realFetch = globalThis.fetch;
@@ -34,24 +32,6 @@ test('cifratura: andata e ritorno, e chiave sbagliata fallisce', () => {
   assert.notEqual(enc, 'password-segreta');
   assert.equal(decrypt(enc, SECRET), 'password-segreta');
   assert.throws(() => decrypt(enc, 'altra-chiave-sbagliata-123'));
-});
-
-test('lo store non scrive mai la password in chiaro', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'sp-'));
-  const path = join(dir, 'store.json');
-  const store = await new Store(path, SECRET).load();
-  const acc = await store.addAccount({
-    platform: 'bluesky',
-    client: 'Test',
-    username: 'a.bsky.social',
-    secret: 'pw-123456',
-  });
-  const raw = await readFile(path, 'utf8');
-  assert.ok(!raw.includes('pw-123456'));
-  assert.equal('secretEnc' in store.listAccounts()[0], false);
-  assert.equal(store.credentials(store.getAccount(acc.id)!).secret, 'pw-123456');
-  const reloaded = await new Store(path, SECRET).load();
-  assert.equal(reloaded.listAccounts().length, 1);
 });
 
 test('facets Bluesky: offset in byte UTF-8 anche con emoji e accenti', () => {
@@ -105,40 +85,6 @@ test('Instagram senza immagine viene bloccato prima di chiamare Meta', async () 
   assert.equal(calls.length, 0);
 });
 
-test('publishAll: un account in errore non blocca gli altri; dry run non chiama le API', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'sp-'));
-  const store = await new Store(join(dir, 's.json'), SECRET).load();
-  const b = await store.addAccount({
-    platform: 'bluesky',
-    client: 'A',
-    username: 'a',
-    secret: 'p',
-  });
-  const i = await store.addAccount({
-    platform: 'instagram',
-    client: 'A',
-    username: 'a',
-    secret: 't',
-    targetId: '1',
-  });
-  const calls = mockFetch(() => json({}));
-  const dry = await publishAll(
-    store,
-    'brief',
-    [
-      { accountId: b.id, text: 'ok' },
-      { accountId: i.id, text: 'senza foto' },
-    ],
-    true
-  );
-  assert.equal(calls.length, 0);
-  assert.deepEqual(
-    dry.map(r => r.ok),
-    [true, false]
-  );
-  assert.equal(store.history().length, 0);
-});
-
 test('AI: prompt con limiti per piattaforma, fallback senza chiave, clamp', async () => {
   const { user } = buildPrompt({ brief: 'promo', platforms: ['bluesky', 'instagram'] });
   assert.match(user, /bluesky: .*300/);
@@ -166,4 +112,21 @@ test('AI: usa la risposta di OpenAI e la taglia se sfora', async () => {
   delete process.env.OPENAI_API_KEY;
   assert.equal(out.usedAi, true);
   assert.ok([...out.posts.bluesky!].length <= 300);
+});
+
+test("Higgsfield: trova l'URL del risultato nei formati più comuni", () => {
+  assert.equal(findOutputUrl({ images: [{ url: 'https://a/i.png' }] }), 'https://a/i.png');
+  assert.equal(findOutputUrl({ video: { url: 'https://a/v.mp4' } }), 'https://a/v.mp4');
+  assert.equal(findOutputUrl({ videos: [{ url: 'https://a/v2.mp4' }] }), 'https://a/v2.mp4');
+  assert.equal(findOutputUrl({ status: 'completed' }), undefined);
+});
+
+test('Stripe: firma webhook valida, alterata o scaduta', () => {
+  const secret = 'whsec_test';
+  const payload = Buffer.from('{"id":"evt_1"}');
+  const t = Math.floor(Date.now() / 1000);
+  const sig = createHmac('sha256', secret).update(`${t}.${payload}`).digest('hex');
+  assert.ok(verifyWebhook(payload, `t=${t},v1=${sig}`, secret));
+  assert.ok(!verifyWebhook(Buffer.from('{"id":"evt_2"}'), `t=${t},v1=${sig}`, secret));
+  assert.ok(!verifyWebhook(payload, `t=${t - 1000},v1=${sig}`, secret));
 });

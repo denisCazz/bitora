@@ -1,90 +1,138 @@
-# Social Publisher (prototipo)
+# Bitora Social
 
-Il cliente (o Bitora per lui) collega i suoi account social, scrive un brief,
-l'AI prepara un post adatto a ogni piattaforma, si controlla e si pubblica.
+Web app per piccole attività: si collegano i social, si scrive un'idea, l'AI prepara un
+post per ogni piattaforma (con foto, video o voce se serve), si controlla e si pubblica.
+Abbonamento mensile con Stripe e pannello admin per Bitora.
 
-Prima versione: **prendiamo account e password e facciamo noi il login sulle API
-che pubblicano**. Qui sotto il punto su quanto regge questa idea.
+## Cosa c'è
 
-## Funziona con utente e password?
+| Area        | Cosa fa                                                                                                                                                                                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Crea**    | Scegli gli account toccando gli avatar, scrivi l'idea, "Scrivi i post". Le anteprime sono modificabili, con il conteggio dei caratteri di ogni social. "Controlla senza pubblicare" segnala i problemi prima, "Pubblica" chiede conferma.                                                              |
+| **Account** | "Continua con Facebook" importa Pagine e Instagram Business in un colpo solo. "Continua con LinkedIn" collega il profilo. Bluesky usa una App Password. Le credenziali sono cifrate (AES-256-GCM) e non tornano mai al browser.                                                                        |
+| **Studio**  | Immagini e video con Higgsfield, voce con ElevenLabs. I lavori lunghi vanno in coda e la pagina si aggiorna da sola. "Usa" allega il file al prossimo post.                                                                                                                                            |
+| **Storico** | Ogni pubblicazione con il link ai post, anche quelle fatte da Bitora per conto del cliente.                                                                                                                                                                                                            |
+| **Piano**   | Consumi del mese con barre, cambio piano tramite Stripe Checkout, fatture tramite il portale clienti Stripe.                                                                                                                                                                                           |
+| **Admin**   | Numeri (utenti, incasso mensile, abbonati, regali). Lista utenti con ricerca. Per ogni utente: entra come lui (impersonazione), regala mesi di un piano, sconto Stripe, chiudi abbonamento, azzera consumi, nuova password, rendi admin, sospendi, elimina. Ogni azione finisce nel registro attività. |
 
-| Piattaforma           | Utente + password via API | Cosa serve davvero                                           | Stato nel prototipo                             |
-| --------------------- | ------------------------- | ------------------------------------------------------------ | ----------------------------------------------- |
-| **Bluesky**           | ✅ Sì, ufficialmente      | Handle + password (meglio una App Password)                  | Login, testo, link/hashtag cliccabili, immagine |
-| **Facebook (Pagina)** | ❌ No                     | Page Access Token OAuth + ID pagina                          | Testo e foto, col token incollato a mano        |
-| **Instagram**         | ❌ No                     | Account Business/Creator collegato a una Pagina + token Meta | Foto + didascalia, col token incollato a mano   |
-| **LinkedIn**          | ❌ No                     | Token OAuth (`w_member_social` / `w_organization_social`)    | Solo testo, col token incollato a mano          |
+### Piani (`src/plans.ts`)
 
-In breve: **con la password funziona solo Bluesky.** Meta (Facebook, Instagram) e
-LinkedIn non hanno nessuna API che accetti la password: le loro API pubbliche vogliono
-un token che il cliente ci concede con il pulsante "Continua con Facebook / LinkedIn"
-(OAuth). L'unico modo di usare la password lì è fingersi l'app ufficiale o un browser
-(librerie non ufficiali o automazione con Playwright), e non l'ho fatto apposta:
+|                  | Prova | Bottega   | Pro       | Agenzia    |
+| ---------------- | ----- | --------- | --------- | ---------- |
+| Prezzo           | 0 €   | 19 €/mese | 49 €/mese | 129 €/mese |
+| Account social   | 2     | 5         | 15        | 60         |
+| Post al mese     | 10    | 60        | 300       | illimitati |
+| Testi AI         | 20    | 200       | 1.000     | illimitati |
+| Immagini AI      | 3     | 40        | 200       | 800        |
+| Video AI         | –     | –         | 20        | 80         |
+| Voce (caratteri) | –     | 5.000     | 30.000    | 120.000    |
 
-- è vietato dai termini di servizio, e chi rischia il ban è **l'account del cliente**;
-- Instagram e Facebook bloccano spesso i login da IP di server (verifica via SMS/email,
-  "abbiamo rilevato un accesso sospetto"), quindi si rompe proprio quando serve;
-- con la 2FA attiva il login non si completa senza il cliente;
-- tenere le password vere dei clienti ci rende responsabili di dati molto sensibili (GDPR).
+Prezzi e limiti sono una proposta: si cambiano in `src/plans.ts`. Il prezzo che si paga
+davvero è quello del Price su Stripe. I limiti vengono controllati **prima** di chiamare
+le API a pagamento, così un cliente non può farci spendere oltre il suo piano.
 
-Il prototipo quindi ha già la forma giusta per tutte e due le strade: ogni piattaforma
-dichiara se vuole `password` o `token`, e l'interfaccia chiede il dato corretto.
-Per passare a OAuth vero manca solo la pagina "Collega account" che ottiene il token
-al posto del campo da incollare (serve registrare un'app su Meta for Developers, con
-App Review per `pages_manage_posts` e `instagram_content_publish`, e su LinkedIn).
+Il piano che vale per un utente si decide così: prima un regalo attivo deciso dall'admin,
+poi un abbonamento Stripe attivo, altrimenti Prova. Gli admin non hanno limiti.
 
-## Come provarlo
+### Impersonazione
 
-Serve Node 22.18 o più recente (esegue TypeScript senza build) e nessuna dipendenza.
+L'admin apre un utente e clicca "Entra come…": vede e fa tutto come lui, con una
+barra gialla in alto e "Torna admin". Mentre impersona non può usare il pannello admin.
+Inizio, fine e ogni pubblicazione restano registrati a nome dell'admin.
+
+## Avvio in locale
+
+Serve Node 22.18 o più recente. Non ci sono dipendenze: TypeScript gira direttamente,
+il database è SQLite integrato in Node.
 
 ```bash
 cd apps/social-publisher
-cp .env.example .env    # imposta APP_TOKEN, SECRET_KEY, eventualmente OPENAI_API_KEY
+cp .env.example .env     # imposta almeno APP_URL=http://127.0.0.1:4400, SECRET_KEY, ADMIN_EMAILS
 set -a; . ./.env; set +a
-npm start               # http://127.0.0.1:4400
+npm start                # http://127.0.0.1:4400, registrati con l'email admin
+npm test                 # 19 test, tutti i servizi esterni simulati
 ```
 
-Prova veloce da terminale, senza interfaccia (il segreto passa da variabile, non resta
-nella history):
+Ogni integrazione si accende quando trova le sue variabili. Se mancano, l'interfaccia
+lo dice ("non ancora attiva") invece di dare errori.
 
-```bash
-SOCIAL_SECRET='xxxx-xxxx-xxxx-xxxx' npm run cli -- verify bluesky nome.bsky.social
-SOCIAL_SECRET='xxxx-xxxx-xxxx-xxxx' npm run cli -- post bluesky nome.bsky.social "Primo post dal prototipo"
-OPENAI_API_KEY=sk-... npm run cli -- generate bluesky,instagram "serata pizza venerdì"
-```
+## Configurare le integrazioni
 
-Senza `OPENAI_API_KEY` l'app funziona lo stesso: il brief diventa il testo del post.
+**Meta (Facebook + Instagram)**: su developers.facebook.com crea un'app di tipo Business
+e aggiungi il prodotto "Facebook Login for Business". Come redirect URI metti
+`{APP_URL}/oauth/meta/callback`. Permessi: `pages_show_list`, `pages_read_engagement`,
+`pages_manage_posts`, `business_management`, `instagram_basic`, `instagram_content_publish`.
+Finché l'app è in sviluppo funziona solo con gli account aggiunti come tester. Per i
+clienti serve la **App Review** di Meta (video dimostrativo + verifica dell'azienda),
+che richiede di solito da qualche giorno a qualche settimana.
 
-## Cosa fa
+**LinkedIn**: su linkedin.com/developers crea un'app collegata alla Pagina Bitora e
+aggiungi i prodotti "Sign In with LinkedIn using OpenID Connect" e "Share on LinkedIn".
+Come redirect URI metti `{APP_URL}/oauth/linkedin/callback`. I token durano 60 giorni,
+poi l'account risulta "Da ricollegare". Per pubblicare sulle **pagine aziendali** serve
+la Community Management API, che LinkedIn approva su richiesta: a quel punto si aggiungono
+gli scope in `LINKEDIN_SCOPES`.
 
-- **Account**: al salvataggio prova subito il login; se non entra, non lo salva.
-  Password e token sono cifrati su disco (AES-256-GCM, chiave `SECRET_KEY`) e non
-  tornano mai al browser. Pulsante "Verifica" per ricontrollare un account.
-- **AI**: un brief → un post per piattaforma, con stile e limite di caratteri di ognuna
-  (Bluesky 300, Instagram 2.200, …). Non inventa prezzi o date. Se sfora, il testo viene
-  tagliato su una parola intera.
-- **Pubblica**: testi modificabili prima di pubblicare, "Prova senza pubblicare" per
-  controllare limiti e immagini obbligatorie, ogni account va per conto suo (un errore
-  su uno non blocca gli altri), storico con link ai post.
+**Stripe**:
+
+1. Crea tre prodotti con un Price mensile ricorrente e copia i `price_...` in `STRIPE_PRICE_*`.
+2. Crea un webhook verso `{APP_URL}/webhooks/stripe` con gli eventi
+   `checkout.session.completed`, `customer.subscription.created`,
+   `customer.subscription.updated` e `customer.subscription.deleted`. Copia il signing
+   secret in `STRIPE_WEBHOOK_SECRET`.
+3. Attiva il Customer Portal, permettendo cambio piano, disdetta e fatture.
+
+Gli sconti dell'admin creano un coupon e lo applicano all'abbonamento. I regali invece
+non passano da Stripe: il piano vale fino alla data scelta, senza addebiti.
+
+**Higgsfield**: chiave API dalla console nel formato `KEY_ID:KEY_SECRET`. Per le
+immagini il modello predefinito è `bytedance/seedream/v4/text-to-image`, quello
+dell'esempio ufficiale. Per i video va messo in `HIGGSFIELD_VIDEO_MODEL` l'id del
+modello image-to-video scelto dalla console: non sono riuscito a verificarne uno dalla
+documentazione, quindi senza questa variabile i video restano spenti.
+
+**ElevenLabs**: `ELEVENLABS_API_KEY` più una voce predefinita (`ELEVENLABS_VOICE_ID`).
+L'utente può scegliere tra tutte le voci del tuo account. Gli mp3 vengono salvati in
+`MEDIA_DIR` con un nome casuale e serviti da `/media/...`.
+
+## Sicurezza
+
+- Password utenti con scrypt. Sessioni con cookie HttpOnly e SameSite=Lax (Secure in
+  https), salvate nel database solo come hash. Massimo 8 tentativi di login sbagliati
+  ogni 15 minuti.
+- Contro il CSRF: le API accettano scritture solo in JSON e dalla propria origine.
+  Ogni collegamento OAuth ha uno `state` monouso legato all'utente.
+- Webhook Stripe verificati con la firma HMAC e la tolleranza di tempo; ogni evento è
+  elaborato una volta sola.
+- Pagine servite con una Content Security Policy senza script inline.
+- Token social cifrati con `SECRET_KEY`.
 
 ## Struttura
 
 ```
-src/server.ts          API + interfaccia (node:http, protetta da APP_TOKEN)
-src/ai.ts              prompt e chiamata OpenAI
-src/publish.ts         pubblicazione in parallelo con controlli
-src/store.ts           account e storico su file JSON, segreti cifrati
-src/crypto.ts          AES-256-GCM
-src/providers/         bluesky.ts, meta.ts (facebook + instagram), linkedin.ts
-src/cli.ts             prove da terminale
-public/index.html      interfaccia
-test/core.test.ts      npm test
+src/server.ts            HTTP, file statici, CSP, CSRF
+src/config.ts            variabili d'ambiente e integrazioni attive
+src/db.ts                SQLite (node:sqlite) e schema
+src/auth.ts              utenti, password, sessioni, impersonazione, registro
+src/plans.ts             piani, limiti, consumi
+src/accounts.ts          account social con segreti cifrati
+src/billing/stripe.ts    checkout, portale, webhook, sconti
+src/oauth/               Meta, LinkedIn, state CSRF
+src/media/               Higgsfield, ElevenLabs, libreria file
+src/providers/           pubblicazione: Bluesky, Facebook, Instagram, LinkedIn
+src/routes/              auth, app, connect (OAuth + billing), admin
+public/                  interfaccia (index.html, app.css, app.js, font)
+test/                    unit + integrazione dell'intera API
 ```
 
-## Limiti noti del prototipo
+## Limiti noti
 
-- Dati su file JSON: per più utenti/clienti va spostato su PostgreSQL (stesso DB del sito).
+- Le chiamate vere a Meta, LinkedIn, Stripe, Higgsfield ed ElevenLabs sono provate solo
+  contro servizi simulati: da questo ambiente quei siti non sono raggiungibili. Il primo
+  giro con le chiavi vere va fatto in staging.
+- Il contratto di Higgsfield è ricavato dal loro SDK ufficiale, perché la documentazione
+  non era leggibile da qui.
 - Niente programmazione a orario: si pubblica subito.
-- Un solo token di accesso all'interfaccia, pensato per uso interno Bitora.
-- Le chiamate reali a Bluesky, Meta e LinkedIn sono state provate solo con server
-  simulati: vanno verificate con un account vero.
+- Bluesky e LinkedIn pubblicano solo testo e immagini (LinkedIn solo testo). I video
+  vanno su Instagram (Reel) e Facebook.
+- Instagram vuole file con un URL pubblico https: in produzione `APP_URL` deve essere https.

@@ -52,6 +52,7 @@ export const facebook: Provider = {
   auth: 'token',
   maxChars: 63_206,
   requiresImage: false,
+  supportsVideo: true,
   notes:
     "Meta non permette il login con password via API. Serve un Page Access Token (OAuth) e l'ID della pagina.",
 
@@ -63,6 +64,15 @@ export const facebook: Provider = {
 
   async publish(creds, post) {
     const { token, id } = need(creds, 'ID pagina');
+    if (post.videoUrl) {
+      const out = await graph<{ id: string }>(
+        `${id}/videos`,
+        token,
+        { file_url: post.videoUrl, description: post.text },
+        'POST'
+      );
+      return { ok: true, id: out.id, url: `https://www.facebook.com/${out.id}` };
+    }
     if (post.imageUrl) {
       const out = await graph<{ id: string; post_id?: string }>(
         `${id}/photos`,
@@ -80,13 +90,13 @@ export const facebook: Provider = {
 
 async function waitContainer(containerId: string, token: string) {
   // I video/immagini grandi vengono elaborati in modo asincrono prima del publish.
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 40; i++) {
     const s = await graph<{ status_code?: string }>(containerId, token, { fields: 'status_code' });
     if (!s.status_code || s.status_code === 'FINISHED') return;
     if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') {
       throw new ProviderError(`Instagram: elaborazione media fallita (${s.status_code})`);
     }
-    await new Promise(r => setTimeout(r, 1500));
+    await new Promise(r => setTimeout(r, 3000));
   }
   throw new ProviderError('Instagram: elaborazione media troppo lenta, riprova');
 }
@@ -97,6 +107,7 @@ export const instagram: Provider = {
   auth: 'token',
   maxChars: 2_200,
   requiresImage: true,
+  supportsVideo: true,
   notes:
     "Solo account Business/Creator collegati a una Pagina Facebook. Serve il token Meta e l'ID utente Instagram; ogni post richiede un'immagine con URL pubblico.",
 
@@ -122,9 +133,9 @@ export const instagram: Provider = {
       { creation_id: container.id },
       'POST'
     );
-    const media = await graph<{ permalink?: string }>(out.id, token, { fields: 'permalink' }).catch(
+    const info = await graph<{ permalink?: string }>(out.id, token, { fields: 'permalink' }).catch(
       () => ({ permalink: undefined })
     );
-    return { ok: true, id: out.id, url: media.permalink };
+    return { ok: true, id: out.id, url: info.permalink };
   },
 };

@@ -17,6 +17,8 @@ export interface PostInput {
   /** URL pubblico di un'immagine da allegare (obbligatorio per Instagram). */
   imageUrl?: string;
   imageAlt?: string;
+  /** URL pubblico di un video (Reel Instagram, video Facebook). */
+  videoUrl?: string;
 }
 
 export interface LoginResult {
@@ -37,6 +39,7 @@ export interface Provider {
   auth: 'password' | 'token' | 'unsupported';
   maxChars: number;
   requiresImage: boolean;
+  supportsVideo: boolean;
   /** Spiegazione mostrata in UI: cosa inserire e perché. */
   notes: string;
   verify(creds: Credentials): Promise<LoginResult>;

@@ -10,6 +10,8 @@ export interface GenerateInput {
 
 export interface GenerateOutput {
   posts: Partial<Record<Platform, string>>;
+  /** Descrizione in inglese per generare un'immagine coerente col post. */
+  imagePrompt: string;
   usedAi: boolean;
 }
 
@@ -28,7 +30,7 @@ export function buildPrompt(input: GenerateInput): { system: string; user: strin
   const system = [
     'Sei il social media manager di piccole attività italiane.',
     'Scrivi in italiano naturale, senza inventare prezzi, date, promozioni o dati non presenti nel brief.',
-    'Rispondi solo con JSON: {"posts": {"<piattaforma>": "<testo>"}}.',
+    'Rispondi solo con JSON: {"posts": {"<piattaforma>": "<testo>"}, "imagePrompt": "<descrizione in inglese di una foto realistica per il post, senza testo scritto nell\'immagine>"}.',
   ].join(' ');
   const user = [
     input.business ? `Attività: ${input.business}` : '',
@@ -58,7 +60,7 @@ export async function generatePosts(input: GenerateInput): Promise<GenerateOutpu
     const posts = Object.fromEntries(
       platforms.map(p => [p, clamp(input.brief, providers[p].maxChars)])
     );
-    return { posts, usedAi: false };
+    return { posts, imagePrompt: input.brief, usedAi: false };
   }
 
   const { system, user } = buildPrompt(input);
@@ -77,7 +79,7 @@ export async function generatePosts(input: GenerateInput): Promise<GenerateOutpu
   });
   if (!res.ok) throw new Error(`OpenAI ${res.status}: ${(await res.text()).slice(0, 300)}`);
   const payload = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  let parsed: { posts?: Record<string, unknown> };
+  let parsed: { posts?: Record<string, unknown>; imagePrompt?: unknown };
   try {
     parsed = JSON.parse(payload.choices?.[0]?.message?.content ?? '{}');
   } catch {
@@ -91,5 +93,9 @@ export async function generatePosts(input: GenerateInput): Promise<GenerateOutpu
       providers[p].maxChars
     );
   }
-  return { posts, usedAi: true };
+  const imagePrompt =
+    typeof parsed.imagePrompt === 'string' && parsed.imagePrompt.trim()
+      ? parsed.imagePrompt.trim()
+      : input.brief;
+  return { posts, imagePrompt, usedAi: true };
 }

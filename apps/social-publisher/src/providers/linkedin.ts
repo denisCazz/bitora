@@ -39,6 +39,7 @@ export const linkedin: Provider = {
   auth: 'token',
   maxChars: 3_000,
   requiresImage: false,
+  supportsVideo: false,
   notes:
     "LinkedIn non permette il login con password via API. Serve un token OAuth; per una pagina aziendale indica l'URN (urn:li:organization:123).",
 
@@ -50,8 +51,8 @@ export const linkedin: Provider = {
 
   async publish(creds, post) {
     if (!creds.secret) throw new ProviderError('Access token mancante');
-    if (post.imageUrl)
-      throw new ProviderError('LinkedIn: immagini non ancora supportate nel prototipo');
+    if (post.imageUrl || post.videoUrl)
+      throw new ProviderError('LinkedIn: immagini e video non ancora supportati nel prototipo');
     const a = await author(creds.secret, creds.targetId);
     const res = await netFetch(`${API}/rest/posts`, {
       method: 'POST',

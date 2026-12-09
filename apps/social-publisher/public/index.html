@@ -2,479 +2,183 @@
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <title>Bitora · Pubblica con l'AI</title>
-    <style>
-      :root {
-        --bg: #0f1115;
-        --card: #181b22;
-        --line: #2a2f3a;
-        --text: #e8eaf0;
-        --muted: #9aa3b2;
-        --accent: #6ee7b7;
-        --err: #f87171;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        font:
-          15px/1.5 system-ui,
-          sans-serif;
-        background: var(--bg);
-        color: var(--text);
-      }
-      main {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 24px 16px 64px;
-      }
-      h1 {
-        font-size: 22px;
-        margin: 0 0 4px;
-      }
-      h2 {
-        font-size: 17px;
-        margin: 0 0 12px;
-      }
-      p.lead {
-        color: var(--muted);
-        margin: 0 0 24px;
-      }
-      section {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 18px;
-        margin-bottom: 18px;
-      }
-      label {
-        display: block;
-        font-size: 13px;
-        color: var(--muted);
-        margin: 10px 0 4px;
-      }
-      input,
-      select,
-      textarea {
-        width: 100%;
-        padding: 9px 10px;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background: #0c0e12;
-        color: var(--text);
-        font: inherit;
-      }
-      textarea {
-        min-height: 90px;
-        resize: vertical;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 0 12px;
-      }
-      button {
-        margin-top: 12px;
-        padding: 9px 16px;
-        border-radius: 8px;
-        border: 0;
-        background: var(--accent);
-        color: #06281c;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      button.ghost {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--line);
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: wait;
-      }
-      .note {
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 6px;
-      }
-      .acc {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        padding: 10px 0;
-        border-top: 1px solid var(--line);
-      }
-      .acc:first-child {
-        border-top: 0;
-      }
-      .acc .grow {
-        flex: 1;
-      }
-      .acc button {
-        margin: 0;
-        padding: 6px 10px;
-        font-size: 13px;
-      }
-      .tag {
-        font-size: 12px;
-        padding: 2px 8px;
-        border-radius: 99px;
-        border: 1px solid var(--line);
-        color: var(--muted);
-      }
-      .ok {
-        color: var(--accent);
-      }
-      .bad {
-        color: var(--err);
-      }
-      .draft {
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 12px;
-        margin-top: 12px;
-      }
-      .count {
-        float: right;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .msg {
-        margin-top: 10px;
-        font-size: 14px;
-        white-space: pre-wrap;
-      }
-      a {
-        color: var(--accent);
-      }
-    </style>
+    <meta name="theme-color" content="#0f172a" />
+    <title>Bitora Social</title>
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" type="module"></script>
   </head>
   <body>
-    <main>
-      <h1>Pubblica con l'AI</h1>
-      <p class="lead">
-        Prototipo Bitora: colleghi gli account dei clienti, scrivi un brief, l'AI prepara i post, tu
-        controlli e pubblichi.
-      </p>
-
-      <section id="login" hidden>
-        <h2>Accesso</h2>
-        <label for="token">Token dell'app (APP_TOKEN)</label>
-        <input id="token" type="password" autocomplete="current-password" />
-        <button id="enter">Entra</button>
-        <div class="msg" id="loginMsg"></div>
-      </section>
-
-      <div id="app" hidden>
-        <section>
-          <h2>1 · Account collegati</h2>
-          <div id="accounts"><p class="note">Nessun account.</p></div>
-        </section>
-
-        <section>
-          <h2>Aggiungi account</h2>
-          <div class="row">
-            <div>
-              <label for="platform">Piattaforma</label
-              ><select id="platform"></select>
-            </div>
-            <div>
-              <label for="client">Cliente / attività</label
-              ><input id="client" placeholder="Pizzeria Da Mario" />
-            </div>
-          </div>
-          <p class="note" id="platformNote"></p>
-          <div class="row">
-            <div>
-              <label for="username" id="usernameLabel">Username</label
-              ><input id="username" autocomplete="off" />
-            </div>
-            <div>
-              <label for="secret" id="secretLabel">Password</label
-              ><input id="secret" type="password" autocomplete="new-password" />
-            </div>
-          </div>
-          <div class="row" id="extraRow">
-            <div id="targetWrap">
-              <label for="targetId" id="targetLabel">ID</label
-              ><input id="targetId" autocomplete="off" />
-            </div>
-            <div id="serviceWrap">
-              <label for="serviceUrl">Server (opzionale)</label
-              ><input id="serviceUrl" placeholder="https://bsky.social" />
-            </div>
-          </div>
-          <button id="add">Verifica login e salva</button>
-          <div class="msg" id="addMsg"></div>
-        </section>
-
-        <section>
-          <h2>2 · Brief per l'AI</h2>
-          <div class="row">
-            <div>
-              <label for="business">Attività (contesto)</label
-              ><input id="business" placeholder="Pizzeria a Carmagnola, forno a legna" />
-            </div>
-            <div>
-              <label for="tone">Tono</label><input id="tone" placeholder="amichevole, locale" />
-            </div>
-          </div>
-          <label for="brief">Cosa vuoi comunicare?</label>
-          <textarea
-            id="brief"
-            placeholder="Venerdì sera serata pizza + birra artigianale, prenotazioni al 011..."
-          ></textarea>
-          <button id="generate">Genera i post</button>
-          <div class="msg" id="genMsg"></div>
-        </section>
-
-        <section id="drafts" hidden>
-          <h2>3 · Controlla e pubblica</h2>
-          <div id="draftList"></div>
-          <label for="imageUrl">Immagine (URL https pubblico, obbligatorio per Instagram)</label>
-          <input id="imageUrl" placeholder="https://..." />
-          <button class="ghost" id="dry">Prova senza pubblicare</button>
-          <button id="publish">Pubblica ora</button>
-          <div class="msg" id="pubMsg"></div>
-        </section>
-
-        <section>
-          <h2>Storico</h2>
-          <div id="history"><p class="note">Ancora niente.</p></div>
-        </section>
-      </div>
-    </main>
-    <script>
-      const $ = id => document.getElementById(id);
-      let platforms = [],
-        accounts = [],
-        lastBrief = '';
-      const esc = s =>
-        String(s ?? '').replace(
-          /[&<>"']/g,
-          c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
-        );
-
-      async function api(path, opts = {}) {
-        const res = await fetch(path, {
-          ...opts,
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + sessionStorage.getItem('token'),
-          },
-          body: opts.body ? JSON.stringify(opts.body) : undefined,
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.status === 401) {
-          sessionStorage.removeItem('token');
-          showLogin('Token non valido');
-          throw new Error('401');
-        }
-        if (!res.ok) throw new Error(data.error || 'Errore ' + res.status);
-        return data;
-      }
-
-      async function busy(btn, fn) {
-        btn.disabled = true;
-        try {
-          await fn();
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      function showLogin(msg) {
-        $('login').hidden = false;
-        $('app').hidden = true;
-        $('loginMsg').textContent = msg || '';
-      }
-
-      async function start() {
-        try {
-          platforms = await api('/api/platforms');
-        } catch {
-          return;
-        }
-        $('login').hidden = true;
-        $('app').hidden = false;
-        $('platform').innerHTML = platforms
-          .map(
-            p =>
-              `<option value="${p.platform}">${esc(p.label)}${p.auth === 'password' ? ' — utente e password' : ' — token OAuth'}</option>`
-          )
-          .join('');
-        onPlatform();
-        await Promise.all([loadAccounts(), loadHistory()]);
-      }
-
-      function onPlatform() {
-        const p = platforms.find(x => x.platform === $('platform').value);
-        $('platformNote').textContent = p.notes;
-        const pw = p.auth === 'password';
-        $('usernameLabel').textContent = pw ? 'Handle / email' : 'Nome account (solo etichetta)';
-        $('secretLabel').textContent = pw ? 'Password (meglio App Password)' : 'Access token';
-        $('targetWrap').hidden = p.platform === 'bluesky';
-        $('serviceWrap').hidden = p.platform !== 'bluesky';
-        $('targetLabel').textContent =
-          {
-            facebook: 'ID pagina Facebook',
-            instagram: 'ID account Instagram Business',
-            linkedin: 'URN autore (opzionale)',
-          }[p.platform] || 'ID';
-      }
-
-      async function loadAccounts() {
-        accounts = await api('/api/accounts');
-        $('accounts').innerHTML = accounts.length
-          ? accounts
-              .map(
-                a => `
-    <div class="acc">
-      <input type="checkbox" class="pick" value="${a.id}" style="width:auto" checked />
-      <div class="grow"><strong>${esc(a.client)}</strong> <span class="tag">${esc(a.platform)}</span> ${esc(a.username)}
-        <div class="note ${a.lastCheck?.ok ? 'ok' : 'bad'}">${a.lastCheck ? esc(a.lastCheck.message) + ' · ' + new Date(a.lastCheck.at).toLocaleString('it-IT') : ''}</div></div>
-      <button class="ghost" data-verify="${a.id}">Verifica</button>
-      <button class="ghost" data-del="${a.id}">Rimuovi</button>
-    </div>`
-              )
-              .join('')
-          : '<p class="note">Nessun account.</p>';
-      }
-
-      async function loadHistory() {
-        const h = await api('/api/history');
-        $('history').innerHTML = h.length
-          ? h
-              .slice(0, 20)
-              .map(
-                e => `
-    <div class="draft"><div class="note">${new Date(e.at).toLocaleString('it-IT')} · ${esc(e.brief.slice(0, 80))}</div>
-    ${e.results.map(r => `<div class="${r.ok ? 'ok' : 'bad'}">${esc(r.platform)}: ${r.ok ? (r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">pubblicato</a>` : 'pubblicato') : esc(r.error)}</div>`).join('')}</div>`
-              )
-              .join('')
-          : '<p class="note">Ancora niente.</p>';
-      }
-
-      function renderDrafts(items) {
-        $('drafts').hidden = false;
-        $('draftList').innerHTML = items
-          .map(it => {
-            const a = accounts.find(x => x.id === it.accountId);
-            const p = platforms.find(x => x.platform === it.platform);
-            return `<div class="draft" data-account="${it.accountId}">
-      <label>${esc(a?.client)} · ${esc(p?.label)} <span class="count" data-max="${p?.maxChars}"></span></label>
-      <textarea>${esc(it.text)}</textarea></div>`;
-          })
-          .join('');
-        document.querySelectorAll('#draftList textarea').forEach(t => {
-          t.addEventListener('input', count);
-          count({ target: t });
-        });
-      }
-
-      function count(e) {
-        const t = e.target,
-          c = t.parentElement.querySelector('.count');
-        const n = [...t.value].length,
-          max = +c.dataset.max;
-        c.textContent = n + ' / ' + max;
-        c.className = 'count ' + (n > max ? 'bad' : '');
-      }
-
-      async function doPublish(dryRun) {
-        const items = [...document.querySelectorAll('#draftList .draft')].map(d => ({
-          accountId: d.dataset.account,
-          text: d.querySelector('textarea').value,
-          imageUrl: $('imageUrl').value.trim() || undefined,
-        }));
-        if (!dryRun && !confirm(`Pubblicare davvero ${items.length} post?`)) return;
-        const { results } = await api('/api/publish', {
-          method: 'POST',
-          body: { brief: lastBrief, items, dryRun },
-        });
-        $('pubMsg').innerHTML = results
-          .map(
-            r =>
-              `<div class="${r.ok ? 'ok' : 'bad'}">${esc(r.platform)}: ${r.ok ? (dryRun ? 'ok, pronto' : r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">pubblicato ↗</a>` : 'pubblicato') : esc(r.error)}</div>`
-          )
-          .join('');
-        if (!dryRun) loadHistory();
-      }
-
-      $('enter').onclick = () => {
-        sessionStorage.setItem('token', $('token').value);
-        start();
-      };
-      $('platform').onchange = onPlatform;
-      $('add').onclick = e =>
-        busy(e.target, async () => {
-          $('addMsg').textContent = 'Provo il login…';
-          try {
-            const a = await api('/api/accounts', {
-              method: 'POST',
-              body: {
-                platform: $('platform').value,
-                client: $('client').value,
-                username: $('username').value,
-                secret: $('secret').value,
-                targetId: $('targetId').value,
-                serviceUrl: $('serviceUrl').value,
-              },
-            });
-            $('addMsg').innerHTML =
-              `<span class="ok">✔ Login riuscito come ${esc(a.displayName)}. Account salvato.</span>`;
-            $('secret').value = '';
-            await loadAccounts();
-          } catch (err) {
-            $('addMsg').innerHTML = `<span class="bad">✘ ${esc(err.message)}</span>`;
-          }
-        });
-      $('accounts').onclick = e => {
-        const v = e.target.dataset.verify,
-          d = e.target.dataset.del;
-        if (v)
-          busy(e.target, async () => {
-            await api(`/api/accounts/${v}/verify`, { method: 'POST' });
-            await loadAccounts();
-          });
-        if (d && confirm('Rimuovere questo account e le sue credenziali?'))
-          api(`/api/accounts/${d}`, { method: 'DELETE' }).then(loadAccounts);
-      };
-      $('generate').onclick = e =>
-        busy(e.target, async () => {
-          const accountIds = [...document.querySelectorAll('.pick:checked')].map(c => c.value);
-          lastBrief = $('brief').value;
-          $('genMsg').textContent = 'Genero…';
-          try {
-            const out = await api('/api/generate', {
-              method: 'POST',
-              body: {
-                brief: lastBrief,
-                accountIds,
-                business: $('business').value,
-                tone: $('tone').value,
-              },
-            });
-            $('genMsg').textContent = out.usedAi
-              ? ''
-              : 'OPENAI_API_KEY non impostata: uso il brief come testo.';
-            renderDrafts(out.items);
-          } catch (err) {
-            $('genMsg').innerHTML = `<span class="bad">✘ ${esc(err.message)}</span>`;
-          }
-        });
-      $('dry').onclick = e =>
-        busy(e.target, () => doPublish(true).catch(err => ($('pubMsg').textContent = err.message)));
-      $('publish').onclick = e =>
-        busy(e.target, () =>
-          doPublish(false).catch(err => ($('pubMsg').textContent = err.message))
-        );
-
-      if (sessionStorage.getItem('token')) start();
-      else showLogin();
-    </script>
+    <svg class="sr-only" aria-hidden="true">
+      <defs>
+        <symbol
+          id="i-create"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </symbol>
+        <symbol
+          id="i-accounts"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5" />
+          <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.7 2.6 3 5.2" />
+        </symbol>
+        <symbol
+          id="i-studio"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <circle cx="9" cy="10" r="2" />
+          <path d="m21 16-5-5-9 9" />
+        </symbol>
+        <symbol
+          id="i-history"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5M12 7v5l3 2" />
+        </symbol>
+        <symbol
+          id="i-plan"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="2.5" y="5" width="19" height="14" rx="3" />
+          <path d="M2.5 10h19M6.5 15h4" />
+        </symbol>
+        <symbol
+          id="i-admin"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z" />
+          <path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol
+          id="i-plus"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M12 5v14M5 12h14" />
+        </symbol>
+        <symbol
+          id="i-x"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol
+          id="i-trash"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+        </symbol>
+        <symbol
+          id="i-refresh"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" />
+        </symbol>
+        <symbol
+          id="i-spark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"
+          />
+        </symbol>
+        <symbol
+          id="i-image"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="m21 15-5-5L5 21" />
+        </symbol>
+        <symbol
+          id="i-send"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 2 11 13M22 2l-7 20-4-9-9-4Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="root">
+      <div class="auth"><div class="skeleton boot"></div></div>
+    </div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+    <dialog id="dialog"></dialog>
+    <dialog id="drawer" class="drawer"></dialog>
   </body>
 </html>
