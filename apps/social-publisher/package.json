@@ -1,0 +1,16 @@
+{
+  "name": "bitora-social-publisher",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prototipo: genera post con l'AI e li pubblica sugli account social dei clienti",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "cli": "node src/cli.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}
