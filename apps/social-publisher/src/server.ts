@@ -149,9 +149,19 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   const db = new Db(config.dbPath);
-  createApp(db).listen(config.port, config.host, () => {
+  const server = createApp(db);
+  const listen = (host: string) => server.listen(config.port, host);
+  server.on('listening', () => {
+    const a = server.address();
     console.log(
-      `Social publisher su ${config.appUrl} (in ascolto su ${config.host}:${config.port})`
+      `Social publisher su ${config.appUrl} (in ascolto su ${typeof a === 'object' && a ? `${a.address}:${a.port}` : a})`
     );
   });
+  // "::" ascolta su IPv6 e IPv4 insieme; dove IPv6 manca si ripiega su IPv4.
+  server.once('error', (err: NodeJS.ErrnoException) => {
+    if (config.host === '::' && (err.code === 'EAFNOSUPPORT' || err.code === 'EADDRNOTAVAIL'))
+      listen('0.0.0.0');
+    else throw err;
+  });
+  listen(config.host);
 }
