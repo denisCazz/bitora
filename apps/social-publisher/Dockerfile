@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package.json ./
 COPY src ./src
 COPY public ./public
-ENV HOST=0.0.0.0 PORT=4400 DB_PATH=/data/app.db MEDIA_DIR=/data/media NODE_ENV=production
+ENV HOST=:: PORT=4400 DB_PATH=/data/app.db MEDIA_DIR=/data/media NODE_ENV=production
 RUN mkdir -p /data && chown node:node /data
 USER node
 EXPOSE 4400
