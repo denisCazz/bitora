@@ -18,6 +18,8 @@ process.env.META_APP_SECRET = 'appsecret';
 process.env.HIGGSFIELD_KEY = 'kid:ksecret';
 process.env.ELEVENLABS_API_KEY = 'el';
 process.env.ELEVENLABS_VOICE_ID = 'voice123';
+process.env.UPLOADPOST_API_KEY = 'upkey';
+process.env.UPLOADPOST_POLL_MS = '1';
 process.env.MEDIA_DIR = await mkdtemp(join(tmpdir(), 'sp-media-'));
 delete process.env.OPENAI_API_KEY;
 
@@ -36,6 +38,57 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
     headers: { 'Content-Type': 'application/json', ...headers },
   });
 
+// Upload-Post simulato: un profilo con Instagram, Facebook (2 pagine) e TikTok.
+const upProfiles = new Set<string>();
+let upSocial: Record<string, unknown> = {};
+async function uploadPost(url: string, init?: RequestInit): Promise<Response> {
+  assert.equal(new Headers(init?.headers).get('authorization'), 'Apikey upkey');
+  const path = new URL(url).pathname.replace('/api', '');
+  const method = init?.method ?? 'GET';
+  if (path === '/uploadposts/users' && method === 'POST') {
+    const { username } = JSON.parse(String(init!.body));
+    if (upProfiles.has(username)) return json({ success: false, message: 'in uso' }, 409);
+    upProfiles.add(username);
+    return json({ success: true, profile: { username } }, 201);
+  }
+  if (path === '/uploadposts/users/generate-jwt')
+    return json({ success: true, access_url: 'https://app.upload-post.com/connect?token=t' });
+  if (path.startsWith('/uploadposts/users/') && method === 'GET') {
+    const username = decodeURIComponent(path.split('/').pop()!);
+    if (!upProfiles.has(username)) return json({ success: false }, 404);
+    return json({ success: true, profile: { username, social_accounts: upSocial } });
+  }
+  if (path === '/uploadposts/facebook/pages')
+    return json({
+      success: true,
+      pages: [
+        { id: 'fb1', name: 'Gelateria Centro' },
+        { id: 'fb2', name: 'Gelateria Mare' },
+      ],
+    });
+  if (path === '/uploadposts/linkedin/pages') return json({ success: true, pages: [] });
+  if (path === '/uploadposts/users/social' && method === 'DELETE') {
+    const { social_platform } = JSON.parse(String(init!.body));
+    delete upSocial[social_platform];
+    return json({ success: true });
+  }
+  if (path === '/upload_text' || path === '/upload_photos' || path === '/upload') {
+    const fd = init!.body as FormData;
+    const platform = String(fd.get('platform[]'));
+    if (platform === 'tiktok') return json({ success: true, request_id: 'r1', total_platforms: 1 });
+    return json({
+      success: true,
+      results: { [platform]: { success: true, url: `https://social/${platform}/1`, post_id: '1' } },
+    });
+  }
+  if (path === '/uploadposts/status')
+    return json({
+      status: 'completed',
+      results: [{ platform: 'tiktok', success: true, post_url: 'https://tiktok/1' }],
+    });
+  return json({ success: false, message: `non simulato ${method} ${path}` }, 500);
+}
+
 before(async () => {
   server = createApp(new Db(':memory:'));
   await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
@@ -45,6 +98,11 @@ before(async () => {
     const url = String(input instanceof Request ? input.url : input);
     if (url.startsWith(base)) return realFetch(input, init);
     external.push({ url, init });
+    if (url.startsWith('https://api.upload-post.com/')) return uploadPost(url, init);
+    if (url === 'https://cdn.example/foto.png')
+      return new Response(new Uint8Array([137, 80, 78, 71]), {
+        headers: { 'Content-Type': 'image/png' },
+      });
     if (url.includes('createSession'))
       return json({ accessJwt: 'jwt', did: 'did:plc:x', handle: 'bar.bsky.social' });
     if (url.includes('createRecord'))
@@ -375,4 +433,108 @@ test('file statici e header di sicurezza', async () => {
   assert.match(res.headers.get('content-security-policy')!, /script-src 'self'/);
   assert.equal((await realFetch(base + '/../package.json')).status, 404);
   assert.equal((await realFetch(base + '/media/..%2Fapp.db')).status, 404);
+});
+
+test('Upload-Post: collegamento white-label, sincronizzazione entro il piano, pubblicazione, scollegamento', async () => {
+  const luca = client();
+  const su = await luca('POST', '/api/auth/signup', {
+    email: 'luca@gelateria.it',
+    password: 'password-luca-1',
+    name: 'Luca',
+  });
+  const lucaId = su.data.user.id;
+  const platforms = (await luca('GET', '/api/platforms')).data;
+  assert.equal(platforms.find((p: any) => p.platform === 'tiktok').uploadpost, true);
+
+  const link = await luca('POST', '/api/connect/uploadpost', {});
+  assert.equal(link.data.url, 'https://app.upload-post.com/connect?token=t');
+  const jwtCall = external.findLast(e => e.url.endsWith('/generate-jwt'))!;
+  const jwtBody = JSON.parse(String(jwtCall.init!.body));
+  assert.equal(jwtBody.username, `bitora_${lucaId.replace(/-/g, '')}`);
+  assert.match(jwtBody.redirect_url, /#account\?up=1$/);
+  // Il profilo non riceve l'email del cliente.
+  const created = external.find(
+    e => e.url.endsWith('/uploadposts/users') && e.init?.method === 'POST'
+  )!;
+  assert.doesNotMatch(String(created.init!.body), /gelateria\.it/);
+
+  upSocial = {
+    instagram: { handle: 'gelateria', display_name: 'Gelateria' },
+    facebook: { display_name: 'Luca R.' },
+    tiktok: { handle: 'gelateria.tt', display_name: 'Gelateria TT' },
+    youtube: '',
+  };
+  // Piano Prova = 2 account: due entrano, gli altri due restano fuori.
+  const first = (await luca('POST', '/api/connect/uploadpost/sync', { reset: true })).data;
+  assert.deepEqual(first, { added: 2, skipped: 2, removed: 0 });
+
+  const gift = await admin('POST', `/api/admin/users/${lucaId}/gift`, { plan: 'pro', months: 1 });
+  assert.equal(gift.status, 200);
+  const second = (await luca('POST', '/api/connect/uploadpost/sync', {})).data;
+  assert.deepEqual(second, { added: 2, skipped: 0, removed: 0 });
+  let accounts = (await luca('GET', '/api/accounts')).data;
+  assert.deepEqual(accounts.map((a: any) => `${a.platform}:${a.target_id}`).sort(), [
+    'facebook:fb1',
+    'facebook:fb2',
+    'instagram:gelateria',
+    'tiktok:gelateria.tt',
+  ]);
+  const byKey = (k: string) => accounts.find((a: any) => `${a.platform}:${a.target_id}` === k);
+
+  // Instagram senza foto viene fermato prima di chiamare Upload-Post; Facebook va col testo.
+  const pub = await luca('POST', '/api/publish', {
+    brief: 'Gusto nuovo',
+    items: [
+      { accountId: byKey('facebook:fb1').id, text: 'Nuovo gusto pistacchio!' },
+      { accountId: byKey('instagram:gelateria').id, text: 'Nuovo gusto!' },
+    ],
+  });
+  const [fb, ig] = pub.data.results;
+  assert.equal(fb.ok, true);
+  assert.equal(fb.url, 'https://social/facebook/1');
+  assert.equal(ig.ok, false);
+  const textCall = external.findLast(e => e.url.endsWith('/upload_text'))!;
+  const fd = textCall.init!.body as FormData;
+  assert.equal(fd.get('facebook_page_id'), 'fb1');
+  assert.equal(fd.get('title'), 'Nuovo gusto pistacchio!');
+
+  // Foto: scaricata e inviata come file; TikTok passa in asincrono e aspettiamo l'esito.
+  const photo = await luca('POST', '/api/publish', {
+    brief: 'Foto',
+    items: [
+      {
+        accountId: byKey('tiktok:gelateria.tt').id,
+        text: 'Guarda che colori',
+        imageUrl: 'https://cdn.example/foto.png',
+      },
+    ],
+  });
+  assert.equal(photo.data.results?.[0]?.ok, true, JSON.stringify(photo.data));
+  assert.equal(photo.data.results[0].url, 'https://tiktok/1');
+  const photoFd = external.findLast(e => e.url.endsWith('/upload_photos'))!.init!.body as FormData;
+  assert.ok(photoFd.get('photos[]') instanceof Blob);
+
+  // Togliere una delle due pagine la nasconde soltanto; togliere l'ultima scollega Facebook.
+  assert.equal((await luca('DELETE', `/api/accounts/${byKey('facebook:fb2').id}`)).status, 200);
+  assert.ok('facebook' in upSocial);
+  const third = (await luca('POST', '/api/connect/uploadpost/sync', {})).data;
+  assert.deepEqual(third, { added: 0, skipped: 0, removed: 0 });
+  assert.equal((await luca('DELETE', `/api/accounts/${byKey('facebook:fb1').id}`)).status, 200);
+  assert.equal('facebook' in upSocial, false);
+
+  // Scollegato su Upload-Post (Instagram): sparisce anche da noi alla sincronizzazione.
+  delete upSocial.instagram;
+  const fourth = (await luca('POST', '/api/connect/uploadpost/sync', {})).data;
+  assert.equal(fourth.removed, 1);
+  accounts = (await luca('GET', '/api/accounts')).data;
+  assert.deepEqual(
+    accounts.map((a: any) => a.platform),
+    ['tiktok']
+  );
+
+  // Eliminando l'utente si cancella anche il suo profilo Upload-Post.
+  assert.equal((await admin('DELETE', `/api/admin/users/${lucaId}`)).status, 200);
+  assert.ok(
+    external.some(e => e.url.endsWith('/uploadposts/users') && e.init?.method === 'DELETE')
+  );
 });

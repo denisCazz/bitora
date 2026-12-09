@@ -1,4 +1,15 @@
-export type Platform = 'bluesky' | 'facebook' | 'instagram' | 'linkedin';
+export type Platform =
+  | 'bluesky'
+  | 'facebook'
+  | 'instagram'
+  | 'linkedin'
+  // Queste si collegano solo tramite Upload-Post.
+  | 'tiktok'
+  | 'x'
+  | 'threads'
+  | 'youtube'
+  | 'pinterest'
+  | 'google_business';
 
 /** Credenziali in chiaro, solo in memoria: su disco sono sempre cifrate. */
 export interface Credentials {
@@ -40,6 +51,8 @@ export interface Provider {
   maxChars: number;
   requiresImage: boolean;
   supportsVideo: boolean;
+  /** YouTube: solo video. */
+  requiresVideo?: boolean;
   /** Spiegazione mostrata in UI: cosa inserire e perché. */
   notes: string;
   verify(creds: Credentials): Promise<LoginResult>;

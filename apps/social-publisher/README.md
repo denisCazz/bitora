@@ -9,7 +9,7 @@ Abbonamento mensile con Stripe e pannello admin per Bitora.
 | Area        | Cosa fa                                                                                                                                                                                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Crea**    | Scegli gli account toccando gli avatar, scrivi l'idea, "Scrivi i post". Le anteprime sono modificabili, con il conteggio dei caratteri di ogni social. "Controlla senza pubblicare" segnala i problemi prima, "Pubblica" chiede conferma.                                                              |
-| **Account** | "Continua con Facebook" importa Pagine e Instagram Business in un colpo solo. "Continua con LinkedIn" collega il profilo. Bluesky usa una App Password. Le credenziali sono cifrate (AES-256-GCM) e non tornano mai al browser.                                                                        |
+| **Account** | Con Upload-Post attivo, "Collega i tuoi social" apre una pagina di collegamento unica (Instagram, Facebook, LinkedIn, TikTok, YouTube, X, Threads, Pinterest, Bluesky, Google Business) e al ritorno gli account compaiono da soli, entro il limite del piano. In alternativa, collegamenti diretti: "Continua con Facebook" importa Pagine e Instagram Business in un colpo solo. "Continua con LinkedIn" collega il profilo. Bluesky usa una App Password. Le credenziali sono cifrate (AES-256-GCM) e non tornano mai al browser.                                                                        |
 | **Studio**  | Immagini e video con Higgsfield, voce con ElevenLabs. I lavori lunghi vanno in coda e la pagina si aggiorna da sola. "Usa" allega il file al prossimo post.                                                                                                                                            |
 | **Storico** | Ogni pubblicazione con il link ai post, anche quelle fatte da Bitora per conto del cliente.                                                                                                                                                                                                            |
 | **Piano**   | Consumi del mese con barre, cambio piano tramite Stripe Checkout, fatture tramite il portale clienti Stripe.                                                                                                                                                                                           |
@@ -57,6 +57,19 @@ Ogni integrazione si accende quando trova le sue variabili. Se mancano, l'interf
 lo dice ("non ancora attiva") invece di dare errori.
 
 ## Configurare le integrazioni
+
+**Upload-Post (consigliato: è lo strato di pubblicazione)**: con `UPLOADPOST_API_KEY`
+impostata, la pubblicazione passa da api.upload-post.com e non servono app Meta, LinkedIn o
+TikTok approvate. Ogni utente Bitora ha un profilo Upload-Post `bitora_<id utente>`
+(prefisso cambiabile con `UPLOADPOST_PROFILE_PREFIX`), creato al primo collegamento.
+"Collega i tuoi social" chiede a Upload-Post un link valido 48 ore (`generate-jwt`) e manda il
+cliente lì; al ritorno su `#account?up=1` l'app legge il profilo e crea un account per ogni
+social (una riga per ogni Pagina Facebook e per ogni Pagina LinkedIn). Togliere una pagina la
+nasconde; togliere l'ultima di un social lo scollega anche su Upload-Post. Eliminando un
+utente dall'admin si elimina anche il suo profilo, così il posto si libera.
+Piano Upload-Post: ogni cliente occupa un profilo. Professional (25 profili, white-label
+incluso) basta per partire; oltre si sale di piano o si aggiunge un pacchetto di profili.
+Per il logo sulla pagina di collegamento: `UPLOADPOST_LOGO_URL` (https).
 
 **Meta (Facebook + Instagram)**: su developers.facebook.com crea un'app di tipo Business
 e aggiungi il prodotto "Facebook Login for Business". Come redirect URI metti
@@ -119,7 +132,7 @@ src/accounts.ts          account social con segreti cifrati
 src/billing/stripe.ts    checkout, portale, webhook, sconti
 src/oauth/               Meta, LinkedIn, state CSRF
 src/media/               Higgsfield, ElevenLabs, libreria file
-src/providers/           pubblicazione: Bluesky, Facebook, Instagram, LinkedIn
+src/providers/           pubblicazione: Upload-Post, e diretta Bluesky, Facebook, Instagram, LinkedIn
 src/routes/              auth, app, connect (OAuth + billing), admin
 public/                  interfaccia (index.html, app.css, app.js, font)
 test/                    unit + integrazione dell'intera API
@@ -133,6 +146,7 @@ test/                    unit + integrazione dell'intera API
 - Il contratto di Higgsfield è ricavato dal loro SDK ufficiale, perché la documentazione
   non era leggibile da qui.
 - Niente programmazione a orario: si pubblica subito.
-- Bluesky e LinkedIn pubblicano solo testo e immagini (LinkedIn solo testo). I video
-  vanno su Instagram (Reel) e Facebook.
+- Collegamento diretto: Bluesky e LinkedIn pubblicano solo testo e immagini (LinkedIn solo
+  testo). Tramite Upload-Post tutti i social accettano foto e video (YouTube solo video).
+- Upload-Post è provato contro un servizio simulato costruito sulla loro specifica OpenAPI.
 - Instagram vuole file con un URL pubblico https: in produzione `APP_URL` deve essere https.

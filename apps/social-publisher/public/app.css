@@ -483,6 +483,38 @@ label.field {
 .p-linkedin {
   background: #0a66c2;
 }
+.p-tiktok {
+  background: #111;
+}
+.p-x {
+  background: #000;
+}
+.p-threads {
+  background: #222;
+}
+.p-youtube {
+  background: #e62117;
+}
+.p-pinterest {
+  background: #e60023;
+}
+.p-google_business {
+  background: #1a73e8;
+}
+
+.up-card {
+  border: 2px solid var(--blue);
+}
+.platform-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.platform-row .avatar {
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
 
 .empty {
   text-align: center;

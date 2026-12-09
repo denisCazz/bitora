@@ -20,6 +20,13 @@ const STYLE: Record<Platform, string> = {
   facebook: "colloquiale, 2-4 frasi, invito all'azione finale, 0-3 hashtag",
   instagram: 'coinvolgente, emoji con moderazione, a capo tra i paragrafi, 5-10 hashtag in fondo',
   linkedin: 'professionale, primo rigo che aggancia, paragrafi brevi, 3-5 hashtag',
+  tiktok: 'didascalia breve e vivace per un video o carosello, 3-6 hashtag di tendenza',
+  x: 'secco e incisivo, massimo 270 caratteri inclusi hashtag, 0-2 hashtag',
+  threads: 'conversazionale, massimo 480 caratteri, 0-2 hashtag',
+  youtube:
+    'prima riga = titolo accattivante (max 90 caratteri), poi descrizione del video con 3-5 hashtag',
+  pinterest: 'prima riga = titolo descrittivo (max 90 caratteri), poi 1-2 frasi con parole chiave',
+  google_business: 'informativo e locale, 2-4 frasi, niente hashtag, invito a passare o chiamare',
 };
 
 export function buildPrompt(input: GenerateInput): { system: string; user: string } {

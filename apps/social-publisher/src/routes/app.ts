@@ -23,6 +23,12 @@ import {
 import { addUsage, assertAccountSlot, assertQuota } from '../plans.ts';
 import { getProvider, providers, type Platform } from '../providers/index.ts';
 import { publishAll, type PublishItem } from '../publish.ts';
+import {
+  connectedAccounts,
+  disconnectPlatform,
+  getProfile,
+  UP_PLATFORMS,
+} from '../providers/uploadpost.ts';
 import { actorId, requireUser, type Route } from './context.ts';
 
 const httpsUrl = (v: unknown): string | undefined => {
@@ -62,7 +68,9 @@ export const appRoutes: Route[] = [
           maxChars: p.maxChars,
           requiresImage: p.requiresImage,
           supportsVideo: p.supportsVideo,
+          requiresVideo: !!p.requiresVideo,
           notes: p.notes,
+          uploadpost: f.uploadpost && UP_PLATFORMS.includes(p.platform),
           oauth:
             p.platform === 'facebook' || p.platform === 'instagram'
               ? f.meta
@@ -136,6 +144,15 @@ export const appRoutes: Route[] = [
       const a = getAccount(ctx.db, s.user.id, id);
       if (!a) throw new HttpError(404, 'Account non trovato');
       try {
+        if (a.connected_via === 'uploadpost') {
+          const acc = connectedAccounts(await getProfile(s.user.id)).find(
+            ([p]) => p === a.platform
+          )?.[1];
+          if (!acc) throw new Error('Il social non risulta più collegato: ricollegalo');
+          if (acc.reauth_required) throw new Error('Il social chiede di accedere di nuovo');
+          setCheck(ctx.db, a.id, true, 'Collegato tramite Upload-Post');
+          return send(ctx.res, 200, toPublic(getAccount(ctx.db, s.user.id, id)!));
+        }
         const out = await getProvider(a.platform).verify(credentials(a));
         setCheck(ctx.db, a.id, true, `Collegato come ${out.displayName}`);
       } catch (err) {
@@ -165,14 +182,28 @@ export const appRoutes: Route[] = [
   {
     method: 'DELETE',
     pattern: /^\/api\/accounts\/([\w-]+)$/,
-    handler(ctx, [id]) {
+    async handler(ctx, [id]) {
       const s = requireUser(ctx);
-      const r = ctx.db.run(
-        'DELETE FROM social_accounts WHERE id = ? AND user_id = ?',
-        id,
-        s.user.id
-      );
-      if (!r.changes) throw new HttpError(404, 'Account non trovato');
+      const a = getAccount(ctx.db, s.user.id, id);
+      if (!a) throw new HttpError(404, 'Account non trovato');
+      if (a.connected_via === 'uploadpost') {
+        const siblings = ctx.db.get<{ n: number }>(
+          "SELECT COUNT(*) AS n FROM social_accounts WHERE user_id = ? AND platform = ? AND connected_via = 'uploadpost' AND id <> ?",
+          s.user.id,
+          a.platform,
+          a.id
+        )!.n;
+        // Ultima pagina di quel social: lo scolleghiamo davvero. Altrimenti la nascondiamo e basta.
+        if (siblings === 0) await disconnectPlatform(s.user.id, a.platform);
+        else
+          ctx.db.run(
+            'INSERT OR IGNORE INTO uploadpost_hidden (user_id, platform, target_id) VALUES (?, ?, ?)',
+            s.user.id,
+            a.platform,
+            a.target_id ?? ''
+          );
+      }
+      ctx.db.run('DELETE FROM social_accounts WHERE id = ? AND user_id = ?', id, s.user.id);
       send(ctx.res, 200, { ok: true });
     },
   },

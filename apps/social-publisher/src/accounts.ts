@@ -14,7 +14,7 @@ export interface AccountRow {
   target_id: string | null;
   service_url: string | null;
   avatar_url: string | null;
-  connected_via: 'password' | 'oauth' | 'token';
+  connected_via: 'password' | 'oauth' | 'token' | 'uploadpost';
   expires_at: string | null;
   last_check_at: string | null;
   last_check_ok: number | null;

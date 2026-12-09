@@ -109,6 +109,14 @@ CREATE TABLE IF NOT EXISTS oauth_states (
   created_at TEXT NOT NULL
 );
 
+-- Pagine/account Upload-Post che il cliente ha tolto: la sincronizzazione non li riaggiunge.
+CREATE TABLE IF NOT EXISTS uploadpost_hidden (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  platform TEXT NOT NULL,
+  target_id TEXT NOT NULL,
+  PRIMARY KEY (user_id, platform, target_id)
+);
+
 CREATE TABLE IF NOT EXISTS stripe_events (
   id TEXT PRIMARY KEY,
   created_at TEXT NOT NULL

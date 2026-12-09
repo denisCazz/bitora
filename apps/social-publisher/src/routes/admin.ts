@@ -18,6 +18,7 @@ import { month, now } from '../db.ts';
 import { HttpError, int, readJson, send, str } from '../http.ts';
 import { entitlement, isPlan, PLANS, usage } from '../plans.ts';
 import { toPublic, listAccounts } from '../accounts.ts';
+import { deleteProfile, uploadPostEnabled } from '../providers/uploadpost.ts';
 import { requireAdmin, type Ctx, type Route } from './context.ts';
 
 function target(ctx: Ctx, id: string) {
@@ -311,6 +312,8 @@ export const adminRoutes: Route[] = [
       if (sub?.stripe_subscription_id && ['active', 'trialing', 'past_due'].includes(sub.status)) {
         await cancelSubscription(sub.stripe_subscription_id, true);
       }
+      // Il profilo Upload-Post occupa un posto del nostro piano: si libera con l'utente.
+      if (uploadPostEnabled()) await deleteProfile(u.id).catch(() => undefined);
       audit(ctx.db, s.user.id, 'user_delete', null, { email: u.email });
       ctx.db.run('DELETE FROM users WHERE id = ?', u.id);
       send(ctx.res, 200, { ok: true });

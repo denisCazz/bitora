@@ -54,6 +54,15 @@ export const config = {
     voiceId: env.ELEVENLABS_VOICE_ID || '',
     model: env.ELEVENLABS_MODEL || 'eleven_multilingual_v2',
   },
+  uploadpost: {
+    key: env.UPLOADPOST_API_KEY || '',
+    baseUrl: (env.UPLOADPOST_BASE_URL || 'https://api.upload-post.com/api').replace(/\/+$/, ''),
+    /** Prefisso dei profili: utile se lo stesso account Upload-Post serve più app. */
+    prefix: env.UPLOADPOST_PROFILE_PREFIX || 'bitora_',
+    logoUrl: env.UPLOADPOST_LOGO_URL || '',
+    pollTries: Number(env.UPLOADPOST_POLL_TRIES || 20),
+    pollMs: Number(env.UPLOADPOST_POLL_MS || 3000),
+  },
   get secureCookies() {
     return this.appUrl.startsWith('https://');
   },
@@ -68,5 +77,6 @@ export function features() {
     images: !!config.higgsfield.key,
     video: !!(config.higgsfield.key && config.higgsfield.videoModel),
     voice: !!config.elevenlabs.key,
+    uploadpost: !!config.uploadpost.key,
   };
 }

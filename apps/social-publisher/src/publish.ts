@@ -3,6 +3,7 @@ import { now, type Db } from './db.ts';
 import { randomUUID } from 'node:crypto';
 import { addUsage } from './plans.ts';
 import { getProvider, type Platform, type PostInput } from './providers/index.ts';
+import { publishViaUploadPost } from './providers/uploadpost.ts';
 
 export interface PublishItem extends PostInput {
   accountId: string;
@@ -51,13 +52,19 @@ export async function publishAll(
         if ([...item.text].length > provider.maxChars) {
           throw new Error(`Testo oltre il limite di ${provider.maxChars} caratteri`);
         }
-        if (item.videoUrl && !provider.supportsVideo)
-          throw new Error(`${provider.label} non accetta video`);
+        const viaUp = account.connected_via === 'uploadpost';
+        // Tramite Upload-Post anche Bluesky accetta video.
+        const supportsVideo = provider.supportsVideo || viaUp;
+        if (item.videoUrl && !supportsVideo) throw new Error(`${provider.label} non accetta video`);
+        if (provider.requiresVideo && !item.videoUrl)
+          throw new Error(`${provider.label} richiede un video`);
         if (provider.requiresImage && !item.imageUrl && !item.videoUrl) {
           throw new Error(`${provider.label} richiede un'immagine o un video`);
         }
         if (opts.dryRun) return { ...base, ok: true };
-        const out = await provider.publish(credentials(account), item);
+        const out = viaUp
+          ? await publishViaUploadPost(userId, account.platform, account.target_id, item)
+          : await provider.publish(credentials(account), item);
         addUsage(db, userId, 'posts');
         return { ...base, ok: true, url: out.url };
       } catch (err) {

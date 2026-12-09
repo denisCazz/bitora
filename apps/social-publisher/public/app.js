@@ -57,7 +57,20 @@ const PLATFORM = {
   facebook: { name: 'Facebook', mark: 'f' },
   instagram: { name: 'Instagram', mark: 'ig' },
   linkedin: { name: 'LinkedIn', mark: 'in' },
+  tiktok: { name: 'TikTok', mark: 'tt' },
+  x: { name: 'X', mark: 'x' },
+  threads: { name: 'Threads', mark: '@' },
+  youtube: { name: 'YouTube', mark: 'yt' },
+  pinterest: { name: 'Pinterest', mark: 'p' },
+  google_business: { name: 'Google Business', mark: 'G' },
 };
+const platformName = p => PLATFORM[p]?.name ?? p;
+
+/** Regole di una piattaforma per un account: tramite Upload-Post anche Bluesky accetta video. */
+function rules(a) {
+  const p = state.platforms.find(x => x.platform === a?.platform) || { maxChars: 9999 };
+  return { ...p, supportsVideo: p.supportsVideo || a?.connected_via === 'uploadpost' };
+}
 
 function initials(label) {
   const words = String(label || '?')
@@ -71,7 +84,7 @@ function avatar(a, size = '') {
   const inner = a.avatar_url
     ? `<img src="${esc(a.avatar_url)}" alt="" loading="lazy" />`
     : initials(a.label);
-  return `<span class="avatar ${size}">${inner}<span class="badge p-${esc(a.platform)}">${PLATFORM[a.platform]?.mark ?? ''}</span></span>`;
+  return `<span class="avatar ${size}">${inner}<span class="badge p-${esc(a.platform)}">${esc(PLATFORM[a.platform]?.mark ?? '')}</span></span>`;
 }
 
 async function api(method, path, body) {
@@ -276,7 +289,7 @@ function createView() {
   const chips = state.accounts
     .map(a => {
       const on = state.selected.has(a.id);
-      return `<button class="chip" type="button" data-action="toggle-account" data-id="${a.id}" aria-pressed="${on}" title="${esc(PLATFORM[a.platform].name)}: ${esc(a.label)}">
+      return `<button class="chip" type="button" data-action="toggle-account" data-id="${a.id}" aria-pressed="${on}" title="${esc(platformName(a.platform))}: ${esc(a.label)}">
         ${avatar(a)}<span class="name">${esc(a.label)}</span></button>`;
     })
     .join('');
@@ -321,18 +334,18 @@ function previewsView() {
     .map((it, i) => {
       const a = state.accounts.find(x => x.id === it.accountId);
       if (!a) return '';
-      const p = state.platforms.find(x => x.platform === a.platform) || { maxChars: 9999 };
+      const p = rules(a);
       const len = [...it.text].length;
       const r = d.results?.find(x => x.accountId === it.accountId);
-      const needsMedia = p.requiresImage && !att;
+      const needsMedia = p.requiresVideo ? att?.kind !== 'video' : p.requiresImage && !att;
       const badVideo = att?.kind === 'video' && !p.supportsVideo;
       return `<article class="preview">
-        <div class="preview-head">${avatar(a)}<div><strong>${esc(a.label)}</strong><span class="muted small">${esc(PLATFORM[a.platform].name)}</span></div></div>
+        <div class="preview-head">${avatar(a)}<div><strong>${esc(a.label)}</strong><span class="muted small">${esc(platformName(a.platform))}</span></div></div>
         <label class="sr-only" for="t${i}">Testo per ${esc(a.label)}</label>
         <textarea id="t${i}" data-item="${i}" maxlength="${p.maxChars + 500}">${esc(it.text)}</textarea>
         ${att && !badVideo ? `<div class="media">${mediaEl(att, true)}</div>` : ''}
-        ${needsMedia ? `<p class="pill warn">Instagram vuole una foto o un video</p>` : ''}
-        ${badVideo ? `<p class="pill warn">${esc(PLATFORM[a.platform].name)} non accetta video: il post esce senza</p>` : ''}
+        ${needsMedia ? `<p class="pill warn">${esc(platformName(a.platform))} vuole ${p.requiresVideo ? 'un video' : 'una foto o un video'}</p>` : ''}
+        ${badVideo ? `<p class="pill warn">${esc(platformName(a.platform))} non accetta video: il post esce senza</p>` : ''}
         <div class="preview-foot"><span class="count ${len > p.maxChars ? 'over' : ''}" data-count="${i}">${n(len)} / ${n(p.maxChars)}</span></div>
         ${r ? `<p class="result ${r.ok ? 'ok' : 'bad'}">${r.ok ? (d.results.dry ? 'Pronto, nessun problema trovato' : r.url ? `Pubblicato. <a href="${esc(r.url)}" target="_blank" rel="noopener">Apri il post</a>` : 'Pubblicato') : esc(r.error)}</p>` : ''}
       </article>`;
@@ -352,7 +365,7 @@ function accountView() {
   const cards = state.accounts
     .map(
       a => `<article class="card acc-card">
-      <div class="acc-top">${avatar(a)}<div class="grow"><strong>${esc(a.label)}</strong><span class="muted small">${esc(PLATFORM[a.platform].name)}${a.username && a.username !== a.label ? ` · ${esc(a.username)}` : ''}</span></div></div>
+      <div class="acc-top">${avatar(a)}<div class="grow"><strong>${esc(a.label)}</strong><span class="muted small">${esc(platformName(a.platform))}${a.username && a.username !== a.label ? ` · ${esc(a.username)}` : ''}</span></div></div>
       <div class="spread">
         ${a.needsReconnect ? `<span class="pill bad">Da ricollegare</span>` : `<span class="pill ok">Collegato</span>`}
         <div class="row">
@@ -367,12 +380,30 @@ function accountView() {
     .join('');
   const meta = state.platforms.find(p => p.platform === 'facebook')?.oauth;
   const li = state.platforms.find(p => p.platform === 'linkedin')?.oauth;
+  const up = me.features.uploadpost;
+  const upMarks = state.platforms
+    .filter(p => p.uploadpost)
+    .map(
+      p =>
+        `<span class="avatar sm p-${esc(p.platform)}" title="${esc(platformName(p.platform))}">${esc(PLATFORM[p.platform]?.mark ?? '')}</span>`
+    )
+    .join('');
+  const upCard = up
+    ? `<section class="card up-card" aria-label="Collega i tuoi social">
+    <div class="stack"><h2>Collega i tuoi social</h2>
+    <p class="muted">Un solo passaggio per Instagram, Facebook, LinkedIn, TikTok, YouTube e gli altri. Accedi direttamente al sito di ciascun social: la password non passa da noi e puoi revocare l'accesso quando vuoi.</p>
+    <div class="platform-row" aria-hidden="true">${upMarks}</div>
+    <div class="row"><button class="btn big" type="button" data-action="uploadpost-connect">${icon('plus')}Collega i tuoi social</button>
+    <button class="btn ghost" type="button" data-action="uploadpost-sync">${icon('refresh')}Aggiorna elenco</button></div></div>
+  </section>`
+    : '';
   return `
   <div class="page-head"><div><h1>I tuoi account</h1><p>${state.accounts.length} di ${limit} account del piano ${esc(me.plan.name)}.</p></div></div>
   ${state.accounts.length ? `<div class="grid">${cards}</div>` : ''}
-  <section class="card" aria-label="Collega un account">
-    <div class="stack"><h2>Collega un account</h2>
-    <p class="muted">Facebook, Instagram e LinkedIn si collegano dal loro sito: non ci dai la password, puoi revocare l'accesso quando vuoi.</p>
+  ${upCard}
+  <section class="card" aria-label="${up ? 'Altri modi di collegamento' : 'Collega un account'}">
+    <div class="stack"><h2>${up ? 'Altri modi di collegamento' : 'Collega un account'}</h2>
+    <p class="muted">${up ? 'Collegamenti diretti, utili se preferisci non usare il passaggio unico.' : "Facebook, Instagram e LinkedIn si collegano dal loro sito: non ci dai la password, puoi revocare l'accesso quando vuoi."}</p>
     <div class="connect-grid">
       ${connectTile('facebook', 'Facebook e Instagram', 'Pagine e profili business', meta ? 'href="/oauth/meta/start"' : 'data-action="manual-token" data-platform="facebook"')}
       ${connectTile('linkedin', 'LinkedIn', 'Il tuo profilo', li ? 'href="/oauth/linkedin/start"' : 'data-action="manual-token" data-platform="linkedin"')}
@@ -476,8 +507,8 @@ function historyView() {
         <div class="row">${e.results
           .map(r =>
             r.ok
-              ? `<a class="pill ok" href="${esc(r.url || '#')}" target="_blank" rel="noopener">${esc(PLATFORM[r.platform]?.name ?? r.platform)}: ${esc(r.label)}</a>`
-              : `<span class="pill bad" title="${esc(r.error)}">${esc(PLATFORM[r.platform]?.name ?? r.platform)}: non pubblicato</span>`
+              ? `<a class="pill ok" href="${esc(r.url || '#')}" target="_blank" rel="noopener">${esc(platformName(r.platform))}: ${esc(r.label)}</a>`
+              : `<span class="pill bad" title="${esc(r.error)}">${esc(platformName(r.platform))}: non pubblicato</span>`
           )
           .join('')}</div></article>`
           )
@@ -681,7 +712,7 @@ async function openAdminUser(id) {
     <h3>Consumi del mese</h3>
     <div class="meters">${METRICS.map(([k, l]) => `<div class="meter"><span class="muted small">${l}</span><span class="num">${n(u.usage[k])}</span></div>`).join('')}</div>
     <h3>Account collegati</h3>
-    ${u.accountList.length ? `<div class="stack">${u.accountList.map(a => `<div class="acc-top">${avatar(a)}<div class="grow"><strong>${esc(a.label)}</strong><span class="muted small">${esc(PLATFORM[a.platform].name)}</span></div>${a.needsReconnect ? '<span class="pill bad">Da ricollegare</span>' : '<span class="pill ok">Ok</span>'}</div>`).join('')}</div>` : '<p class="muted">Nessuno.</p>'}
+    ${u.accountList.length ? `<div class="stack">${u.accountList.map(a => `<div class="acc-top">${avatar(a)}<div class="grow"><strong>${esc(a.label)}</strong><span class="muted small">${esc(platformName(a.platform))}</span></div>${a.needsReconnect ? '<span class="pill bad">Da ricollegare</span>' : '<span class="pill ok">Ok</span>'}</div>`).join('')}</div>` : '<p class="muted">Nessuno.</p>'}
     <h3>Ultimi post</h3>
     ${u.posts.length ? `<div class="log">${u.posts.map(p => `<div><span>${esc(p.brief.slice(0, 80))}</span><span class="muted">${fmtDate(p.at)}</span></div>`).join('')}</div>` : '<p class="muted">Nessuno.</p>'}
     <h3>Registro</h3>
@@ -745,6 +776,19 @@ function render() {
   }
 }
 
+/** Porta qui i social collegati su Upload-Post e dice in chiaro cosa è cambiato. */
+async function syncUploadPost(reset) {
+  const r = await api('POST', '/api/connect/uploadpost/sync', { reset });
+  const parts = [];
+  if (r.added) parts.push(plural(r.added, 'account nuovo', 'account nuovi'));
+  if (r.removed) parts.push(plural(r.removed, 'account rimosso', 'account rimossi'));
+  toast(parts.length ? parts.join(', ') : 'Elenco già aggiornato', 'ok');
+  if (r.skipped)
+    toastQuota(
+      `${plural(r.skipped, 'account non è stato aggiunto', 'account non sono stati aggiunti')} perché il tuo piano è pieno.`
+    );
+}
+
 async function onRoute() {
   const { view, params } = route();
   if (!state.me) return render();
@@ -764,12 +808,14 @@ async function onRoute() {
       );
   }
   if (params.get('checkout') === 'ok') toast('Abbonamento attivato. Grazie!');
+  const backFromUp = params.get('up') === '1';
   if ([...params.keys()].length) history.replaceState(null, '', `#${view}`);
 
   render();
   document.getElementById('main')?.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   try {
+    if (backFromUp && state.me.features.uploadpost) await syncUploadPost(true);
     if (view === 'crea' || view === 'account') await loadAccounts();
     if (view === 'crea' || view === 'studio') await loadMedia();
     if (view === 'studio' && state.me.features.voice && !state.voices)
@@ -998,7 +1044,7 @@ document.addEventListener('click', async e => {
             dryRun: dry,
             items: d.items.map(it => {
               const acc = state.accounts.find(a => a.id === it.accountId);
-              const p = state.platforms.find(x => x.platform === acc?.platform);
+              const p = rules(acc);
               const video = att?.kind === 'video' && p?.supportsVideo ? att.url : undefined;
               const image = att?.kind === 'image' ? att.url : undefined;
               return { accountId: it.accountId, text: it.text, imageUrl: image, videoUrl: video };
@@ -1095,6 +1141,20 @@ document.addEventListener('click', async e => {
     case 'video-source':
       state.videoSource = el.dataset.url;
       render();
+      return;
+
+    case 'uploadpost-connect':
+      await busy(el, async () => {
+        const { url } = await api('POST', '/api/connect/uploadpost', {});
+        location.href = url;
+      });
+      return;
+    case 'uploadpost-sync':
+      await busy(el, async () => {
+        await syncUploadPost(false);
+        await Promise.all([loadAccounts(), loadMe()]);
+        render();
+      });
       return;
 
     case 'verify-account':
