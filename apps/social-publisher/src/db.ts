@@ -117,6 +117,29 @@ CREATE TABLE IF NOT EXISTS uploadpost_hidden (
   PRIMARY KEY (user_id, platform, target_id)
 );
 
+-- Lista d'attesa del pre-lancio. token_hash = link privato (conferma, stato, cancellazione);
+-- ref_code = codice pubblico da condividere; ogni amico confermato fa salire in classifica.
+CREATE TABLE IF NOT EXISTS waitlist (
+  id TEXT PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL DEFAULT '',
+  business TEXT NOT NULL DEFAULT '',
+  city TEXT NOT NULL DEFAULT '',
+  ref_code TEXT NOT NULL UNIQUE,
+  referred_by TEXT,
+  token_hash TEXT NOT NULL UNIQUE,
+  source TEXT NOT NULL DEFAULT '',
+  consent_at TEXT NOT NULL,
+  confirmed_at TEXT,
+  invite_token_hash TEXT UNIQUE,
+  invited_at TEXT,
+  gift_plan TEXT,
+  gift_months INTEGER,
+  joined_user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_waitlist_ref ON waitlist(referred_by);
+
 CREATE TABLE IF NOT EXISTS stripe_events (
   id TEXT PRIMARY KEY,
   created_at TEXT NOT NULL

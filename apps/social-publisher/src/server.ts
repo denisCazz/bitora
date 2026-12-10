@@ -10,6 +10,7 @@ import { adminRoutes } from './routes/admin.ts';
 import { appRoutes } from './routes/app.ts';
 import { authRoutes } from './routes/auth.ts';
 import { connectRoutes } from './routes/connect.ts';
+import { waitlistRoutes } from './routes/waitlist.ts';
 import type { Ctx, Route } from './routes/context.ts';
 
 const MIME: Record<string, string> = {
@@ -41,7 +42,13 @@ const CSP = [
   "base-uri 'none'",
 ].join('; ');
 
-const routes: Route[] = [...authRoutes, ...appRoutes, ...connectRoutes, ...adminRoutes];
+const routes: Route[] = [
+  ...authRoutes,
+  ...appRoutes,
+  ...connectRoutes,
+  ...adminRoutes,
+  ...waitlistRoutes,
+];
 
 async function serveFile(
   res: ServerResponse,
@@ -114,13 +121,18 @@ export function createApp(db: Db) {
       }
 
       if (method === 'GET' && !url.pathname.startsWith('/api/')) {
-        const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-        const cache =
-          rel === 'index.html'
-            ? 'no-cache'
-            : rel.startsWith('fonts/')
-              ? 'public, max-age=31536000, immutable'
-              : 'no-cache';
+        // "/" è l'app per chi ha già una sessione; in pre-lancio i visitatori vedono la landing.
+        // L'app resta sempre su /app (login admin, inviti).
+        let rel = url.pathname.slice(1);
+        if (url.pathname === '/')
+          rel = config.prelaunch && !readSession(db, req) ? 'landing.html' : 'index.html';
+        else if (url.pathname === '/app' || url.pathname === '/app/') rel = 'index.html';
+        else if (url.pathname === '/lancio') rel = 'landing.html';
+        const cache = rel.endsWith('.html')
+          ? 'no-cache'
+          : rel.startsWith('fonts/')
+            ? 'public, max-age=31536000, immutable'
+            : 'no-cache';
         if (await serveFile(res, config.publicDir, rel, cache)) return;
       }
       throw new HttpError(404, 'Non trovato');

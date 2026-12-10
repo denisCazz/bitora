@@ -63,6 +63,16 @@ export const config = {
     pollTries: Number(env.UPLOADPOST_POLL_TRIES || 20),
     pollMs: Number(env.UPLOADPOST_POLL_MS || 3000),
   },
+  /** Pre-lancio: "/" mostra la landing con la lista d'attesa e ci si iscrive solo con invito. */
+  prelaunch: ['1', 'true', 'si', 'sì', 'yes'].includes((env.PRELAUNCH || '').toLowerCase()),
+  /** Promessa mostrata sulla landing: decidila tu, è un impegno verso chi si iscrive. */
+  waitlistOffer:
+    env.WAITLIST_OFFER || 'Chi si iscrive ora entra per primo e ha il prezzo di lancio riservato.',
+  mail: {
+    resendKey: env.RESEND_API_KEY || '',
+    from: env.MAIL_FROM || 'Bitora Social <social@bitora.it>',
+    replyTo: env.MAIL_REPLY_TO || '',
+  },
   get secureCookies() {
     return this.appUrl.startsWith('https://');
   },
@@ -78,5 +88,7 @@ export function features() {
     video: !!(config.higgsfield.key && config.higgsfield.videoModel),
     voice: !!config.elevenlabs.key,
     uploadpost: !!config.uploadpost.key,
+    mail: !!config.mail.resendKey,
+    prelaunch: config.prelaunch,
   };
 }

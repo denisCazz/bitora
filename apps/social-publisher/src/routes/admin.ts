@@ -16,7 +16,7 @@ import {
 } from '../billing/stripe.ts';
 import { month, now } from '../db.ts';
 import { HttpError, int, readJson, send, str } from '../http.ts';
-import { entitlement, isPlan, PLANS, usage } from '../plans.ts';
+import { entitlement, giveGift, isPlan, PLANS, usage } from '../plans.ts';
 import { toPublic, listAccounts } from '../accounts.ts';
 import { deleteProfile, uploadPostEnabled } from '../providers/uploadpost.ts';
 import { requireAdmin, type Ctx, type Route } from './context.ts';
@@ -197,18 +197,8 @@ export const adminRoutes: Route[] = [
           const months = Math.min(Math.max(int(body.months, 1), 1), 36);
           if (!isPlan(plan) || plan === 'free')
             throw new HttpError(400, 'Scegli un piano a pagamento');
-          const start =
-            sub?.gift_until && sub.gift_until > now() ? new Date(sub.gift_until) : new Date();
-          start.setMonth(start.getMonth() + months);
-          db.run(
-            'UPDATE subscriptions SET gift_plan = ?, gift_until = ?, gift_note = ?, updated_at = ? WHERE user_id = ?',
-            plan,
-            start.toISOString(),
-            str(body.note, 200) || null,
-            now(),
-            u.id
-          );
-          extra = { plan, months, until: start.toISOString() };
+          const until = giveGift(db, u.id, plan, months, str(body.note, 200) || null);
+          extra = { plan, months, until };
           break;
         }
         case 'gift-remove':

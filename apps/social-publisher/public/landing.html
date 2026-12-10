@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Bitora Social: i tuoi social, scritti e pubblicati in un minuto</title>
+    <meta
+      name="description"
+      content="Scrivi l'idea come la diresti a un amico: l'AI prepara il post giusto per Instagram, Facebook, LinkedIn e TikTok, con foto e video. Tu controlli e pubblichi. Iscriviti alla lista d'attesa."
+    />
+    <link rel="canonical" href="https://social.bitora.it/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="Bitora Social" />
+    <meta property="og:title" content="Bitora Social: i tuoi social in un minuto" />
+    <meta
+      property="og:description"
+      content="L'AI scrive i post per ogni social, tu controlli e pubblichi. Entra nella lista d'attesa."
+    />
+    <meta property="og:url" content="https://social.bitora.it/" />
+    <meta property="og:image" content="https://social.bitora.it/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="/fonts/unbounded-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/geist-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/landing.css" />
+    <script src="/landing.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#iscriviti">Vai all'iscrizione</a>
+    <header class="nav">
+      <a class="brand" href="/" aria-label="Bitora Social, home">
+        <span class="logo" aria-hidden="true">b</span><span>Bitora Social</span>
+      </a>
+      <a class="nav-link" href="/app">Accedi</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">In arrivo · Lista d'attesa aperta</p>
+          <h1>I tuoi social, scritti e pubblicati in un minuto.</h1>
+          <p class="lead">
+            Scrivi l'idea come la diresti a un amico. L'AI prepara il post giusto per Instagram,
+            Facebook, LinkedIn e TikTok, anche con foto e video. Tu controlli e pubblichi.
+          </p>
+
+          <div class="join card" id="iscriviti">
+            <form id="join-form" class="join-form" novalidate>
+              <label class="field"
+                >La tua email
+                <input
+                  class="input"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="nome@tuaattivita.it"
+                  required
+                />
+              </label>
+              <div class="two">
+                <label class="field"
+                  >Il tuo nome
+                  <input class="input" name="name" autocomplete="given-name" placeholder="Giulia" />
+                </label>
+                <label class="field"
+                  >La tua attività
+                  <select class="input" name="business">
+                    <option value="">Scegli…</option>
+                    <option>Bar, ristorante, pizzeria</option>
+                    <option>Negozio</option>
+                    <option>Parrucchiere, estetica, benessere</option>
+                    <option>Artigiano</option>
+                    <option>Professionista o studio</option>
+                    <option>Palestra o sport</option>
+                    <option>Agenzia o freelance</option>
+                    <option>Altro</option>
+                  </select>
+                </label>
+              </div>
+              <label class="hp" aria-hidden="true"
+                >Sito web <input name="website" tabindex="-1" autocomplete="off"
+              /></label>
+              <label class="check">
+                <input type="checkbox" name="consent" required />
+                <span
+                  >Voglio ricevere l'invito e le novità sul lancio. Ho letto l'<a
+                    href="https://bitora.it/privacy-policy"
+                    target="_blank"
+                    rel="noopener"
+                    >informativa privacy</a
+                  >. Puoi cancellarti con un clic.</span
+                >
+              </label>
+              <button class="btn big" type="submit">Voglio entrare per primo</button>
+              <p class="offer" id="offer"></p>
+              <p class="form-msg" id="form-msg" role="alert"></p>
+            </form>
+            <div id="join-status" class="join-status" hidden></div>
+          </div>
+          <p class="proof" id="proof" hidden></p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock-brief card">
+            <span class="mock-label">La tua idea</span>
+            <p>Giovedì sera quiz musicale, prima consumazione in omaggio per chi prenota</p>
+          </div>
+          <div class="mock-arrow">↓</div>
+          <div class="mock-posts">
+            <article class="mock-post card">
+              <header><span class="dot p-ig">ig</span><strong>Instagram</strong></header>
+              <div class="mock-img"></div>
+              <p>Giovedì si gioca 🎶 Quiz musicale dalle 21, e il primo drink lo offriamo noi…</p>
+            </article>
+            <article class="mock-post card">
+              <header><span class="dot p-fb">f</span><strong>Facebook</strong></header>
+              <p>Pronti a mettervi alla prova? Giovedì sera torna il nostro quiz musicale…</p>
+            </article>
+            <article class="mock-post card">
+              <header><span class="dot p-in">in</span><strong>LinkedIn</strong></header>
+              <p>Un locale vive delle sue serate. Giovedì proviamo un format nuovo…</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="come">
+        <h2 id="come">Come funziona</h2>
+        <ol class="steps">
+          <li class="card">
+            <span class="num">1</span>
+            <h3>Collega i tuoi social</h3>
+            <p>
+              Una volta sola, entrando nel sito di ogni social. La password resta tua: noi non la
+              vediamo.
+            </p>
+          </li>
+          <li class="card">
+            <span class="num">2</span>
+            <h3>Scrivi l'idea</h3>
+            <p>
+              Due righe bastano: "sabato saldi del 30%", "nuovo menù di primavera". L'AI scrive un
+              post diverso per ogni social, con il tono giusto.
+            </p>
+          </li>
+          <li class="card">
+            <span class="num">3</span>
+            <h3>Controlla e pubblica</h3>
+            <p>Correggi quello che vuoi, scegli dove uscire e pubblichi ovunque con un tocco.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="cosa">
+        <h2 id="cosa">Tutto quello che serve, niente di più</h2>
+        <div class="features">
+          <div class="feature card">
+            <h3>Un post per ogni social</h3>
+            <p>Instagram vuole emoji e hashtag, LinkedIn un tono professionale. Ci pensa l'AI.</p>
+          </div>
+          <div class="feature card">
+            <h3>Immagini e video con l'AI</h3>
+            <p>
+              Non hai la foto giusta? La crei descrivendola. E da una foto ottieni un breve video.
+            </p>
+          </div>
+          <div class="feature card">
+            <h3>Tutti i social in un posto</h3>
+            <p>
+              Instagram, Facebook, LinkedIn, TikTok, YouTube, X, Threads, Pinterest e Google
+              Business.
+            </p>
+          </div>
+          <div class="feature card">
+            <h3>Fatto per chi ha poco tempo</h3>
+            <p>Pochi pulsanti, grandi e chiari. Funziona dal telefono come dal computer.</p>
+          </div>
+          <div class="feature card">
+            <h3>Le persone dietro</h3>
+            <p>
+              Lo sviluppa Bitora, web agency di Carmagnola (TO). Se ti serve una mano, rispondiamo
+              noi.
+            </p>
+          </div>
+          <div class="feature card">
+            <h3>Nessun vincolo</h3>
+            <p>Abbonamento mensile, disdici quando vuoi dal tuo account.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="prezzi">
+        <h2 id="prezzi">Prezzi chiari</h2>
+        <p class="section-lead" id="prezzi-lead">
+          Prezzi mensili. Agli iscritti alla lista d'attesa riserviamo il prezzo di lancio.
+        </p>
+        <div class="plans" id="plans"></div>
+      </section>
+
+      <section class="section" aria-labelledby="faq">
+        <h2 id="faq">Domande frequenti</h2>
+        <div class="faq">
+          <details class="card">
+            <summary>Quando apre?</summary>
+            <p>
+              Stiamo facendo entrare le prime attività un po' alla volta, in ordine di lista. Chi è
+              più in alto, anche grazie agli amici invitati, riceve l'invito per primo via email.
+            </p>
+          </details>
+          <details class="card">
+            <summary>Devo darvi le password dei miei social?</summary>
+            <p>
+              No. Colleghi ogni social entrando nel suo sito ufficiale e puoi revocare l'accesso
+              quando vuoi, sia da noi che dal social.
+            </p>
+          </details>
+          <details class="card">
+            <summary>Pubblica da solo senza che io controlli?</summary>
+            <p>
+              No. L'AI prepara le bozze, tu le leggi, le correggi se serve e decidi tu quando
+              pubblicare.
+            </p>
+          </details>
+          <details class="card">
+            <summary>Iscrivermi alla lista mi impegna a qualcosa?</summary>
+            <p>
+              No. È gratis e non ti chiediamo carte di pagamento. Ti scriviamo solo per l'invito e
+              le novità sul lancio, e ti cancelli con un clic.
+            </p>
+          </details>
+          <details class="card">
+            <summary>Come salgo in classifica?</summary>
+            <p>
+              Dopo l'iscrizione ricevi un link personale. Ogni amico che si iscrive da quel link e
+              conferma la sua email ti fa salire.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section final card">
+        <h2>Pronto a risparmiare ore ogni settimana?</h2>
+        <a class="btn big" href="#iscriviti">Iscriviti alla lista d'attesa</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Bitora Social è un prodotto di <a href="https://bitora.it" rel="noopener">Bitora</a>,
+        Carmagnola (TO). <a href="https://bitora.it/privacy-policy" rel="noopener">Privacy</a> ·
+        <a href="https://bitora.it/cookie-policy" rel="noopener">Cookie</a>
+      </p>
+    </footer>
+
+    <dialog id="leave" class="dialog">
+      <form method="dialog" class="stack">
+        <h2>Vuoi uscire dalla lista d'attesa?</h2>
+        <p>Cancelliamo la tua iscrizione e non ti scriviamo più.</p>
+        <div class="row">
+          <button class="btn ghost" value="no">No, resto</button>
+          <button class="btn danger" value="si" id="leave-yes">Sì, cancellami</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

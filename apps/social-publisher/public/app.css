@@ -1326,3 +1326,7 @@ dialog.drawer {
     transform: none;
   }
 }
+.auth a {
+  color: var(--blue);
+  font-weight: 500;
+}

@@ -26,7 +26,9 @@ const state = {
   studio: { prompt: '', motion: '', text: '', voiceId: '' },
   aspect: '4:5',
   authMode: 'login',
-  admin: { tab: 'users', q: '', users: null, overview: null, audit: null },
+  pub: null,
+  invite: null,
+  admin: { tab: 'users', q: '', users: null, overview: null, audit: null, waitlist: null },
 };
 
 // ---------- utilità ----------
@@ -257,21 +259,29 @@ function shell(view, content) {
 
 // ---------- accesso ----------
 function authView() {
-  const signup = state.authMode === 'signup';
+  const inv = state.invite;
+  const signup = state.authMode === 'signup' || !!inv;
+  const closed = state.pub?.prelaunch && !inv;
+  const switchLine = signup
+    ? `Hai già un account? <button type="button" class="textlink" data-action="auth-mode">Accedi</button>`
+    : closed
+      ? `Non hai ancora un invito? <a href="/">Iscriviti alla lista d’attesa</a>`
+      : `Non hai un account? <button type="button" class="textlink" data-action="auth-mode">Registrati gratis</button>`;
   return `
   <div class="auth"><form class="card" data-form="${signup ? 'signup' : 'login'}" novalidate>
     <span class="brand"><span class="brand-mark">b</span><span class="brand-name">Bitora Social</span></span>
     <div class="stack">
-      <h1>${signup ? 'Crea il tuo account' : 'Bentornato'}</h1>
+      <h1>${inv ? 'Il tuo invito è arrivato' : signup ? 'Crea il tuo account' : 'Bentornato'}</h1>
       <p class="muted">${signup ? 'Scrivi cosa vuoi comunicare: i post per ogni social li prepara l’AI.' : 'Accedi per preparare e pubblicare i tuoi post.'}</p>
+      ${inv?.gift ? `<p class="pill ok">In regalo: ${inv.gift.months === 1 ? 'un mese' : `${inv.gift.months} mesi`} del piano ${esc(inv.gift.plan)}</p>` : ''}
     </div>
-    ${signup ? `<label class="field">Nome<input class="input" name="name" autocomplete="name" required /></label>` : ''}
-    <label class="field">Email<input class="input" name="email" type="email" autocomplete="email" required autofocus /></label>
+    ${inv ? `<input type="hidden" name="invite" value="${esc(inv.token)}" />` : ''}
+    ${signup ? `<label class="field">Nome<input class="input" name="name" autocomplete="name" value="${esc(inv?.name ?? '')}" required /></label>` : ''}
+    <label class="field">Email<input class="input" name="email" type="email" autocomplete="email" value="${esc(inv?.email ?? '')}" ${inv ? 'readonly' : 'autofocus'} required /></label>
     <label class="field">Password<input class="input" name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" minlength="10" required />
       ${signup ? '<span class="hint">Almeno 10 caratteri.</span>' : ''}</label>
     <button class="btn big" type="submit">${signup ? 'Crea account' : 'Accedi'}</button>
-    <p class="muted small">${signup ? 'Hai già un account?' : 'Non hai un account?'}
-      <button type="button" class="textlink" data-action="auth-mode">${signup ? 'Accedi' : 'Registrati gratis'}</button></p>
+    <p class="muted small">${switchLine}</p>
   </form></div>`;
 }
 
@@ -620,6 +630,8 @@ function adminView() {
               .join('')}</tbody></table></div>`
             : `<p class="muted">Nessun utente trovato.</p>`
       }`;
+  } else if (a.tab === 'waitlist') {
+    body = waitlistAdmin(a.waitlist);
   } else {
     body = !a.audit
       ? '<div class="skeleton"></div>'
@@ -636,6 +648,7 @@ function adminView() {
   <section class="card stack">
     <div class="segmented" role="group" aria-label="Vista">${[
       ['users', 'Utenti'],
+      ['waitlist', 'Lista d’attesa'],
       ['audit', 'Registro attività'],
     ]
       .map(
@@ -645,6 +658,47 @@ function adminView() {
       .join('')}</div>
     ${body}
   </section>`;
+}
+
+function waitlistAdmin(w) {
+  if (!w) return '<div class="skeleton"></div>';
+  const st = w.stats;
+  const plans = (state.me.plans || []).filter(p => p.priceEur > 0);
+  return `
+    <div class="stats">
+      <div class="stat"><b>${n(st.confirmed)}</b><span>Confermati, ${n(st.total)} in tutto</span></div>
+      <div class="stat"><b>${n(st.last24h)}</b><span>Ultime 24 ore</span></div>
+      <div class="stat"><b>${n(st.fromReferral)}</b><span>Arrivati da un amico</span></div>
+      <div class="stat"><b>${n(st.invited)}</b><span>Invitati, ${n(st.joined)} entrati</span></div>
+    </div>
+    <form class="card stack" data-form="waitlist-invite">
+      <h3>Invita i primi della classifica</h3>
+      <p class="muted small">Solo confermati non ancora invitati, in ordine di classifica. Ricevono un link personale per creare l’account${state.me.features.mail ? ' via email' : ''}.</p>
+      <div class="row">
+        <label class="field">Quanti<input class="input" name="count" type="number" min="1" max="500" value="20" /></label>
+        <label class="field">Regalo<select class="select" name="giftPlan"><option value="">Nessuno</option>${plans.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
+        <label class="field">Mesi<input class="input" name="giftMonths" type="number" min="1" max="12" value="1" /></label>
+      </div>
+      <div class="row"><button class="btn" type="button" data-action="waitlist-invite">${icon('send')}Manda gli inviti</button>
+      <a class="btn ghost" href="/api/admin/waitlist.csv" download>Scarica CSV</a></div>
+    </form>
+    ${
+      w.rows.length
+        ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Iscritto</th><th>Attività</th><th>Amici</th><th>Stato</th><th>Data</th><th></th></tr></thead><tbody>
+      ${w.rows
+        .map(
+          (r, i) => `<tr><td>${r.confirmed ? i + 1 : '—'}</td>
+          <td><div><strong>${esc(r.name || '—')}</strong><br /><small class="muted">${esc(r.email)}</small></div></td>
+          <td>${esc(r.business || '—')}${r.source ? `<br /><small class="muted">${esc(r.source)}</small>` : ''}</td>
+          <td>${n(r.refs)}</td>
+          <td>${r.joined ? '<span class="pill ok">Entrato</span>' : r.invitedAt ? '<span class="pill blue">Invitato</span>' : r.confirmed ? '<span class="pill">In attesa</span>' : '<span class="pill warn">Da confermare</span>'}</td>
+          <td>${fmtDate(r.createdAt)}</td>
+          <td><div class="row">${r.confirmed && !r.invitedAt ? `<button class="btn soft" type="button" data-action="waitlist-invite" data-id="${r.id}">Invita</button>` : ''}
+          <button class="icon-btn" type="button" data-action="waitlist-delete" data-id="${r.id}" aria-label="Cancella ${esc(r.email)}">${icon('trash')}</button></div></td></tr>`
+        )
+        .join('')}</tbody></table></div>`
+        : '<p class="muted">Ancora nessun iscritto. Condividi la landing!</p>'
+    }`;
 }
 
 function planPill(u) {
@@ -678,6 +732,9 @@ const ACTIONS = {
   password_reset: 'ha reimpostato la password di',
   password_change: 'ha cambiato la password di',
   impersonate_start: 'è entrato come',
+  waitlist_invite: 'ha mandato inviti dalla lista d’attesa',
+  waitlist_delete: 'ha cancellato un iscritto dalla lista d’attesa',
+  uploadpost_link: 'ha aperto il collegamento social di',
   impersonate_stop: 'è uscito da',
   user_create: 'ha creato',
   user_delete: 'ha eliminato un utente',
@@ -791,7 +848,23 @@ async function syncUploadPost(reset) {
 
 async function onRoute() {
   const { view, params } = route();
-  if (!state.me) return render();
+  if (!state.me) {
+    const t = view === 'iscriviti' ? params.get('invito') : null;
+    if (t && state.invite?.token !== t) {
+      try {
+        state.invite = { token: t, ...(await api('POST', '/api/auth/invite', { invite: t })) };
+      } catch (err) {
+        state.invite = null;
+        toast(err.message, 'bad');
+      }
+    }
+    return render();
+  }
+  if (view === 'iscriviti') {
+    state.invite = null;
+    history.replaceState(null, '', '#crea');
+    return onRoute();
+  }
   closeDialogs();
   // Esiti che arrivano da OAuth o Stripe nell'URL: diventano un messaggio e spariscono.
   if (params.get('errore')) toast(params.get('errore'), 'bad');
@@ -1233,8 +1306,49 @@ document.addEventListener('click', async e => {
     case 'admin-tab':
       state.admin.tab = el.dataset.v;
       if (el.dataset.v === 'audit') state.admin.audit = await api('GET', '/api/admin/audit');
+      if (el.dataset.v === 'waitlist')
+        state.admin.waitlist = await api('GET', '/api/admin/waitlist');
       render();
       return;
+    case 'waitlist-invite':
+      await busy(el, async () => {
+        const f = el.closest('form') || root.querySelector('[data-form="waitlist-invite"]');
+        const fd = Object.fromEntries(new FormData(f));
+        const ids = el.dataset.id ? [el.dataset.id] : undefined;
+        const out = await api('POST', '/api/admin/waitlist/invite', {
+          ids,
+          count: Number(fd.count || 0),
+          giftPlan: fd.giftPlan,
+          giftMonths: Number(fd.giftMonths || 1),
+        });
+        state.admin.waitlist = await api('GET', '/api/admin/waitlist');
+        render();
+        const unsent = out.filter(o => !o.emailed);
+        if (!unsent.length)
+          return toast(`${plural(out.length, 'invito inviato', 'inviti inviati')} per email`);
+        openDialog(`<div class="dialog-head"><h2>${plural(out.length, 'invito creato', 'inviti creati')}</h2>${closeBtn()}</div>
+          <p class="muted">${unsent.length === out.length ? 'L’email non è configurata: manda tu questi link personali.' : 'Questi non sono partiti per email: mandali tu.'}</p>
+          <textarea class="textarea" readonly rows="8">${esc(unsent.map(o => `${o.email}\t${o.link}${o.error ? `\t(${o.error})` : ''}`).join('\n'))}</textarea>`);
+      });
+      return;
+    case 'waitlist-delete': {
+      const r = state.admin.waitlist?.rows.find(x => x.id === el.dataset.id);
+      confirmDialog(
+        `Togliere ${r?.email} dalla lista?`,
+        'I suoi dati vengono cancellati (diritto all’oblio).',
+        'Cancella',
+        async () => {
+          await busy(null, async () => {
+            await api('DELETE', `/api/admin/waitlist/${el.dataset.id}`);
+            state.admin.waitlist = await api('GET', '/api/admin/waitlist');
+            closeDialogs();
+            render();
+          });
+        },
+        true
+      );
+      return;
+    }
     case 'admin-open':
       await busy(null, () => openAdminUser(el.dataset.id));
       return;
@@ -1341,6 +1455,9 @@ async function bootData() {
 window.addEventListener('hashchange', onRoute);
 
 (async function start() {
+  state.pub = await fetch('/api/public')
+    .then(r => r.json())
+    .catch(() => null);
   await loadMe();
   if (state.me) await bootData().catch(() => {});
   onRoute();

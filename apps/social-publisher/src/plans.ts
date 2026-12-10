@@ -170,3 +170,28 @@ export function assertAccountSlot(db: Db, userId: string, role: string, adding =
     );
   }
 }
+
+/** Regalo: il piano vale fino alla data, senza Stripe e senza addebiti. Si somma a un regalo in corso. */
+export function giveGift(
+  db: Db,
+  userId: string,
+  plan: PlanId,
+  months: number,
+  note: string | null
+) {
+  const sub = db.get<{ gift_until: string | null }>(
+    'SELECT gift_until FROM subscriptions WHERE user_id = ?',
+    userId
+  );
+  const until = sub?.gift_until && sub.gift_until > now() ? new Date(sub.gift_until) : new Date();
+  until.setMonth(until.getMonth() + months);
+  db.run(
+    'UPDATE subscriptions SET gift_plan = ?, gift_until = ?, gift_note = ?, updated_at = ? WHERE user_id = ?',
+    plan,
+    until.toISOString(),
+    note,
+    now(),
+    userId
+  );
+  return until.toISOString();
+}

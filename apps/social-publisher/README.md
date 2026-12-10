@@ -56,6 +56,25 @@ npm test                 # 19 test, tutti i servizi esterni simulati
 Ogni integrazione si accende quando trova le sue variabili. Se mancano, l'interfaccia
 lo dice ("non ancora attiva") invece di dare errori.
 
+## Pre-lancio e lista d'attesa
+
+Con `PRELAUNCH=1` chi visita `/` vede la landing (`public/landing.html`) con l'iscrizione alla
+lista d'attesa; chi ha già una sessione vede l'app, che resta sempre raggiungibile su `/app`.
+La registrazione è chiusa: entrano solo gli admin (`ADMIN_EMAILS`) e chi ha un invito.
+
+- **Doppio opt-in**: con `RESEND_API_KEY` l'iscrizione vale solo dopo il clic sul link
+  nell'email. Senza chiave email l'iscrizione è confermata subito (utile in prova).
+- **Classifica**: ogni iscritto ha un link `/?ref=codice`; ogni amico confermato lo fa salire.
+- **Origine**: i parametri `utm_*` del primo link visitato finiscono nella colonna "Origine".
+- **Inviti** (Admin › Lista d'attesa): i primi N confermati, o uno alla volta, ricevono un
+  link personale valido una volta sola, con un regalo facoltativo (piano e mesi) che si attiva
+  quando creano l'account. Senza email l'app mostra i link da mandare a mano.
+- **Privacy**: consenso obbligatorio, link di cancellazione in ogni email, cancellazione
+  dall'admin, CSV senza formule (sicuro da aprire in Excel). Campo trappola e limite di 6
+  iscrizioni ogni 10 minuti per rete contro i bot.
+- La promessa sulla landing è `WAITLIST_OFFER`. Il piano della campagna è in
+  `marketing/campagna-prelancio.md`.
+
 ## Configurare le integrazioni
 
 **Upload-Post (consigliato: è lo strato di pubblicazione)**: con `UPLOADPOST_API_KEY`

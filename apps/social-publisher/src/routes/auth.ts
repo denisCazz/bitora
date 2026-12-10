@@ -14,9 +14,10 @@ import {
   hashPassword,
   validatePassword,
 } from '../auth.ts';
-import { features } from '../config.ts';
+import { config, features } from '../config.ts';
 import { clientIp, HttpError, readJson, send, str } from '../http.ts';
-import { entitlement, PLANS, usage } from '../plans.ts';
+import { entitlement, giveGift, isPlan, PLANS, usage } from '../plans.ts';
+import { byInvite } from '../waitlist.ts';
 import { requireUser, type Ctx, type Route } from './context.ts';
 
 function me(ctx: Ctx) {
@@ -52,15 +53,50 @@ function me(ctx: Ctx) {
 export const authRoutes: Route[] = [
   {
     method: 'POST',
+    pattern: /^\/api\/auth\/invite$/,
+    async handler(ctx) {
+      const body = await readJson(ctx.req);
+      const inv = byInvite(ctx.db, str(body.invite, 100));
+      if (!inv) throw new HttpError(404, 'Invito non valido o già usato');
+      send(ctx.res, 200, {
+        email: inv.email,
+        name: inv.name,
+        gift:
+          inv.gift_plan && isPlan(inv.gift_plan)
+            ? { plan: PLANS[inv.gift_plan].name, months: inv.gift_months ?? 1 }
+            : null,
+      });
+    },
+  },
+  {
+    method: 'POST',
     pattern: /^\/api\/auth\/signup$/,
     async handler(ctx) {
       const body = await readJson(ctx.req);
+      const email = normalizeEmail(str(body.email));
+      const inv = byInvite(ctx.db, str(body.invite, 100));
+      // Pre-lancio: si entra solo con l'invito ricevuto dalla lista d'attesa (gli admin sempre).
+      if (config.prelaunch && !config.adminEmails.includes(email)) {
+        if (!inv)
+          throw new HttpError(
+            403,
+            'Per ora si entra solo su invito: iscriviti alla lista d’attesa',
+            'invite_required'
+          );
+      }
+      if (inv && inv.email !== email)
+        throw new HttpError(403, 'Usa la stessa email con cui ti sei iscritto alla lista d’attesa');
       const user = await createUser(ctx.db, {
-        email: str(body.email),
+        email,
         password: str(body.password, 300),
-        name: str(body.name, 100),
+        name: str(body.name, 100) || inv?.name || '',
       });
-      audit(ctx.db, user.id, 'signup', user.id);
+      if (inv) {
+        ctx.db.run('UPDATE waitlist SET joined_user_id = ? WHERE id = ?', user.id, inv.id);
+        if (inv.gift_plan && isPlan(inv.gift_plan))
+          giveGift(ctx.db, user.id, inv.gift_plan, inv.gift_months ?? 1, 'Lista d’attesa');
+      }
+      audit(ctx.db, user.id, 'signup', user.id, inv ? { waitlist: true } : null);
       const token = createSession(ctx.db, user.id);
       ctx.session = { user, impersonator: null, tokenHash: '' };
       send(ctx.res, 201, me(ctx), { 'Set-Cookie': sessionCookie(token) });
