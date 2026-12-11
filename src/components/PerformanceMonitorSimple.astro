@@ -1,4 +1,4 @@
-﻿---
+---
 // Monitoraggio performance base
 ---
 
@@ -42,13 +42,61 @@
         });
       });
 
-      let startTime = Date.now();
-      window.addEventListener('beforeunload', function () {
-        const timeOnPage = Math.round((Date.now() - startTime) / 1000);
-        track('time_on_page', {
-          value: timeOnPage,
-        });
+      // Durata visita: Umami la calcola tra il primo e l'ultimo evento ricevuto.
+      // beforeunload su mobile e nei browser in-app (Instagram, Facebook) spesso
+      // non scatta, quindi si usa visibilitychange/pagehide più un heartbeat
+      // mentre la scheda è visibile.
+      const HEARTBEAT_MS = 15000;
+      const HEARTBEAT_MAX = 120; // 30 minuti al massimo per pagina
+      let visibleSince = document.visibilityState === 'visible' ? Date.now() : 0;
+      let activeMs = 0;
+      let sentSeconds = -1;
+      let beats = 0;
+      let timer = null;
+
+      function activeSeconds() {
+        const now = Date.now();
+        return Math.round((activeMs + (visibleSince ? now - visibleSince : 0)) / 1000);
+      }
+
+      function sendTimeOnPage() {
+        const seconds = activeSeconds();
+        if (seconds <= 0 || seconds === sentSeconds) return;
+        sentSeconds = seconds;
+        track('time_on_page', { value: seconds });
+      }
+
+      function startHeartbeat() {
+        if (timer || beats >= HEARTBEAT_MAX) return;
+        timer = setInterval(function () {
+          beats++;
+          track('heartbeat', { value: activeSeconds() });
+          if (beats >= HEARTBEAT_MAX) stopHeartbeat();
+        }, HEARTBEAT_MS);
+      }
+
+      function stopHeartbeat() {
+        if (timer) clearInterval(timer);
+        timer = null;
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') {
+          if (visibleSince) activeMs += Date.now() - visibleSince;
+          visibleSince = 0;
+          stopHeartbeat();
+          sendTimeOnPage();
+        } else {
+          visibleSince = Date.now();
+          startHeartbeat();
+        }
       });
+      window.addEventListener('pagehide', function () {
+        stopHeartbeat();
+        sendTimeOnPage();
+      });
+
+      if (visibleSince) startHeartbeat();
     }
 
     if (document.readyState === 'loading') {
