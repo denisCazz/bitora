@@ -339,7 +339,7 @@ const inviato = Astro.url.searchParams.get('inviato') === '1';
 
 <script>
   type BitoraWindow = Window & {
-    bitoraTrack?: (eventName: string, props?: Record<string, string>) => void;
+    bitoraTrack?: (eventName: string, props?: Record<string, string>) => Promise<void> | void;
   };
 
   function getParam(name: string): string {
@@ -355,16 +355,19 @@ const inviato = Astro.url.searchParams.get('inviato') === '1';
       const el = document.getElementById(id) as HTMLInputElement | null;
       if (el) el.value = value;
     };
+    // Prima pagina della sessione (es. arrivo da Instagram), non solo questa URL.
+    const attr = window.bitoraAttribution?.() ?? null;
+    const viaRef = attr && attr.channel !== 'direct';
     set('form_ts', String(Date.now()));
-    set('landing_page', window.location.href);
-    set('referrer', document.referrer || '');
-    set('utm_source', getParam('utm_source'));
-    set('utm_medium', getParam('utm_medium'));
-    set('utm_campaign', getParam('utm_campaign'));
-    set('utm_content', getParam('utm_content'));
-    set('utm_term', getParam('utm_term'));
-    set('gclid', getParam('gclid'));
-    set('fbclid', getParam('fbclid'));
+    set('landing_page', attr?.landing || window.location.href);
+    set('referrer', attr?.referrer || document.referrer || '');
+    set('utm_source', attr?.source || (viaRef ? attr.referrer_host : '') || getParam('utm_source'));
+    set('utm_medium', attr?.medium || (viaRef ? attr.channel : '') || getParam('utm_medium'));
+    set('utm_campaign', attr?.campaign || getParam('utm_campaign'));
+    set('utm_content', attr?.content || getParam('utm_content'));
+    set('utm_term', attr?.term || getParam('utm_term'));
+    set('gclid', attr?.gclid || getParam('gclid'));
+    set('fbclid', attr?.fbclid || getParam('fbclid'));
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -408,8 +411,10 @@ const inviato = Astro.url.searchParams.get('inviato') === '1';
         const payload = await res.json().catch(() => null);
 
         if (res.ok && payload && payload.ok) {
-          w.bitoraTrack?.('lead_form_submit', { location: 'richiedi-demo', form_type: 'demo' });
-          w.bitoraTrack?.('generate_lead', { location: 'richiedi-demo', form_type: 'demo' });
+          await Promise.all([
+            w.bitoraTrack?.('lead_form_submit', { location: 'richiedi-demo', form_type: 'demo' }),
+            w.bitoraTrack?.('generate_lead', { location: 'richiedi-demo', form_type: 'demo' }),
+          ]);
           try {
             if (typeof (window as any).fbq === 'function') {
               (window as any).fbq('track', 'Lead', { content_name: 'demo-gestione-interventi' });

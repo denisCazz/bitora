@@ -60,8 +60,10 @@ export function ctaSpec(variant: string, topic?: string, category?: string): Cta
   };
 }
 
+// Link interni senza utm_*: in Umami una pageview con UTM interni sostituisce
+// la sorgente reale (es. Instagram → "blog") e il lead finisce nel canale sbagliato.
 export function ctaHrefWithArticle(href: string, slug: string): string {
   const joiner = href.includes('?') ? '&' : '?';
   if (href.startsWith('http')) return href;
-  return `${href}${joiner}utm_source=blog&utm_medium=article&utm_campaign=${encodeURIComponent(slug)}`;
+  return `${href}${joiner}from=blog&article=${encodeURIComponent(slug)}`;
 }
