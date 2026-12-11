@@ -326,7 +326,9 @@ const quote = testimonials.find(t => t.company === 'Mistral Impianti');
 </Layout>
 
 <script>
-  type Tracker = Window & { bitoraTrack?: (n: string, p?: Record<string, string>) => void };
+  type Tracker = Window & {
+    bitoraTrack?: (n: string, p?: Record<string, string>) => Promise<void> | void;
+  };
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
@@ -376,6 +378,18 @@ const quote = testimonials.find(t => t.company === 'Mistral Impianti');
     ].join('\n');
     data.set('messaggio', `${String(data.get('messaggio') || '').trim()}\n\n${extras}`);
     const params = new URLSearchParams(window.location.search);
+    const attr = window.bitoraAttribution?.() ?? null;
+    const attrMap: Record<string, string> = attr
+      ? {
+          utm_source: attr.source || (attr.channel !== 'direct' ? attr.referrer_host : ''),
+          utm_medium: attr.medium || (attr.channel !== 'direct' ? attr.channel : ''),
+          utm_campaign: attr.campaign,
+          utm_content: attr.content,
+          utm_term: attr.term,
+          gclid: attr.gclid,
+          fbclid: attr.fbclid,
+        }
+      : {};
     [
       'utm_source',
       'utm_medium',
@@ -385,11 +399,12 @@ const quote = testimonials.find(t => t.company === 'Mistral Impianti');
       'gclid',
       'fbclid',
     ].forEach(k => {
-      const v = params.get(k);
+      const v = attrMap[k] || params.get(k);
       if (v) data.set(k, v);
     });
-    data.set('landing_page', window.location.pathname);
-    if (document.referrer) data.set('referrer', document.referrer);
+    data.set('landing_page', attr?.landing || window.location.pathname);
+    const ref = attr?.referrer || document.referrer;
+    if (ref) data.set('referrer', ref);
 
     try {
       const res = await fetch('/api/contact/', {
@@ -400,7 +415,7 @@ const quote = testimonials.find(t => t.company === 'Mistral Impianti');
       const isJson = (res.headers.get('content-type') || '').includes('application/json');
       const payload = isJson ? await res.json().catch(() => null) : null;
       if (res.ok && payload?.ok) {
-        (window as Tracker).bitoraTrack?.('lead_form_submit', {
+        await (window as Tracker).bitoraTrack?.('lead_form_submit', {
           location: 'contattaci',
           argomento: String(data.get('argomento') || ''),
         });

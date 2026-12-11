@@ -419,9 +419,14 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
       const status = form.querySelector('[data-lead-status]') as HTMLElement | null;
       const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
       if (submit) submit.disabled = true;
-      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(
-        () => null
-      );
+      const body = new FormData(form);
+      const attr = window.bitoraAttribution?.() ?? null;
+      if (attr && attr.channel !== 'direct') {
+        body.set('utm_source', attr.source || attr.referrer_host);
+        body.set('utm_medium', attr.medium || attr.channel);
+        if (attr.campaign) body.set('utm_campaign', attr.campaign);
+      }
+      const response = await fetch(form.action, { method: 'POST', body }).catch(() => null);
       const json = response ? await response.json().catch(() => ({ ok: false })) : { ok: false };
       if (submit) submit.disabled = false;
       if (status) {

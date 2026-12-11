@@ -1,4 +1,4 @@
-﻿---
+---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -375,7 +375,6 @@ const graph = {
         updateConsentMode(consent);
         if (consent && consent.analytics) {
           loadGA4();
-          loadUmami();
         }
         if (consent && consent.marketing) {
           loadGoogleAds();
@@ -384,6 +383,9 @@ const graph = {
       }
 
       function bootConsentTags() {
+        // Umami self-hosted non usa cookie né identificatori persistenti e non
+        // salva l'IP: statistica anonima, caricata anche senza consenso.
+        loadUmami();
         applyTagLoading(getCookieConsent());
       }
 
@@ -392,11 +394,104 @@ const graph = {
         applyTagLoading(e.detail || getCookieConsent());
       });
 
+      // Attribuzione della prima pagina della sessione: gli eventi lead partono
+      // da /contattaci o da altre pagine interne, dove referrer e UTM originali
+      // (Instagram, Facebook, LinkedIn…) sono già persi.
+      var ATTR_KEY = 'bitora_attr';
+      var SOCIAL_RE =
+        /(instagram|facebook|fb\.com|fb\.me|linkedin|lnkd\.in|(^|\.)t\.co$|twitter|(^|\.)x\.com$|tiktok|threads\.net|youtube|youtu\.be|pinterest|reddit)/i;
+      var SEARCH_RE = /(google\.|bing\.|duckduckgo|yahoo\.|ecosia|qwant|baidu|yandex)/i;
+      var MESSAGING_RE = /(whatsapp|wa\.me|telegram|t\.me$)/i;
+
+      function classifyChannel(a, refHost, rawRef) {
+        var medium = (a.medium || '').toLowerCase();
+        var source = (a.source || '').toLowerCase();
+        if (medium) {
+          if (/paid.?social|social.?paid|^(cpc|ppc|paid)$/.test(medium) && SOCIAL_RE.test(source))
+            return 'paid_social';
+          if (/social|^sm$|^so$/.test(medium)) return 'social';
+          if (/^(cpc|ppc|paid|paidsearch|paid_search)$/.test(medium)) return 'paid_search';
+          if (/e-?mail|newsletter/.test(medium)) return 'email';
+          if (/qr|offline|print|nfc/.test(medium)) return 'offline';
+        }
+        if (source && SOCIAL_RE.test(source)) return 'social';
+        if (a.fbclid) return 'social';
+        if (a.gclid) return 'paid_search';
+        var refTarget = refHost || rawRef;
+        if (refTarget) {
+          if (SOCIAL_RE.test(refTarget)) return 'social';
+          if (MESSAGING_RE.test(refTarget)) return 'messaging';
+          if (SEARCH_RE.test(refTarget)) return 'organic_search';
+          return 'referral';
+        }
+        return source ? 'campaign' : 'direct';
+      }
+
+      function captureAttribution() {
+        try {
+          if (sessionStorage.getItem(ATTR_KEY)) return;
+          var p = new URLSearchParams(location.search);
+          var rawRef = document.referrer || '';
+          var refHost = '';
+          try {
+            refHost = rawRef ? new URL(rawRef).hostname.replace(/^www\./, '') : '';
+          } catch (e) {}
+          var ownHost = location.hostname.replace(/^www\./, '');
+          if (refHost === ownHost) {
+            refHost = '';
+            rawRef = '';
+          }
+          var a = {
+            source: p.get('utm_source') || '',
+            medium: p.get('utm_medium') || '',
+            campaign: p.get('utm_campaign') || '',
+            content: p.get('utm_content') || '',
+            term: p.get('utm_term') || '',
+            fbclid: p.get('fbclid') || '',
+            gclid: p.get('gclid') || '',
+            referrer: rawRef,
+            referrer_host: refHost || (rawRef ? rawRef.split('/')[2] || rawRef : ''),
+            landing: location.pathname,
+          };
+          a.channel = classifyChannel(a, refHost, rawRef);
+          sessionStorage.setItem(ATTR_KEY, JSON.stringify(a));
+        } catch (e) {}
+      }
+      captureAttribution();
+
+      window.bitoraAttribution = function () {
+        try {
+          return JSON.parse(sessionStorage.getItem(ATTR_KEY) || 'null');
+        } catch (e) {
+          return null;
+        }
+      };
+
+      var LEAD_EVENTS = ['lead_form_submit', 'generate_lead', 'roi_report_submit'];
+
+      // Ritorna una Promise che si risolve quando Umami ha ricevuto l'evento
+      // (o dopo un timeout), così chi fa redirect subito dopo non lo perde.
       window.bitoraTrack = function (eventName, props) {
         props = props || {};
+        if (LEAD_EVENTS.indexOf(eventName) !== -1) {
+          var attr = window.bitoraAttribution();
+          if (attr) {
+            props = Object.assign(
+              {
+                channel: attr.channel,
+                first_source: attr.source || attr.referrer_host || '(direct)',
+                first_medium: attr.medium || '',
+                first_campaign: attr.campaign || '',
+                first_landing: attr.landing || '',
+              },
+              props
+            );
+          }
+        }
+        var pending = null;
         try {
           if (typeof umami !== 'undefined' && umami.track) {
-            umami.track(eventName, props);
+            pending = umami.track(eventName, props);
           }
         } catch (e) {}
         try {
@@ -422,6 +517,12 @@ const graph = {
             fbq('track', 'Lead', props);
           }
         } catch (e) {}
+        return Promise.race([
+          Promise.resolve(pending).catch(function () {}),
+          new Promise(function (resolve) {
+            setTimeout(resolve, 800);
+          }),
+        ]);
       };
 
       function bindTrackableClicks() {
