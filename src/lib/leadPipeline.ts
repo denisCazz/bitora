@@ -98,7 +98,10 @@ export function formatLeadAlert(lead: SiteLead): string {
     source ? `\n📈 ${e(source)}` : '',
     lead.landingPage ? `🔗 ${e(lead.landingPage.slice(0, 300))}` : '',
   ];
-  return lines.filter((l, i, arr) => l !== '' || arr[i - 1] !== '').join('\n').trim();
+  return lines
+    .filter((l, i, arr) => l !== '' || arr[i - 1] !== '')
+    .join('\n')
+    .trim();
 }
 
 export async function notifyLeadTelegram(lead: SiteLead): Promise<void> {

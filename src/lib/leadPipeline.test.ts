@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatLeadAlert, runLeadPipeline, sendLeadToCaller, notifyLeadTelegram } from './leadPipeline';
+import {
+  formatLeadAlert,
+  runLeadPipeline,
+  sendLeadToCaller,
+  notifyLeadTelegram,
+} from './leadPipeline';
 
 const lead = {
   name: 'Mario <Rossi>',
@@ -53,14 +58,14 @@ test('AI Caller e Telegram: payload e autorizzazione corretti, errori assorbiti'
   try {
     await sendLeadToCaller(lead);
     await notifyLeadTelegram(lead);
-    const caller = calls.find((c) => c.url === 'https://caller.example/inbound');
+    const caller = calls.find(c => c.url === 'https://caller.example/inbound');
     assert.ok(caller);
     assert.equal((caller.init.headers as Record<string, string>).Authorization, 'Bearer tok');
     const body = JSON.parse(String(caller.init.body));
     assert.equal(body.source, 'bitora');
     assert.equal(body.topic, 'ecommerce-b2b');
     assert.deepEqual(body.details, { budget: '5-10k', tempi: 'Entro 3 mesi' });
-    const tg = calls.find((c) => c.url.includes('api.telegram.org/botbot/sendMessage'));
+    const tg = calls.find(c => c.url.includes('api.telegram.org/botbot/sendMessage'));
     assert.ok(tg);
     assert.equal(JSON.parse(String(tg.init.body)).chat_id, '42');
   } finally {
