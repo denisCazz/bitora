@@ -1,4 +1,4 @@
-﻿---
+---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -375,7 +375,6 @@ const graph = {
         updateConsentMode(consent);
         if (consent && consent.analytics) {
           loadGA4();
-          loadUmami();
         }
         if (consent && consent.marketing) {
           loadGoogleAds();
@@ -384,6 +383,9 @@ const graph = {
       }
 
       function bootConsentTags() {
+        // Umami self-hosted non usa cookie né identificatori persistenti e non
+        // salva l'IP: statistica anonima, caricata anche senza consenso.
+        loadUmami();
         applyTagLoading(getCookieConsent());
       }
 
