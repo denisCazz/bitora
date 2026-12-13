@@ -107,8 +107,11 @@ def main(cartella):
             # stato già riscritto nel giro precedente: riparti da quello
             base = stati_prev[k]
             agg = [a for a in dict.fromkeys(b.note.get(k, [])) if a not in base]
+            testa = "KO: " if base.startswith("KO: ") else ""
+            parti = base[len(testa):].split("; ")
             for motivo in b.risolti.get(k, set()):
-                base = "; ".join(m for m in base.split("; ") if not m.startswith(motivo))
+                parti = [m for m in parti if not m.startswith(motivo)]
+            base = testa + "; ".join(parti)
             s = base + "".join(f"; auto {oggi}: {a}" for a in agg) if agg else base
         if s and s != stati_prev.get(k) and s != (r.c[B.STATO] or ""):
             stati.append({"foglio": r.foglio, "riga": r.num, "cella": f"O{r.num}", "value": s})
