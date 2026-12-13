@@ -116,7 +116,8 @@ def main(cartella):
     delta = [p for p in proposte if (p["foglio"], p["cella"]) not in gia]
     tutti_stati = {(s["foglio"], s["riga"]): s for s in prev["stati"]}
     tutti_stati.update({(s["foglio"], s["riga"]): s for s in stati})
-    json.dump({"revision": prev["revision"], "proposte": proposte, "stati": list(tutti_stati.values())},
+    json.dump({"revision": prev["revision"], "proposte": proposte, "correzioni": prev.get("correzioni", []),
+               "stati": list(tutti_stati.values())},
               open(out_path, "w"), ensure_ascii=False, indent=1)
     json.dump({"proposte": delta, "stati": stati}, open(os.path.join(B.OUT, "delta_piva.json"), "w"),
               ensure_ascii=False, indent=1)

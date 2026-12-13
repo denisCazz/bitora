@@ -30,7 +30,7 @@ def main(dati, proposte_path, yellow_path, out):
     for foglio, fname, titolo in (("Cli", "cli", "Clienti"), ("For", "for", "Fornitori")):
         rows = json.load(open(os.path.join(dati, f"{fname}.json")))["value"]["rows"]
         grid = {int(k): list(r) + [None] * (15 - len(r)) for k, r in rows.items()}
-        for p in prop["proposte"] + prop["stati"]:
+        for p in prop["proposte"] + prop.get("correzioni", []) + prop["stati"]:
             if p["foglio"] == foglio:
                 col = ord(p["cella"][0]) - 65
                 grid[int(p["cella"][1:])][col] = p["value"]
