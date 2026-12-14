@@ -42,17 +42,18 @@ def carica_griglia(dati, fname, foglio, prop):
 def mancanze(r):
     """Elenco di cosa manca (o è da controllare) in una riga, dai dati e dallo stato bonifica."""
     stato = testo(r[STATO]) or ""
-    pf = "persona fisica" in stato
     ge = r[TIPO] != "CO"
     m = []
     ind = testo(r[IND]) or ""
-    if not ind or not re.search(r"[A-Za-z]", ind):
+    if not ind or not re.search(r"[A-Za-z]{3,}", ind):
         m.append("indirizzo (via)")
+    elif not re.search(r"\d", ind) and not re.search(r"\bSNC\b", ind.upper()):
+        m.append("civico")
     if not r[PROV]:
         m.append("provincia")
     if not r[LOC]:
         m.append("località ambigua" if "località ambigua" in stato else "località")
-    if ge and not pf:
+    if ge:
         if not r[PIVA]:
             m.append("P.IVA")
         elif "non confermata da VIES" in stato or "P.IVA da verificare" in stato:
@@ -118,7 +119,7 @@ def main(dati, proposte_path, yellow_path, out, nome="Franchina"):
     ws.append([f"Anagrafiche {nome} – riepilogo bonifica"])
     ws["A1"].font = Font(bold=True, size=13)
     ws.append([])
-    voci = ["P.IVA", "P.IVA da confermare", "località", "località ambigua", "provincia", "indirizzo (via)",
+    voci = ["P.IVA", "P.IVA da confermare", "località", "località ambigua", "provincia", "indirizzo (via)", "civico",
             "telefono", "e-mail", "telefono/cellulare da correggere"]
     ws.append(["", *[t for t, *_ in riepilogo]])
     ws.append(["Righe totali", *[r[1] for r in riepilogo]])
@@ -131,7 +132,6 @@ def main(dati, proposte_path, yellow_path, out, nome="Franchina"):
         ws.append([v, *[r[5].get(v, 0) for r in riepilogo]])
     ws.append([])
     ws.append(["Legenda: celle gialle = dati inseriti automaticamente o da web, da verificare."])
-    ws.append(["P.IVA e telefono non vengono cercati per le persone fisiche (dati personali)."])
     ws.append(["Per P.IVA e contatti mancanti: chiederli direttamente al cliente/fornitore o leggerli da fattura."])
     for row in (3, 9):
         for c in ws[row]:

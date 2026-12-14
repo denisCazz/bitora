@@ -154,3 +154,19 @@ def test_merge_contatti_tel_valido():
     assert tel_valido("+39") is None
     assert tel_valido("3331234567") == "3331234567"
     assert tel_valido("12") is None
+
+
+def test_telefoni():
+    from telefoni import analizza
+    assert analizza("'0114645111") == ("ok", ["0114645111"])
+    assert analizza("+39 011 4645111") == ("corretto", ["0114645111"])
+    assert analizza("+33437610218")[0] == "ok"
+    assert analizza("800030030")[0] == "ok"
+    assert analizza("3333729")[0] == "invalido"
+    assert analizza("017336297433847783") == ("diviso", ["0173362974", "33847783"])
+
+
+def test_stessa_via():
+    from merge_contatti import _stessa_via
+    assert _stessa_via("VIA G. FERRARI", "VIA G. FERRARI 19")
+    assert not _stessa_via("VIA ROMA", "CORSO FRANCIA 3")

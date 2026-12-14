@@ -18,7 +18,7 @@ def carica_risultati(paths):
     for p in paths:
         for piva, v in json.load(open(p)).items():
             vecchio = ris.setdefault(piva, {})
-            for k in ("tel", "email", "fonte"):
+            for k in ("tel", "email", "indirizzo", "comune", "fonte"):
                 if v.get(k) and not vecchio.get(k):
                     vecchio[k] = v[k]
     return ris
@@ -27,6 +27,20 @@ def carica_risultati(paths):
 def tel_valido(t):
     t = re.sub(r"\D", "", t or "")
     return t if 6 <= len(t) <= 11 and t[0] in "0389" else None
+
+
+STOP = {"VIA", "STRADA", "STR", "CORSO", "PIAZZA", "LOCALITA", "LOC", "FRAZIONE", "FRAZ", "REGIONE", "BORGATA",
+        "CASCINA", "VIALE", "VICOLO", "DI", "DEL", "DELLA", "DEI", "SAN", "S"}
+
+
+def _norm(c):
+    return re.sub(r"[^A-Z]", "", (c or "").upper())
+
+
+def _stessa_via(a, b):
+    ta = {t for t in re.findall(r"[A-Z]{2,}", a.upper()) if t not in STOP}
+    tb = {t for t in re.findall(r"[A-Z]{2,}", b.upper()) if t not in STOP}
+    return bool(ta) and (ta <= tb or tb <= ta)
 
 
 def unisci(dati, proposte_path, ris, skip=()):
@@ -51,6 +65,16 @@ def unisci(dati, proposte_path, ris, skip=()):
                                       "fonte": "e-mail da web: " + (x.get("fonte") or ""), "ragione_sociale": testo(r[2])})
                 cont["email"] += 1
                 fatti.append("e-mail")
+            ind = (x.get("indirizzo") or "").strip().upper()
+            g = testo(r[6]) or ""
+            senza_via = not re.search(r"[A-Za-z]{3,}", g)
+            senza_civico = not senza_via and not re.search(r"\d", g)
+            comune_ok = not x.get("comune") or not r[13] or _norm(x["comune"]) == _norm(testo(r[13]))
+            if ind and re.search(r"\d", ind) and comune_ok and (senza_via or (senza_civico and _stessa_via(g, ind))):
+                d["proposte"].append({"foglio": foglio, "riga": n, "cella": f"G{n}", "value": ind,
+                                      "fonte": "indirizzo da web: " + (x.get("fonte") or ""), "ragione_sociale": testo(r[2])})
+                cont["indirizzo"] = cont.get("indirizzo", 0) + 1
+                fatti.append("indirizzo")
             if not fatti:
                 continue
             s = testo(r[14]) or ""
