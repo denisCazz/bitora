@@ -50,7 +50,7 @@ def unisci(dati, proposte_path, ris, skip=()):
     for foglio, fname in (("Cli", "cli"), ("For", "for")):
         for n, r in carica_griglia(dati, fname, foglio, d).items():
             piva = (testo(r[12]) or "").lstrip("'")
-            x = ris.get(piva)
+            x = ris.get(piva) if piva else ris.get(testo(r[2]) or "")
             if n == 1 or not x or piva in skip:
                 continue
             fatti = []
