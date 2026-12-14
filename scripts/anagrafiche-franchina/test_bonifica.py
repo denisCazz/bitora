@@ -146,3 +146,11 @@ class TestRegole(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_merge_contatti_tel_valido():
+    from merge_contatti import tel_valido
+    assert tel_valido("011 596 370") == "011596370"
+    assert tel_valido("+39") is None
+    assert tel_valido("3331234567") == "3331234567"
+    assert tel_valido("12") is None
