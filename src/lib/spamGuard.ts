@@ -95,7 +95,7 @@ function hostOf(value: string | null): string | null {
   }
 }
 
-function isAllowedOrigin(request: Request): boolean {
+export function isAllowedOrigin(request: Request): boolean {
   const ownHost = hostOf(request.url);
   const host = hostOf(request.headers.get('origin')) ?? hostOf(request.headers.get('referer'));
   if (!host) return false;

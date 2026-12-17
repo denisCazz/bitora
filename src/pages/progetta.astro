@@ -1,0 +1,98 @@
+---
+// Interattiva: legge i parametri del progetto condiviso (?s=&n=&c=&m=) lato browser.
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import AiStudio from '../components/studio/AiStudio.astro';
+
+const how = [
+  {
+    n: '01',
+    t: 'Dici che lavoro fai',
+    d: 'Un tocco sul tuo settore o una frase a parole tue. Anche a voce.',
+  },
+  {
+    n: '02',
+    t: 'Lo vedi costruito in 3D',
+    d: 'L’AI sceglie i pezzi che servono alla tua attività e te li mostra montati. Aggiungi o togli con un tocco.',
+  },
+  {
+    n: '03',
+    t: 'Ti risponde una persona',
+    d: 'Mandi il progetto a Denis e ricevi il preventivo entro 24 ore. Gratis e senza impegno.',
+  },
+];
+---
+
+<Layout
+  title="Progetta il digitale della tua attività in 3D | Bitora Studio"
+  description="Dicci che attività hai: in un minuto l’AI ti mostra in 3D sito, e-commerce, gestionale e app che ti servono. Gratis, senza registrazione. Bitora, Carmagnola (TO)."
+>
+  <section class="pg">
+    <div class="pg__bg" aria-hidden="true"></div>
+    <div class="b-shell pg__inner">
+      <p class="b-eyebrow">Bitora Studio · gratis, senza registrazione</p>
+      <h1 class="b-display pg__title">
+        Dicci che lavoro fai.
+        <span class="b-grad">Te lo costruiamo in 3D.</span>
+      </h1>
+      <AiStudio variant="page" />
+    </div>
+  </section>
+
+  <section class="b-section b-section--line">
+    <div class="b-shell">
+      <div class="b-head">
+        <p class="b-eyebrow">Come funziona</p>
+        <h2 class="b-h2">
+          Un minuto per te. <span class="b-accent">Il resto lo facciamo noi.</span>
+        </h2>
+      </div>
+      <div class="pg__how">
+        {how.map(h => (
+          <article class="b-card">
+            <span class="b-mono pg__n">{h.n}</span>
+            <h3 class="b-h3">{h.t}</h3>
+            <p class="b-text">{h.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pg {
+    position: relative;
+    overflow: clip;
+    padding: calc(72px + 2rem) 0 4rem;
+  }
+  .pg__bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 50% at 70% 35%, rgba(34, 211, 238, 0.12), transparent 70%);
+  }
+  .pg__inner {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .pg__title {
+    font-size: clamp(2rem, 4.4vw, 3.9rem);
+    max-width: 18ch;
+  }
+  .pg__title .b-grad {
+    display: block;
+  }
+  .pg__how {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 900px) {
+    .pg__how {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .pg__n {
+    color: var(--b-cyan);
+  }
+</style>

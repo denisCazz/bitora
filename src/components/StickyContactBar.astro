@@ -24,6 +24,14 @@ const hidden = path.startsWith('/ops') || path === '/contattaci' || path === '/r
 )}
 
 <style>
+  /* Mentre lo Studio è sullo schermo, una sola azione: niente barra. */
+  .stk {
+    transition: transform 0.3s ease;
+  }
+  :global(html.studio-focus) .stk {
+    transform: translateY(160%);
+    pointer-events: none;
+  }
   .stk {
     position: fixed;
     inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
