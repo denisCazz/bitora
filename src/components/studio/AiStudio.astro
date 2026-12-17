@@ -11,16 +11,30 @@
  * - progetto "all'80%": manca solo dove mandarlo (effetto Zeigarnik);
  * - zero rischio e volto umano: gratis, senza impegno, risponde Denis.
  */
-import { MODULES, SECTORS, type SectorId } from '../../lib/studio/catalog';
+import { MODULES, SECTORS, type ModuleId, type SectorId } from '../../lib/studio/catalog';
 import { getPublicCaseStudies } from '../../data/caseStudies';
 import { testimonials } from '../../data/testimonials';
 import { whatsappNumber, phoneHref, phoneDisplay } from '../../data/services';
 
 interface Props {
-  /** hero: dentro la home; page: pagina dedicata /progetta/. */
-  variant?: 'hero' | 'page';
+  /** hero: dentro la home; page: /progetta/; embed: nelle pagine servizio. */
+  variant?: 'hero' | 'page' | 'embed';
+  /** Pagina servizio: modulo già montato in 3D e sempre incluso nel progetto. */
+  preset?: ModuleId[];
+  /** Settore suggerito (evidenziato tra i chip). */
+  sector?: SectorId;
+  /** Domanda del primo passo. */
+  question?: string;
 }
-const { variant = 'hero' } = Astro.props;
+const {
+  variant = 'hero',
+  preset = [],
+  sector: suggested,
+  question = 'Che attività hai?',
+} = Astro.props;
+const presetLabel = MODULES.filter(m => preset.includes(m.id))
+  .map(m => m.label.toLowerCase())
+  .join(' e ');
 
 // Clienti reali per settore (solo casi pubblici, località dai casi studio).
 const NAMES: Record<string, string> = {
@@ -77,6 +91,7 @@ const config = {
   modules: MODULES.map(m => ({ id: m.id, label: m.label, color: m.color, href: m.href })),
   proof,
   wa: whatsappNumber,
+  preset,
 };
 ---
 
@@ -126,10 +141,15 @@ const config = {
 
     <!-- 1 · Settore -->
     <div class="st__step" data-step="sector">
-      <p class="st__q">Che attività hai?</p>
+      <p class="st__q">{question}</p>
+      {presetLabel && <p class="st__sub">Ti mostro come ci sta {presetLabel}, su misura per te.</p>}
       <div class="st__chips" role="group" aria-label="Scegli il tuo settore">
         {SECTORS.map(s => (
-          <button type="button" class="st__chip" data-st-sector={s.id}>
+          <button
+            type="button"
+            class:list={['st__chip', { 'is-suggested': s.id === suggested }]}
+            data-st-sector={s.id}
+          >
             {s.label}
           </button>
         ))}
@@ -566,6 +586,10 @@ const config = {
     background: rgba(34, 211, 238, 0.08);
     outline: none;
   }
+  .st__chip.is-suggested {
+    border-color: rgba(34, 211, 238, 0.55);
+    background: rgba(34, 211, 238, 0.07);
+  }
   .st__chip:active {
     transform: scale(0.97);
   }
@@ -946,6 +970,7 @@ const config = {
     modules: { id: ModuleId; label: string; color: string; href: string }[];
     proof: Record<SectorId, Proof[]>;
     wa: string;
+    preset: ModuleId[];
   }
 
   function track(name: string, props: Record<string, unknown> = {}) {
@@ -1019,6 +1044,8 @@ const config = {
           if (plan) {
             scene.setSector(plan.sector, business || undefined);
             scene.setModules(active);
+          } else if (cfg.preset.length) {
+            scene.setModules(cfg.preset);
           }
           return scene;
         })
@@ -1257,7 +1284,8 @@ const config = {
 
     function present(p: StudioPlan, shared = false) {
       plan = p;
-      active = p.modules.map(m => m.id);
+      // Nelle pagine servizio il modulo della pagina c'è sempre, per primo.
+      active = [...new Set([...cfg.preset, ...p.modules.map(m => m.id)])].slice(0, 5);
       showAll = false;
       scene?.setThinking(false);
       scene?.setSector(p.sector, business || undefined);
@@ -1422,7 +1450,7 @@ const config = {
         city = '';
         nameForm.reset();
         input.value = '';
-        scene?.setModules([]);
+        scene?.setModules(cfg.preset);
         scene?.setSector(null);
         $('[data-st-shared]').hidden = true;
         show('sector');

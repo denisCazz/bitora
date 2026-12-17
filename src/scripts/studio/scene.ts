@@ -32,7 +32,6 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
-  PlaneGeometry,
   Points,
   PointsMaterial,
   Raycaster,

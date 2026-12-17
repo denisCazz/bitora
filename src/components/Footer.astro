@@ -15,7 +15,28 @@ const topicByPath: Record<string, string> = {
   '/intelligenza-artificiale': 'ai',
 };
 const topic = topicByPath[path];
-const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
+// Il pulsante principale porta allo Studio: nella pagina se c'è, altrimenti /progetta/.
+const STUDIO_PAGES = [
+  '/siti-web-professionali',
+  '/e-commerce',
+  '/e-commerce-b2b',
+  '/sistemi-aziendali',
+  '/app-mobile',
+  '/intelligenza-artificiale',
+  '/nfc-ecosystem',
+  '/gestione-interventi',
+  '/rapportini',
+  '/ticketing',
+  '/bitora-crm',
+];
+const ctaHref =
+  path === '/' || path === '/progetta'
+    ? '#studio'
+    : STUDIO_PAGES.includes(path)
+      ? '#progetta'
+      : '/progetta/';
+// Preventivo classico, per chi preferisce il form.
+const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
 ---
 
 {!hideCta && (
@@ -24,13 +45,13 @@ const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
     <div class="b-shell fcta__inner" data-reveal>
       <p class="b-eyebrow">Prossimo passo</p>
       <h2 id="fcta-title" class="b-display">
-        Hai un’idea?
+        Un minuto.
         <br />
-        <span class="b-grad">Rendiamola reale.</span>
+        <span class="b-grad">E la vedi costruita.</span>
       </h2>
       <p class="b-lede">
-        Raccontaci in due minuti cosa ti serve. Entro 24 ore ricevi una risposta concreta: cosa
-        fare, in che ordine, quanto costa. Gratis e senza impegno.
+        Dicci che lavoro fai: l’AI ti mostra in 3D cosa serve alla tua attività. Poi, se ti
+        convince, Denis ti risponde entro 24 ore con il preventivo. Gratis e senza impegno.
       </p>
       <div class="b-cta-row">
         <a
@@ -39,7 +60,7 @@ const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
           data-track="cta_click"
           data-track-location="footer_cta"
         >
-          Richiedi il preventivo gratuito{' '}
+          Progetta la tua attività{' '}
           <span class="b-arrow" aria-hidden="true">
             →
           </span>
@@ -55,9 +76,15 @@ const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
           Scrivici su WhatsApp
         </a>
       </div>
+      <p class="fcta__classic">
+        Preferisci il modulo classico?
+        <a href={quoteHref} data-track="cta_click" data-track-location="footer_classic">
+          Richiedi il preventivo gratuito
+        </a>
+      </p>
       <ul class="fcta__proof">
         <li>Risposta entro 24 ore</li>
-        <li>Preventivo chiaro, a fasi</li>
+        <li>Ti risponde Denis, non un call center</li>
         <li>Un unico referente</li>
       </ul>
     </div>
@@ -203,6 +230,16 @@ const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
 </footer>
 
 <style>
+  .fcta__classic {
+    margin: 1rem 0 0;
+    color: var(--b-fg-3);
+    font-size: 0.9rem;
+  }
+  .fcta__classic a {
+    color: var(--b-cyan-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .fcta {
     position: relative;
     overflow: hidden;
