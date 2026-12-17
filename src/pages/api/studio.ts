@@ -56,9 +56,15 @@ Rispondi solo con JSON valido:
 "summary": "2-3 frasi", "modules": [{"id": "...", "why": "..."}],
 "phases": [{"title": "Fase 1 · ...", "modules": ["..."]}], "question": "..."}`;
 
+// Perché l'AI non ha risposto (mai la chiave): visibile nei log del server.
+function fallback(reason: string): null {
+  console.warn(`[studio] piano a regole: ${reason}`);
+  return null;
+}
+
 async function aiPlan(text: string, sector?: SectorId): Promise<StudioPlan | null> {
   const key = env('OPENAI_API_KEY');
-  if (!key) return null;
+  if (!key) return fallback('OPENAI_API_KEY non configurata');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 9000);
   try {
@@ -80,13 +86,23 @@ async function aiPlan(text: string, sector?: SectorId): Promise<StudioPlan | nul
         ],
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      const code = /"code":\s*"([^"]+)"/.exec(body)?.[1] ?? '';
+      return fallback(`OpenAI HTTP ${res.status}${code ? ` (${code})` : ''}`);
+    }
     const payload = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const content = payload.choices?.[0]?.message?.content;
-    if (!content) return null;
-    return sanitizePlan(JSON.parse(content), text);
-  } catch {
-    return null;
+    if (!content) return fallback('risposta OpenAI vuota');
+    return (
+      sanitizePlan(JSON.parse(content), text) ?? fallback('nessun modulo valido nella risposta')
+    );
+  } catch (e) {
+    return fallback(
+      e instanceof Error && e.name === 'AbortError'
+        ? 'timeout OpenAI'
+        : 'errore di rete o JSON non valido'
+    );
   } finally {
     clearTimeout(timer);
   }
@@ -109,6 +125,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const ip = getClientIp(request, clientAddress);
   // Oltre il limite niente AI: il piano a regole costa zero e non blocca l'utente.
-  const plan = (!limited(ip) && (await aiPlan(clipped, sector))) || rulePlan(clipped, sector);
+  const plan =
+    (limited(ip) ? fallback(`limite richieste per ${ip}`) : await aiPlan(clipped, sector)) ||
+    rulePlan(clipped, sector);
   return json({ ok: true, plan });
 };
