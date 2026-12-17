@@ -1,0 +1,168 @@
+---
+/**
+ * Intermezzo a tutto schermo in cui il protagonista è il mondo 3D (per ora:
+ * la galleria dei progetti). Senza 3D mostra un mosaico statico delle stesse
+ * immagini, con la stessa altezza: nessuno spostamento del layout.
+ */
+interface Item {
+  src: string;
+  href: string;
+  title: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  text: string;
+  hint: string;
+  items: Item[];
+  cta?: { href: string; label: string };
+}
+const { eyebrow, title, text, hint, items, cta } = Astro.props;
+---
+
+<section
+  class="wi"
+  data-station="gallery"
+  data-station-place="center"
+  data-station-size="0.95"
+  data-station-dim="0"
+  data-station-items={JSON.stringify(items)}
+  aria-label={title}
+>
+  <div class="wi__stage" data-station-anchor aria-hidden="true">
+    <div class="wi__mosaic">
+      {items.slice(0, 6).map(it => (
+        <img src={it.src} alt="" loading="lazy" decoding="async" width="640" height="400" />
+      ))}
+    </div>
+  </div>
+  <div class="b-shell wi__copy">
+    <p class="b-eyebrow">{eyebrow}</p>
+    <h2 class="b-h2">{title}</h2>
+    <p class="b-text wi__text">{text}</p>
+    <p class="wi__hint">
+      <span class="wi__pulse" aria-hidden="true"></span>
+      {hint}
+    </p>
+    <ul class="wi__list" aria-label="Progetti">
+      {items.map(it => (
+        <li>
+          <a href={it.href}>{it.title}</a>
+        </li>
+      ))}
+    </ul>
+    {cta && (
+      <a href={cta.href} class="b-btn b-btn--ghost">
+        {cta.label} <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+</section>
+
+<style>
+  .wi {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 5.5rem 0 clamp(2.5rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--b-line);
+    overflow: hidden;
+  }
+  .wi__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 48svh;
+    width: 100%;
+  }
+  .wi__mosaic {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+    opacity: 0.35;
+    mask-image: linear-gradient(180deg, #000 30%, transparent 85%);
+    -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 85%);
+  }
+  .wi__mosaic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  :global(html.world-on) .wi__mosaic {
+    display: none;
+  }
+  .wi__copy {
+    position: relative;
+    max-width: 40rem;
+    text-align: center;
+    margin-top: 1rem;
+    pointer-events: none;
+  }
+  .wi__copy a {
+    pointer-events: auto;
+  }
+  .wi__text {
+    margin: 0.75rem 0 1.25rem;
+  }
+  .wi__hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    color: var(--b-cyan-2);
+    font-size: 0.88rem;
+  }
+  .wi__pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--b-cyan);
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+    animation: wiPulse 1.8s ease-out infinite;
+  }
+  .wi__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    justify-content: center;
+    pointer-events: auto;
+  }
+  .wi__list a {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--b-line-2);
+    background: rgba(8, 12, 16, 0.6);
+    backdrop-filter: blur(6px);
+    color: var(--b-fg-2);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+  .wi__list a:hover,
+  .wi__list a:focus-visible {
+    border-color: var(--b-cyan);
+    color: #fff;
+  }
+  @keyframes wiPulse {
+    to {
+      box-shadow: 0 0 0 14px rgba(34, 211, 238, 0);
+    }
+  }
+  @media (max-width: 640px) {
+    .wi__mosaic {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wi__pulse {
+      animation: none;
+    }
+  }
+</style>

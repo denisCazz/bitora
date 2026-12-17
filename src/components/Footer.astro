@@ -19,7 +19,14 @@ const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
 ---
 
 {!hideCta && (
-  <section class="fcta" aria-labelledby="fcta-title">
+  <section
+    class="fcta"
+    aria-labelledby="fcta-title"
+    data-station="portal"
+    data-station-place="right"
+    data-station-size="0.55"
+    data-station-dim="0.2"
+  >
     <div class="b-glow-orb fcta__orb" aria-hidden="true" />
     <div class="b-shell fcta__inner" data-reveal>
       <p class="b-eyebrow">Prossimo passo</p>

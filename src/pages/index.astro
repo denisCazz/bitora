@@ -5,6 +5,8 @@ import ProjectCard from '../components/ui/ProjectCard.astro';
 import ShotMarquee from '../components/ui/ShotMarquee.astro';
 import AccessMock from '../components/ui/AccessMock.astro';
 import FaqList from '../components/ui/FaqList.astro';
+import HeroScene from '../components/three/HeroScene.astro';
+import WorldInterlude from '../components/three/WorldInterlude.astro';
 import { pillars, whatsappLink } from '../data/services';
 import { getWork, getWorkBySlugs } from '../data/work';
 import { testimonials } from '../data/testimonials';
@@ -46,6 +48,11 @@ const franchinaSteps = [
     d: 'L’app e la centrale sono tue: non compri pacchetti di gettoni per far entrare gli ospiti e non paghi canoni per utente.',
   },
 ];
+
+const galleryItems = getWork()
+  .filter(w => w.shot)
+  .slice(0, 9)
+  .map(w => ({ src: w.shot as string, href: `/progetti/${w.slug}/`, title: w.client ?? w.title }));
 
 const quotes = ['Mistral Impianti', 'Sartoria Kristina', 'Speedy Pizza', 'Bar Chantilly Carmagnola']
   .map(c => testimonials.find(t => t.company === c))
@@ -122,77 +129,73 @@ const steps = [
   description="Siti web ed e-commerce B2B in Piemonte: Carmagnola, Carignano, Racconigi e Torino. Gestionali, app e AI su misura. Preventivo gratuito in 24 ore."
 >
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-station="core" data-station-dim="0">
     <div class="hero__bg" aria-hidden="true">
-      <picture>
-        <source srcset="/hero-bitora.webp" type="image/webp" />
-        <img
-          src="/hero-bitora.jpg"
-          alt=""
-          width="1920"
-          height="1074"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
-      <div class="hero__scrim"></div>
+      <div class="hero__aurora"></div>
       <div class="hero__grid b-grid-bg"></div>
     </div>
 
     <div class="b-shell hero__inner">
-      <p class="hero__status b-rise">
-        <span class="hero__dot" aria-hidden="true"></span>
-        Disponibili per nuovi progetti · {month}
-      </p>
-      <h1 class="b-display b-rise" style="animation-delay:.1s">
-        Siti web ed e-commerce
-        <br />
-        che <span class="b-grad">vendono.</span>
-      </h1>
-      <p class="b-lede b-rise" style="animation-delay:.22s">
-        Studio digitale a Carmagnola: siti web, e-commerce B2B, gestionali, app e AI per aziende di
-        Carignano, Racconigi, Torino e di tutta Italia. Un unico referente, dal primo schizzo al
-        supporto dopo il lancio.
-      </p>
-      <div class="b-cta-row b-rise" style="animation-delay:.34s">
-        <a
-          href="/contattaci/?topic=sito"
-          class="b-btn b-btn--primary b-btn--lg"
-          data-track="cta_click"
-          data-track-location="home_hero"
-        >
-          Preventivo gratuito in 24h{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-        <a href="#lavori" class="b-btn b-btn--ghost b-btn--lg">
-          Guarda i lavori
-        </a>
-      </div>
-      <div class="hero__proof b-rise" style="animation-delay:.46s">
-        <div class="hero__faces" aria-hidden="true">
-          {[
-            '/work/franchina-logo.webp',
-            '/logo_garavella.png',
-            '/mistral.jpg',
-            '/logo_natura.png',
-            '/logo_dalina.png',
-          ].map(src => (
-            <img src={src} alt="" width="36" height="36" loading="lazy" />
-          ))}
-        </div>
-        <p>
-          <strong>{liveProjects}+ progetti online</strong> per attività e aziende tra Torino e Cuneo
-          ·{' '}
-          <a href="/e-commerce-b2b/" class="hero__inline-link">
-            E-commerce B2B
-          </a>{' '}
-          ·{' '}
-          <a href="/gestione-interventi/" class="hero__inline-link">
-            Software per interventi
-          </a>
+      <div class="hero__copy">
+        <p class="hero__status b-rise">
+          <span class="hero__dot" aria-hidden="true"></span>
+          Disponibili per nuovi progetti · {month}
         </p>
+        <h1 class="b-display b-rise" style="animation-delay:.1s">
+          Siti web ed e&#8209;commerce
+          <br />
+          che <span class="b-grad">vendono.</span>
+        </h1>
+        <p class="b-lede b-rise" style="animation-delay:.22s">
+          Studio digitale a Carmagnola: siti web, e-commerce B2B, gestionali, app e AI per aziende
+          di Carignano, Racconigi, Torino e di tutta Italia.
+          <span class="hero__lede-more">
+            Un unico referente, dal primo schizzo al supporto dopo il lancio.
+          </span>
+        </p>
+        <div class="b-cta-row b-rise" style="animation-delay:.34s">
+          <a
+            href="/contattaci/?topic=sito"
+            class="b-btn b-btn--primary b-btn--lg"
+            data-track="cta_click"
+            data-track-location="home_hero"
+          >
+            Preventivo gratuito in 24h{' '}
+            <span class="b-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a href="#lavori" class="b-btn b-btn--ghost b-btn--lg">
+            Guarda i lavori
+          </a>
+        </div>
+        <div class="hero__proof b-rise" style="animation-delay:.46s">
+          <div class="hero__faces" aria-hidden="true">
+            {[
+              '/work/franchina-logo.webp',
+              '/logo_garavella.png',
+              '/mistral.jpg',
+              '/logo_natura.png',
+              '/logo_dalina.png',
+            ].map(src => (
+              <img src={src} alt="" width="36" height="36" loading="lazy" />
+            ))}
+          </div>
+          <p>
+            <strong>{liveProjects}+ progetti online</strong> per attività e aziende tra Torino e
+            Cuneo ·{' '}
+            <a href="/e-commerce-b2b/" class="hero__inline-link">
+              E-commerce B2B
+            </a>{' '}
+            ·{' '}
+            <a href="/gestione-interventi/" class="hero__inline-link">
+              Software per interventi
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="hero__scene b-rise" style="animation-delay:.2s">
+        <HeroScene />
       </div>
     </div>
   </section>
@@ -211,7 +214,12 @@ const steps = [
   </section>
 
   <!-- PAINS -->
-  <section class="b-section">
+  <section
+    class="b-section"
+    data-station="shards"
+    data-station-place="right"
+    data-station-dim="0.3"
+  >
     <div class="b-shell">
       <div class="b-head" data-reveal>
         <p class="b-eyebrow">Ti suona familiare?</p>
@@ -232,7 +240,14 @@ const steps = [
   </section>
 
   <!-- PILLARS -->
-  <section class="b-section b-section--alt b-section--line" id="soluzioni">
+  <section
+    class="b-section b-section--alt b-section--line"
+    id="soluzioni"
+    data-station="orbit"
+    data-station-place="center"
+    data-station-size="0.95"
+    data-station-dim="0.5"
+  >
     <div class="b-shell">
       <div class="b-head b-head--split" data-reveal>
         <div>
@@ -287,6 +302,15 @@ const steps = [
       </div>
     </div>
   </section>
+
+  <!-- WORK: intermezzo 3D -->
+  <WorldInterlude
+    eyebrow="Entra nei progetti"
+    title="Siti e software veri, in orbita."
+    text="Ogni schermo è un progetto online. Tocca quello che ti incuriosisce per vedere com’è nato e che risultati ha portato."
+    hint="Tocca uno schermo per aprirlo"
+    items={galleryItems}
+  />
 
   <!-- WORK -->
   <section class="b-section b-section--line" id="lavori">
@@ -402,7 +426,13 @@ const steps = [
   </section>
 
   <!-- E-COMMERCE B2B LEAD BANNER -->
-  <section class="b-section b-section--tight b-section--line" id="ecommerce-b2b-home">
+  <section
+    class="b-section b-section--tight b-section--line"
+    id="ecommerce-b2b-home"
+    data-station="parcels"
+    data-station-place="right"
+    data-station-dim="0.35"
+  >
     <div class="b-shell">
       <div class="b-card b2b-home" data-reveal>
         <div class="b2b-home__copy">
@@ -448,7 +478,12 @@ const steps = [
   </section>
 
   <!-- CONNECTED: GARAVELLA STORY -->
-  <section class="b-section b-section--alt b-section--line">
+  <section
+    class="b-section b-section--alt b-section--line"
+    data-station="chart"
+    data-station-place="left"
+    data-station-dim="0.4"
+  >
     <div class="b-shell story">
       <div data-reveal>
         <p class="b-eyebrow">Il nostro vantaggio</p>
@@ -589,7 +624,14 @@ const steps = [
   </section>
 
   <!-- PROCESS -->
-  <section class="b-section b-section--line" id="metodo">
+  <section
+    class="b-section b-section--line"
+    id="metodo"
+    data-station="path"
+    data-station-steps="4"
+    data-station-place="right"
+    data-station-dim="0.35"
+  >
     <div class="b-shell">
       <div class="b-head b-head--split" data-reveal>
         <div>
@@ -616,7 +658,12 @@ const steps = [
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="b-section b-section--alt b-section--line">
+  <section
+    class="b-section b-section--alt b-section--line"
+    data-station="constellation"
+    data-station-place="center"
+    data-station-dim="0.45"
+  >
     <div class="b-shell">
       <div class="b-head" data-reveal>
         <p class="b-eyebrow">Dicono di noi</p>
@@ -791,48 +838,19 @@ const steps = [
     position: absolute;
     inset: 0;
   }
-  .hero__bg picture,
-  .hero__bg img {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-  .hero__bg img {
-    object-fit: cover;
-    object-position: 70% center;
-    animation: heroZoom 18s var(--b-ease) forwards;
-  }
-  .hero__scrim {
+  .hero__aurora {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(
-        90deg,
-        rgba(5, 6, 7, 0.96) 0%,
-        rgba(5, 6, 7, 0.8) 38%,
-        rgba(5, 6, 7, 0.2) 70%,
-        rgba(5, 6, 7, 0.1) 100%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(5, 6, 7, 0.4) 0%,
-        transparent 25%,
-        transparent 70%,
-        var(--b-ink) 100%
-      );
+      radial-gradient(60% 55% at 74% 45%, rgba(34, 211, 238, 0.16), transparent 70%),
+      radial-gradient(40% 40% at 90% 85%, rgba(167, 139, 250, 0.1), transparent 70%),
+      linear-gradient(180deg, transparent 70%, var(--b-ink) 100%);
   }
   @media (max-width: 900px) {
-    .hero__bg img {
-      object-position: 78% center;
-      opacity: 0.55;
-    }
-    .hero__scrim {
-      background: linear-gradient(
-        180deg,
-        rgba(5, 6, 7, 0.6) 0%,
-        rgba(5, 6, 7, 0.75) 50%,
-        var(--b-ink) 100%
-      );
+    .hero__aurora {
+      background:
+        radial-gradient(90% 45% at 50% 78%, rgba(34, 211, 238, 0.16), transparent 70%),
+        linear-gradient(180deg, transparent 80%, var(--b-ink) 100%);
     }
   }
   .hero__grid {
@@ -842,9 +860,43 @@ const steps = [
   }
   .hero__inner {
     position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .hero__scene {
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+  }
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 2rem;
+    }
+    .hero__scene {
+      max-width: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero__lede-more {
+      display: none;
+    }
+    .hero__inner {
+      gap: 1.5rem;
+    }
   }
   .hero__inner .b-display {
     max-width: 15ch;
+  }
+  @media (min-width: 1024px) {
+    .hero__inner .b-display {
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      max-width: 12ch;
+    }
+    .hero__copy .b-lede {
+      max-width: 34rem;
+    }
   }
   .hero__status {
     display: inline-flex;
@@ -1466,14 +1518,6 @@ const steps = [
     gap: 0.6rem;
   }
 
-  @keyframes heroZoom {
-    from {
-      transform: scale(1.08);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
   @keyframes ping {
     0% {
       transform: scale(0.6);
@@ -1493,7 +1537,6 @@ const steps = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__bg img,
     .hero__dot::after,
     .flow__line i {
       animation: none;
