@@ -124,7 +124,11 @@ export interface CoreStation extends Station {
   };
 }
 
-export function coreStation(nodesDef: CoreNode[], compact: boolean): CoreStation {
+export function coreStation(
+  nodesDef: CoreNode[],
+  compact: boolean,
+  focus: string | null = null
+): CoreStation {
   const group = new Group();
   const core = new Group();
   group.add(core);
@@ -213,7 +217,8 @@ export function coreStation(nodesDef: CoreNode[], compact: boolean): CoreStation
     focus: null,
     held: null,
     selected: null,
-    highlighted: null,
+    // Nelle pagine di servizio il nodo del servizio resta in evidenza.
+    highlighted: focus,
   };
 
   function shortest(from: number, to: number) {
@@ -732,4 +737,364 @@ export function disposeTree(root: Object3D) {
       x.dispose?.();
     });
   });
+}
+
+/* ————————————————————————————————————————————————————————————————
+ * PARCELS — e-commerce: pacchi su un nastro circolare; dagli ordini
+ * salgono monete verso il negozio al centro.
+ * ———————————————————————————————————————————————————————————————— */
+export function parcelsStation(compact: boolean): Station {
+  const group = new Group();
+  const R = 3.1;
+  const belt = new Mesh(
+    new TorusGeometry(R, 0.22, 8, 96),
+    new MeshStandardMaterial({ color: 0x10171d, metalness: 0.7, roughness: 0.35 })
+  );
+  belt.rotation.x = Math.PI / 2;
+  belt.scale.z = 0.25;
+  group.add(belt);
+  const beltGlow = new Mesh(
+    new TorusGeometry(R, 0.012, 6, 160),
+    new MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.6 })
+  );
+  beltGlow.rotation.x = Math.PI / 2;
+  beltGlow.position.y = 0.07;
+  group.add(beltGlow);
+
+  const boxGeo = new BoxGeometry(0.62, 0.46, 0.5);
+  const boxEdges = new EdgesGeometry(boxGeo);
+  const boxMat = new MeshStandardMaterial({
+    color: 0xc48a4a,
+    roughness: 0.85,
+    metalness: 0.05,
+  });
+  const tapeGeo = new BoxGeometry(0.64, 0.47, 0.1);
+  const tapeMat = new MeshStandardMaterial({
+    color: 0x22d3ee,
+    emissive: 0x22d3ee,
+    emissiveIntensity: 0.6,
+  });
+  const n = compact ? 8 : 12;
+  const boxes = Array.from({ length: n }, (_, i) => {
+    const g = new Group();
+    const m = new Mesh(boxGeo, boxMat);
+    g.add(m);
+    g.add(new Mesh(tapeGeo, tapeMat));
+    g.add(
+      new LineSegments(
+        boxEdges,
+        new LineBasicMaterial({ color: 0xffe2b8, transparent: true, opacity: 0.35 })
+      )
+    );
+    group.add(g);
+    return { g, a: (i / n) * TAU, s: 0.8 + Math.random() * 0.4 };
+  });
+
+  const store = new Mesh(
+    new OctahedronGeometry(0.75, 0),
+    new MeshStandardMaterial({
+      color: 0x0e7490,
+      emissive: 0x22d3ee,
+      emissiveIntensity: 0.8,
+      flatShading: true,
+      metalness: 0.4,
+      roughness: 0.2,
+    })
+  );
+  store.position.y = 1.2;
+  group.add(store);
+  const storeGlow = glowSprite(0x22d3ee, 4, 0.35);
+  storeGlow.position.copy(store.position);
+  group.add(storeGlow);
+
+  const coinGeo = new TorusGeometry(0.12, 0.045, 6, 16);
+  const coinMat = new MeshStandardMaterial({
+    color: 0xfbbf24,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.6,
+    metalness: 0.8,
+    roughness: 0.25,
+  });
+  const coins = Array.from({ length: compact ? 6 : 10 }, () => {
+    const c = new Mesh(coinGeo, coinMat);
+    group.add(c);
+    return { c, t: Math.random(), a: Math.random() * TAU };
+  });
+
+  return {
+    type: 'parcels',
+    group,
+    extent: 4,
+    update({ time, dt, weight }) {
+      const speed = 0.25 + weight * 0.2;
+      boxes.forEach(b => {
+        b.a += dt * speed;
+        b.g.position.set(
+          Math.cos(b.a) * R,
+          0.3 + Math.sin(time * 3 + b.a * 4) * 0.03,
+          Math.sin(b.a) * R
+        );
+        b.g.rotation.y = -b.a;
+        b.g.scale.setScalar(b.s);
+      });
+      coins.forEach(k => {
+        k.t += dt * 0.35;
+        if (k.t > 1) {
+          k.t -= 1;
+          k.a = Math.random() * TAU;
+        }
+        const r = R * (1 - k.t);
+        k.c.position.set(Math.cos(k.a + k.t * 2) * r, 0.4 + k.t * 0.9, Math.sin(k.a + k.t * 2) * r);
+        k.c.rotation.y += dt * 4;
+        k.c.scale.setScalar(Math.sin(k.t * Math.PI));
+      });
+      store.rotation.y += dt * 0.6;
+      group.rotation.x = 0.32;
+    },
+  };
+}
+
+/* ————————————————————————————————————————————————————————————————
+ * DEVICES — siti e app: un portatile e uno smartphone con schermi
+ * accesi (interfacce disegnate al volo, nessuna immagine da scaricare).
+ * ———————————————————————————————————————————————————————————————— */
+function uiTexture(w: number, h: number, phone: boolean): CanvasTexture {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d')!;
+  const bg = g.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#0b1419');
+  bg.addColorStop(1, '#050607');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, w, h);
+  const u = w / 32;
+  g.fillStyle = '#22d3ee';
+  g.fillRect(u * 2, u * 2, u * 6, u * 1.2);
+  if (!phone)
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle = 'rgba(255,255,255,0.25)';
+      g.fillRect(w - u * (16 - i * 3.5), u * 2.2, u * 2.4, u * 0.8);
+    }
+  g.fillStyle = '#f3f6f8';
+  g.fillRect(u * 2, h * 0.2, w * (phone ? 0.75 : 0.5), u * 2.2);
+  g.fillRect(u * 2, h * 0.2 + u * 3, w * (phone ? 0.55 : 0.36), u * 2.2);
+  g.fillStyle = 'rgba(180,190,200,0.5)';
+  g.fillRect(u * 2, h * 0.2 + u * 6.5, w * (phone ? 0.8 : 0.42), u * 0.8);
+  g.fillRect(u * 2, h * 0.2 + u * 8, w * (phone ? 0.7 : 0.38), u * 0.8);
+  g.fillStyle = '#22d3ee';
+  const by = h * 0.2 + u * 10;
+  g.beginPath();
+  g.roundRect(u * 2, by, u * (phone ? 14 : 8), u * 2.6, u * 1.3);
+  g.fill();
+  const cards = phone ? 2 : 3;
+  const cw = (w - u * 4 - (cards - 1) * u) / cards;
+  for (let i = 0; i < cards; i++) {
+    g.fillStyle = ['#0e7490', '#164e63', '#1e293b'][i];
+    g.beginPath();
+    g.roundRect(u * 2 + i * (cw + u), h * (phone ? 0.68 : 0.66), cw, h * 0.22, u);
+    g.fill();
+  }
+  if (!phone) {
+    const grd = g.createRadialGradient(w * 0.78, h * 0.38, 0, w * 0.78, h * 0.38, w * 0.18);
+    grd.addColorStop(0, 'rgba(34,211,238,0.9)');
+    grd.addColorStop(1, 'rgba(34,211,238,0)');
+    g.fillStyle = grd;
+    g.fillRect(w * 0.58, h * 0.12, w * 0.4, h * 0.5);
+  }
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
+export function devicesStation(): Station {
+  const group = new Group();
+  const shell = new MeshStandardMaterial({ color: 0x1c232b, metalness: 0.85, roughness: 0.3 });
+  const edge = new LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.35 });
+
+  // Portatile
+  const laptop = new Group();
+  const baseGeo = new BoxGeometry(3.4, 0.12, 2.2);
+  const base = new Mesh(baseGeo, shell);
+  base.add(new LineSegments(new EdgesGeometry(baseGeo), edge));
+  laptop.add(base);
+  const lid = new Group();
+  lid.position.set(0, 0.06, -1.1);
+  const lidGeo = new BoxGeometry(3.4, 2.15, 0.08);
+  const lidMesh = new Mesh(lidGeo, shell);
+  lidMesh.position.y = 1.075;
+  lidMesh.add(new LineSegments(new EdgesGeometry(lidGeo), edge));
+  lid.add(lidMesh);
+  const screen = new Mesh(
+    new PlaneGeometry(3.2, 1.95),
+    new MeshBasicMaterial({ map: uiTexture(640, 390, false) })
+  );
+  screen.position.set(0, 1.075, 0.045);
+  lid.add(screen);
+  lid.rotation.x = -0.28;
+  laptop.add(lid);
+  const sGlow = glowSprite(0x22d3ee, 5, 0.18);
+  sGlow.position.set(0, 1.1, -0.6);
+  laptop.add(sGlow);
+  laptop.position.set(-0.6, -0.9, 0);
+  group.add(laptop);
+
+  // Smartphone
+  const phone = new Group();
+  const pGeo = new BoxGeometry(0.95, 1.9, 0.09);
+  const pMesh = new Mesh(pGeo, shell);
+  pMesh.add(new LineSegments(new EdgesGeometry(pGeo), edge));
+  phone.add(pMesh);
+  const pScreen = new Mesh(
+    new PlaneGeometry(0.85, 1.78),
+    new MeshBasicMaterial({ map: uiTexture(240, 500, true) })
+  );
+  pScreen.position.z = 0.05;
+  phone.add(pScreen);
+  phone.position.set(2.1, 0.1, 0.9);
+  phone.rotation.set(0, -0.45, 0.06);
+  group.add(phone);
+
+  return {
+    type: 'devices',
+    group,
+    extent: 3.2,
+    update({ time, local }) {
+      group.rotation.y = 0.35 - local * 0.4 + Math.sin(time * 0.35) * 0.06;
+      group.rotation.x = 0.12;
+      lid.rotation.x = -0.28 - Math.max(0, -local) * 0.9; // si apre arrivando
+      phone.position.y = 0.1 + Math.sin(time * 1.2) * 0.12;
+      phone.rotation.z = 0.06 + Math.sin(time * 0.8) * 0.04;
+    },
+  };
+}
+
+/* ————————————————————————————————————————————————————————————————
+ * CHART — gestionali e CRM: un grafico 3D che cresce con lo scroll.
+ * ———————————————————————————————————————————————————————————————— */
+export function chartStation(): Station {
+  const group = new Group();
+  const cols = 6;
+  const rows = 3;
+  const gap = 0.75;
+  const grid = new LineSegments(
+    new EdgesGeometry(new BoxGeometry(cols * gap + 0.4, 0.01, rows * gap + 0.4)),
+    new LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.45 })
+  );
+  grid.position.y = -1.5;
+  group.add(grid);
+  const a = new Color(0x0e7490);
+  const b = new Color(0x34d399);
+  const bars = [] as { m: Mesh; h: number }[];
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      const h = 0.6 + (c / cols) * 2.2 + Math.random() * 0.6 - r * 0.25;
+      const col = a.clone().lerp(b, c / (cols - 1));
+      const geo = new BoxGeometry(0.45, 1, 0.45);
+      geo.translate(0, 0.5, 0);
+      const m = new Mesh(
+        geo,
+        new MeshStandardMaterial({
+          color: col,
+          emissive: col,
+          emissiveIntensity: 0.35,
+          metalness: 0.3,
+          roughness: 0.4,
+          transparent: true,
+          opacity: 1 - r * 0.22,
+        })
+      );
+      m.position.set((c - (cols - 1) / 2) * gap, -1.5, (r - (rows - 1) / 2) * gap);
+      group.add(m);
+      bars.push({ m, h });
+    }
+  // Linea di tendenza sopra le barre.
+  const pts: number[] = [];
+  for (let c = 0; c < cols; c++) pts.push((c - (cols - 1) / 2) * gap, 0, -1.4);
+  const lg = new BufferGeometry();
+  lg.setAttribute('position', new BufferAttribute(new Float32Array(pts), 3));
+  const idx: number[] = [];
+  for (let c = 0; c < cols - 1; c++) idx.push(c, c + 1);
+  lg.setIndex(idx);
+  const trend = new LineSegments(lg, new LineBasicMaterial({ color: 0xfbbf24 }));
+  group.add(trend);
+  const dots = new Points(
+    lg,
+    new PointsMaterial({
+      color: 0xfbbf24,
+      size: 0.28,
+      map: glowTexture(),
+      transparent: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+    })
+  );
+  group.add(dots);
+
+  return {
+    type: 'chart',
+    group,
+    extent: 3.6,
+    update({ time, local }) {
+      const grow = smooth(clamp01(local * 0.9 + 0.75));
+      bars.forEach(({ m, h }, i) => {
+        m.scale.y = Math.max(0.02, h * grow * (1 + Math.sin(time * 1.5 + i) * 0.03));
+      });
+      const pos = lg.getAttribute('position') as BufferAttribute;
+      for (let c = 0; c < cols; c++) pos.setY(c, -1.5 + bars[c].h * grow + 0.35);
+      pos.needsUpdate = true;
+      group.rotation.y = -0.5 + Math.sin(time * 0.25) * 0.12 - local * 0.3;
+      group.rotation.x = 0.28;
+    },
+  };
+}
+
+/* ————————————————————————————————————————————————————————————————
+ * WAVES — NFC: una tessera con onde concentriche che si propagano.
+ * ———————————————————————————————————————————————————————————————— */
+export function wavesStation(): Station {
+  const group = new Group();
+  const cardGeo = new BoxGeometry(2.6, 1.64, 0.06);
+  const card = new Mesh(
+    cardGeo,
+    new MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.3 })
+  );
+  card.add(
+    new LineSegments(
+      new EdgesGeometry(cardGeo),
+      new LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.7 })
+    )
+  );
+  const chip = new Mesh(
+    new BoxGeometry(0.42, 0.32, 0.02),
+    new MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.25 })
+  );
+  chip.position.set(-0.75, 0.15, 0.04);
+  card.add(chip);
+  group.add(card);
+  const rings = Array.from({ length: 5 }, (_, i) => {
+    const m = new Mesh(
+      new TorusGeometry(1, 0.015, 6, 120),
+      new MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.6 })
+    );
+    group.add(m);
+    return { m, t: i / 5 };
+  });
+  group.add(glowSprite(0x22d3ee, 5, 0.25));
+
+  return {
+    type: 'waves',
+    group,
+    extent: 3.4,
+    update({ time, dt }) {
+      rings.forEach(r => {
+        r.t = (r.t + dt * 0.35) % 1;
+        r.m.scale.setScalar(0.9 + r.t * 2.6);
+        (r.m.material as MeshBasicMaterial).opacity = (1 - r.t) * 0.6;
+      });
+      card.rotation.y = Math.sin(time * 0.6) * 0.35;
+      card.rotation.x = -0.2 + Math.sin(time * 0.4) * 0.08;
+      group.rotation.x = 0.1;
+    },
+  };
 }

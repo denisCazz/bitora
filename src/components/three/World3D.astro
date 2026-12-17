@@ -98,6 +98,10 @@
     path: 0.3,
     constellation: 0.35,
     portal: 0.1,
+    parcels: 0.3,
+    devices: 0.3,
+    chart: 0.3,
+    waves: 0.3,
   };
 
   function canRun() {
@@ -117,6 +121,27 @@
     }
   }
 
+  // Tema 3D e servizio in evidenza per ogni pagina di servizio.
+  // [percorso, tema, servizio, il tema va nella hero?]
+  const PAGE_THEME: [RegExp, string, string | null, boolean?][] = [
+    [/^\/e-commerce/, 'parcels', 'ecommerce'],
+    [/^\/siti-web/, 'devices', 'siti'],
+    [/^\/app-mobile/, 'devices', 'app'],
+    [
+      /^\/(sistemi-aziendali|bitora-crm|gestione-interventi|rapportini|ticketing|richiedi-demo)/,
+      'chart',
+      'software',
+    ],
+    [/^\/nfc/, 'waves', 'nfc', false],
+    [/^\/intelligenza-artificiale/, 'constellation', 'ai'],
+    [/^\/(lavori|progetti)/, 'devices', null],
+  ];
+
+  function pageTheme() {
+    const hit = PAGE_THEME.find(([re]) => re.test(location.pathname));
+    return { theme: hit?.[1] ?? null, focus: hit?.[2] ?? null, inHero: hit?.[3] !== false };
+  }
+
   function autoStations() {
     const main = document.getElementById('main-content');
     if (!main || main.querySelector('[data-station]')) return;
@@ -124,12 +149,38 @@
       s => !s.parentElement?.closest('section') && s.offsetHeight > 120
     );
     if (!sections.length) return;
-    sections[0].dataset.station = 'core';
-    sections[0].dataset.stationPlace ||= 'right';
-    sections[0].dataset.stationDim ||= '0.25';
-    const cycle = ['shards', 'orbit', 'constellation', 'path'];
+    const { theme, focus, inHero } = pageTheme();
+    const hero = sections[0];
+    hero.dataset.stationPlace ||= 'right';
+    hero.dataset.stationDim ||= '0.2';
+    let next = 1;
+    if (theme && !inHero) {
+      // La hero ha già un'immagine a destra: nucleo in hero, tema subito dopo.
+      hero.dataset.station = 'core';
+      if (focus) hero.dataset.stationFocus = focus;
+      if (sections[1]) {
+        sections[1].dataset.station = theme;
+        sections[1].dataset.stationPlace = 'center';
+        next = 3;
+      }
+    } else if (theme) {
+      hero.dataset.stationSize ||= '0.55';
+      // Pagine di servizio: l'oggetto a tema accanto al titolo (lo spazio
+      // libero della hero), poi il nucleo con il servizio in evidenza.
+      hero.dataset.station = theme;
+      if (sections[1]) {
+        sections[1].dataset.station = 'core';
+        sections[1].dataset.stationPlace = 'center';
+        sections[1].dataset.stationDim = '0.45';
+        if (focus) sections[1].dataset.stationFocus = focus;
+        next = 3;
+      }
+    } else {
+      hero.dataset.station = 'core';
+    }
+    const cycle = ['shards', 'orbit', 'constellation', 'path', 'chart'].filter(t => t !== theme);
     let k = 0;
-    for (let i = 2; i < sections.length && k < 4; i += 2) {
+    for (let i = next; i < sections.length && k < 4; i += 2) {
       sections[i].dataset.station = cycle[k++];
     }
   }
@@ -156,6 +207,7 @@
         items,
         steps: Number(el.dataset.stationSteps) || 4,
         nodes,
+        focus: el.dataset.stationFocus || null,
       };
     });
   }

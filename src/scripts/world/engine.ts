@@ -13,8 +13,11 @@ import {
   AmbientLight,
   BufferAttribute,
   BufferGeometry,
+  CatmullRomCurve3,
   DirectionalLight,
   FogExp2,
+  Line,
+  LineBasicMaterial,
   PerspectiveCamera,
   Points,
   PointsMaterial,
@@ -27,7 +30,11 @@ import {
 } from 'three';
 import {
   bringToFront,
+  chartStation,
   constellationStation,
+  devicesStation,
+  parcelsStation,
+  wavesStation,
   coreStation,
   disposeTree,
   galleryStation,
@@ -39,6 +46,7 @@ import {
   type CoreStation,
   type GalleryItem,
   type Station,
+  glowTexture,
 } from './stations';
 
 export interface StationDef {
@@ -53,6 +61,8 @@ export interface StationDef {
   items?: GalleryItem[];
   steps?: number;
   nodes?: CoreNode[];
+  /** Servizio da evidenziare nel nucleo (pagine di servizio). */
+  focus?: string | null;
 }
 
 export interface PickerBinding {
@@ -125,7 +135,7 @@ export function createWorld(
     let st: Station;
     switch (def.type) {
       case 'core':
-        st = coreStation(def.nodes ?? [], compact);
+        st = coreStation(def.nodes ?? [], compact, def.focus ?? null);
         break;
       case 'shards':
         st = shardsStation(compact);
@@ -148,8 +158,24 @@ export function createWorld(
       case 'constellation':
         st = constellationStation(compact);
         break;
-      default:
+      case 'parcels':
+        st = parcelsStation(compact);
+        break;
+      case 'devices':
+        st = devicesStation();
+        break;
+      case 'chart':
+        st = chartStation();
+        break;
+      case 'waves':
+        st = wavesStation();
+        break;
+      case 'portal':
         st = portalStation(compact);
+        break;
+      default:
+        // Tipo sconosciuto: una costellazione neutra, mai un portale "per caso".
+        st = constellationStation(compact);
     }
     const pos = new Vector3(Math.sin(i * 1.7) * 7, Math.cos(i * 1.3) * 2.5, -i * SPACING);
     st.group.position.copy(pos);
@@ -178,6 +204,65 @@ export function createWorld(
   });
   const stars = new Points(starGeo, starMat);
   scene.add(stars);
+
+  // ——— Scie di luce che collegano le tappe: il "filo" del viaggio ———
+  const trails: {
+    curve: CatmullRomCurve3;
+    comets: Float32Array;
+    geo: BufferGeometry;
+    t: number[];
+  }[] = [];
+  if (stations.length > 1) {
+    for (const side of [-1, 1]) {
+      const pts = [new Vector3(side * 3, -2.5, 20)];
+      stations.forEach((o, k) =>
+        pts.push(
+          new Vector3(
+            o.pos.x + side * (4.5 + Math.sin(k * 2.1) * 1.5),
+            o.pos.y - 2.8 + Math.cos(k * 1.7) * 1.2,
+            o.pos.z
+          )
+        )
+      );
+      pts.push(pts[pts.length - 1].clone().add(new Vector3(0, 0, -30)));
+      const curve = new CatmullRomCurve3(pts);
+      const line = new Line(
+        new BufferGeometry().setFromPoints(curve.getPoints(stations.length * 40)),
+        new LineBasicMaterial({
+          color: side > 0 ? 0x22d3ee : 0xa78bfa,
+          transparent: true,
+          opacity: 0.22,
+          blending: AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      scene.add(line);
+      const nComets = stations.length * (compact ? 3 : 5);
+      const comets = new Float32Array(nComets * 3);
+      const geo = new BufferGeometry();
+      geo.setAttribute('position', new BufferAttribute(comets, 3));
+      scene.add(
+        new Points(
+          geo,
+          new PointsMaterial({
+            color: side > 0 ? 0xa5f3fc : 0xddd6fe,
+            size: compact ? 0.45 : 0.35,
+            map: glowTexture(),
+            transparent: true,
+            depthWrite: false,
+            blending: AdditiveBlending,
+          })
+        )
+      );
+      trails.push({
+        curve,
+        comets,
+        geo,
+        t: Array.from({ length: nComets }, () => Math.random()),
+      });
+    }
+  }
+  const cometPos = new Vector3();
 
   // ——— Misure del layout ———
   let vw = 1;
@@ -220,10 +305,17 @@ export function createWorld(
           (ex * vw) / (ar.width * tanH * aspect)
         );
       } else {
-        const place = narrow ? 'center' : s.def.place;
-        ndcX = place === 'right' ? 0.42 : place === 'left' ? -0.42 : 0;
-        ndcY = narrow ? 0.12 : 0;
-        const frac = s.def.size * (place === 'center' ? 1 : 0.85);
+        const place = s.def.place;
+        if (narrow) {
+          // Su mobile il testo occupa tutta la larghezza: gli oggetti laterali
+          // sbucano dal bordo invece di finire dietro ai titoli.
+          ndcX = place === 'right' ? 0.62 : place === 'left' ? -0.62 : 0;
+          ndcY = place === 'center' ? 0.12 : 0.2;
+        } else {
+          ndcX = place === 'right' ? 0.5 : place === 'left' ? -0.5 : 0;
+          ndcY = 0;
+        }
+        const frac = s.def.size * (place === 'center' ? 1 : 0.8);
         d = s.st.extent / (frac * tanH * Math.min(1, aspect));
       }
       d = clamp(d, 5, 40);
@@ -375,7 +467,9 @@ export function createWorld(
       Math.sin(s * Math.PI) * Math.sign(b.cam.x - a.cam.x) * -0.06
     );
 
-    const dim = lerp(a.def.dim, b.def.dim, s);
+    const dimOf = (o: (typeof stations)[number]) =>
+      vw < 1024 && !o.def.anchor ? Math.max(o.def.dim, 0.3) : o.def.dim;
+    const dim = lerp(dimOf(a), dimOf(b), s);
     if (Math.abs(dim - scrimDim) > 0.005) {
       scrimDim = dim;
       scrim.style.opacity = dim.toFixed(3);
@@ -393,6 +487,19 @@ export function createWorld(
     }
     document.documentElement.classList.toggle('world-hover', !!hoverId);
     if (picker) picker.onHover(hoverStation === core ? hoverId : null);
+
+    // Le comete corrono lungo le scie, più veloci quando si scorre.
+    const cometSpeed = (0.012 + Math.min(vel / 2500, 2) * 0.03) / Math.max(1, stations.length);
+    for (const tr of trails) {
+      for (let k = 0; k < tr.t.length; k++) {
+        tr.t[k] = (tr.t[k] + dt * cometSpeed * (0.6 + (k % 5) * 0.2)) % 1;
+        tr.curve.getPointAt(tr.t[k], cometPos);
+        tr.comets[k * 3] = cometPos.x;
+        tr.comets[k * 3 + 1] = cometPos.y;
+        tr.comets[k * 3 + 2] = cometPos.z;
+      }
+      tr.geo.getAttribute('position').needsUpdate = true;
+    }
 
     stations.forEach((o, k) => {
       const dist = Math.abs(f - k);

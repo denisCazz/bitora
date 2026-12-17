@@ -288,6 +288,17 @@ body.b-body ::selection {
   border-color: var(--b-cyan);
 }
 
+/* Su schermi stretti i pulsanti con testo lungo vanno a capo invece di
+   uscire dal bordo. */
+@media (max-width: 520px) {
+  .b-btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    max-width: 100%;
+  }
+}
+
 /* ——— Surfaces ——— */
 .b-card {
   position: relative;
@@ -462,14 +473,18 @@ a.b-card:hover,
   gap: 0.7rem;
 }
 .b-checks li {
-  display: grid;
-  grid-template-columns: 1.25rem 1fr;
-  gap: 0.75rem;
+  /* Blocco + icona assoluta: con grassetto + testo nella stessa voce una
+     griglia mandava il testo nella colonna dell'icona (una parola per riga). */
+  position: relative;
+  padding-left: 2rem;
   color: var(--b-fg-2);
   line-height: 1.5;
 }
 .b-checks li::before {
   content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 1.1rem;
   height: 1.1rem;
   margin-top: 0.15rem;
