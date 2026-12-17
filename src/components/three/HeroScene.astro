@@ -1,0 +1,479 @@
+---
+/**
+ * Hero 3D interattivo: "scegli cosa ti serve".
+ *
+ * Il modello 3D (Three.js) è un miglioramento progressivo: le etichette dei
+ * servizi sono pulsanti HTML veri, funzionano con tastiera e screen reader e,
+ * senza WebGL o con "riduci movimento", vengono disposte ad anello in CSS.
+ * La scelta di un servizio apre un pannello con la CTA di preventivo già
+ * filtrata per argomento (/contattaci/?topic=...), tracciata come cta_click.
+ */
+import { pillars } from '../../data/services';
+
+const meta: Record<string, { label: string; topic: string; color: string; cta: string }> = {
+  siti: { label: 'Siti web', topic: 'sito', color: '#22d3ee', cta: 'Preventivo sito web' },
+  ecommerce: {
+    label: 'E-commerce',
+    topic: 'ecommerce',
+    color: '#38bdf8',
+    cta: 'Preventivo e-commerce',
+  },
+  software: {
+    label: 'Gestionali',
+    topic: 'sistemi',
+    color: '#34d399',
+    cta: 'Preventivo gestionale',
+  },
+  app: { label: 'App mobile', topic: 'app', color: '#a78bfa', cta: 'Preventivo app' },
+  ai: { label: 'AI', topic: 'ai', color: '#f0abfc', cta: 'Preventivo AI' },
+  nfc: { label: 'NFC', topic: 'nfc', color: '#fbbf24', cta: 'Preventivo NFC' },
+};
+
+const items = pillars
+  .filter(p => meta[p.id])
+  .map(p => ({
+    id: p.id,
+    title: p.title,
+    kicker: p.kicker,
+    short: p.short,
+    href: p.href,
+    ...meta[p.id],
+  }));
+---
+
+<div class="h3d" data-h3d data-state="static">
+  <div class="h3d__stage" data-h3d-stage data-station-anchor>
+    <div class="h3d__orb" aria-hidden="true">
+      <span class="h3d__orb-core"></span>
+      <span class="h3d__orb-ring"></span>
+      <span class="h3d__orb-ring h3d__orb-ring--b"></span>
+    </div>
+
+    <div class="h3d__labels" role="group" aria-label="Scegli il servizio che ti serve">
+      {items.map((it, i) => (
+        <button
+          type="button"
+          class="h3d__label"
+          data-h3d-label={it.id}
+          aria-pressed="false"
+          style={`--i:${i};--n:${items.length};--c:${it.color}`}
+        >
+          <span class="h3d__label-dot" aria-hidden="true" />
+          {it.label}
+        </button>
+      ))}
+    </div>
+
+    <p class="h3d__hint" data-h3d-hint aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 11V6a1.5 1.5 0 0 1 3 0v5m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L3.6 14.4a1.6 1.6 0 0 1 2.3-2.2L9 14" />
+      </svg>
+      <span class="h3d__hint-fine">Trascina per ruotare · clicca un servizio</span>
+      <span class="h3d__hint-touch">Trascina di lato per ruotare · tocca un servizio</span>
+    </p>
+  </div>
+
+  <div class="h3d__panel" data-h3d-panel aria-live="polite">
+    <div class="h3d__panel-empty" data-h3d-empty>
+      <p class="h3d__panel-kicker">Da dove partiamo?</p>
+      <p class="h3d__panel-text">
+        Scegli un servizio: ti mostriamo cosa facciamo e ti prepariamo un preventivo su misura.
+      </p>
+    </div>
+    {items.map(it => (
+      <div class="h3d__panel-item" data-h3d-item={it.id} hidden>
+        <p class="h3d__panel-kicker" style={`color:${it.color}`}>
+          {it.kicker}
+        </p>
+        <p class="h3d__panel-title">{it.title}</p>
+        <p class="h3d__panel-text">{it.short}</p>
+        <div class="h3d__panel-cta">
+          <a
+            href={`/contattaci/?topic=${it.topic}`}
+            class="b-btn b-btn--primary"
+            data-track="cta_click"
+            data-track-location={`home_3d_${it.id}`}
+          >
+            {it.cta} <span aria-hidden="true">→</span>
+          </a>
+          <a href={it.href} class="h3d__more">
+            Scopri {it.title.toLowerCase()}
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <script
+    type="application/json"
+    data-h3d-nodes
+    set:html={JSON.stringify(items.map(i => ({ id: i.id, color: i.color })))}
+  />
+</div>
+
+<style>
+  .h3d {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+  }
+  .h3d__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 0.92;
+    max-height: min(560px, 58svh);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Segnaposto CSS: visibile subito, poi sostituito dal 3D. */
+  .h3d__orb {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition: opacity 0.8s var(--b-ease);
+    pointer-events: none;
+  }
+  .h3d[data-state='live'] .h3d__orb {
+    opacity: 0;
+  }
+  .h3d__orb-core {
+    width: 26%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      #a5f3fc 0%,
+      #22d3ee 22%,
+      #0e7490 55%,
+      #082f3a 100%
+    );
+    box-shadow:
+      0 0 60px 10px rgba(34, 211, 238, 0.35),
+      0 0 140px 40px rgba(34, 211, 238, 0.12);
+    animation: h3dBreathe 4s ease-in-out infinite;
+  }
+  .h3d__orb-ring {
+    position: absolute;
+    width: 74%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 211, 238, 0.22);
+    transform: rotateX(72deg);
+  }
+  .h3d__orb-ring--b {
+    width: 52%;
+    transform: rotateX(64deg) rotateY(24deg);
+    border-color: rgba(34, 211, 238, 0.14);
+  }
+
+  /* Etichette: anello CSS in modalità statica, posizionate dal 3D in live. */
+  .h3d__labels {
+    position: absolute;
+    inset: 0;
+  }
+  .h3d__label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.85rem 0.5rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    background: rgba(8, 12, 16, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--b-fg);
+    font: 600 0.82rem/1 var(--f-body);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color 0.25s,
+      background 0.25s,
+      box-shadow 0.25s;
+    will-change: transform;
+  }
+  .h3d__label:hover,
+  .h3d__label:focus-visible,
+  .h3d__label[aria-pressed='true'],
+  .h3d__label.is-hot {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 18%, rgba(8, 12, 16, 0.85));
+    box-shadow: 0 0 24px color-mix(in srgb, var(--c) 35%, transparent);
+    outline: none;
+  }
+  .h3d__label-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+  }
+  .h3d[data-state='static'] .h3d__label {
+    --a: calc(var(--i) / var(--n) * 360deg - 90deg);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(var(--a)) translateX(min(38%, 13rem))
+      rotate(calc(-1 * var(--a)));
+  }
+  @supports not (transform: rotate(calc(1deg * 2))) {
+    .h3d[data-state='static'] .h3d__labels {
+      position: static;
+    }
+  }
+
+  .h3d__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--b-line);
+    color: var(--b-fg-2);
+    font-size: 0.76rem;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.6s var(--b-ease);
+  }
+  .h3d[data-state='static'] .h3d__hint,
+  .h3d.is-touched .h3d__hint {
+    opacity: 0;
+  }
+  .h3d__hint svg {
+    animation: h3dSwipe 2.4s var(--b-ease) infinite;
+  }
+  .h3d__hint-touch {
+    display: none;
+  }
+  @media (hover: none) {
+    .h3d__hint-fine {
+      display: none;
+    }
+    .h3d__hint-touch {
+      display: inline;
+    }
+  }
+
+  .h3d__panel {
+    position: relative;
+    min-height: 9.5rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 18px;
+    border: 1px solid var(--b-line-2);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .h3d__panel-item:not([hidden]) {
+    animation: h3dIn 0.45s var(--b-ease);
+  }
+  .h3d__panel-kicker {
+    margin: 0 0 0.35rem;
+    font: 500 0.72rem/1.2 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b-cyan);
+  }
+  .h3d__panel-title {
+    margin: 0 0 0.35rem;
+    font: 600 1.15rem/1.2 var(--f-display);
+    color: var(--b-fg);
+  }
+  .h3d__panel-text {
+    margin: 0;
+    color: var(--b-fg-2);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .h3d__panel-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
+    margin-top: 0.9rem;
+  }
+  .h3d__more {
+    color: var(--b-cyan-2);
+    font-size: 0.88rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .h3d__more:hover {
+    color: #fff;
+  }
+
+  @media (max-width: 640px) {
+    .h3d__stage {
+      aspect-ratio: 1 / 1.02;
+    }
+    .h3d__label {
+      font-size: 0.76rem;
+      padding: 0.45rem 0.7rem 0.45rem 0.55rem;
+    }
+    .h3d[data-state='static'] .h3d__label {
+      transform: translate(-50%, -50%) rotate(var(--a)) translateX(36%) rotate(calc(-1 * var(--a)));
+    }
+    .h3d__panel-cta .b-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @keyframes h3dBreathe {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes h3dSwipe {
+    0%,
+    100% {
+      transform: translateX(-3px);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+  }
+  @keyframes h3dIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .h3d__orb-core,
+    .h3d__hint svg,
+    .h3d__panel-item:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import type { PickerHandle as Handle } from '../../scripts/world/engine';
+
+  function track(name: string, props: Record<string, unknown>) {
+    const w = window as unknown as {
+      bitoraTrack?: (n: string, p: Record<string, unknown>) => unknown;
+    };
+    try {
+      w.bitoraTrack?.(name, props);
+    } catch {
+      /* analytics non bloccanti */
+    }
+  }
+
+  function boot(root: HTMLElement) {
+    if (root.dataset.h3dReady) return;
+    root.dataset.h3dReady = '1';
+
+    const stage = root.querySelector<HTMLElement>('[data-h3d-stage]')!;
+    const nodes = JSON.parse(root.querySelector('[data-h3d-nodes]')?.textContent || '[]') as {
+      id: string;
+      color: string;
+    }[];
+    const labels: Map<string, HTMLElement> = new Map();
+    root.querySelectorAll<HTMLElement>('[data-h3d-label]').forEach(el => {
+      labels.set(el.dataset.h3dLabel!, el);
+    });
+    const empty = root.querySelector<HTMLElement>('[data-h3d-empty]')!;
+    const panelItems = root.querySelectorAll<HTMLElement>('[data-h3d-item]');
+
+    let scene: Handle | null = null;
+    let selected: string | null = null;
+    let tour: number | undefined;
+
+    function stopTour() {
+      if (tour) window.clearInterval(tour);
+      tour = undefined;
+      labels.forEach(l => l.classList.remove('is-hot'));
+      scene?.highlight(null);
+    }
+
+    function select(id: string, source: string) {
+      stopTour();
+      root.classList.add('is-touched');
+      if (selected === id) return;
+      selected = id;
+      labels.forEach((el, key) => el.setAttribute('aria-pressed', String(key === id)));
+      empty.hidden = true;
+      panelItems.forEach(el => (el.hidden = el.dataset.h3dItem !== id));
+      scene?.select(id);
+      track('hero3d_select', { service: id, source });
+    }
+
+    labels.forEach((el, id) => {
+      el.addEventListener('click', () => select(id, 'label'));
+      el.addEventListener('pointerenter', () => scene?.hold(id));
+      el.addEventListener('pointerleave', () => scene?.hold(null));
+      el.addEventListener('focus', () => scene?.hold(id));
+      el.addEventListener('blur', () => scene?.hold(null));
+    });
+
+    // Mini-tour automatico finché l'utente non interagisce: fa capire che
+    // i servizi sono cliccabili senza bisogno di istruzioni.
+    let tourIndex = 0;
+    function startTour() {
+      tour = window.setInterval(() => {
+        const id = nodes[tourIndex % nodes.length].id;
+        tourIndex++;
+        labels.forEach((el, key) => el.classList.toggle('is-hot', key === id));
+        scene?.highlight(id);
+      }, 2200);
+    }
+
+    // Il 3D è il mondo condiviso (World3D.astro): ci agganciamo alla tappa
+    // "core" quando è pronto. Senza mondo resta l'anello statico.
+    let lastHover: string | null = null;
+    function bind() {
+      const world = window.bitoraWorld;
+      if (!world || scene) return;
+      scene = world.bindPicker({
+        stage,
+        labels,
+        onHover: id => {
+          if (id === lastHover) return;
+          lastHover = id;
+          if (id) stopTour();
+          labels.forEach((el, key) => el.classList.toggle('is-hot', key === id));
+        },
+        onSelect: id => select(id, 'scene'),
+        onFirstInteraction: () => {
+          stopTour();
+          root.classList.add('is-touched');
+        },
+      });
+      if (!scene) return;
+      root.dataset.state = 'live';
+      if (selected) scene.select(selected);
+      else startTour();
+    }
+    if (window.bitoraWorld) bind();
+    else window.addEventListener('bitora-world:ready', bind, { once: true });
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-h3d]').forEach(boot);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+</script>

@@ -312,6 +312,29 @@ a.b-card:hover,
   transform: translateY(-4px);
   background: linear-gradient(180deg, rgba(34, 211, 238, 0.06), rgba(255, 255, 255, 0.015));
 }
+/* Tilt 3D (attivato da Layout.astro solo con mouse) */
+.b-card.is-tilting,
+[data-tilt].is-tilting {
+  transform: perspective(900px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg))
+    translateY(-4px);
+  transition:
+    border-color 0.35s var(--b-ease),
+    transform 0.12s linear,
+    background 0.35s var(--b-ease);
+}
+.b-card.is-tilting::after,
+[data-tilt].is-tilting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(165, 243, 252, 0.09),
+    transparent 45%
+  );
+}
 
 .b-icon {
   display: inline-flex;

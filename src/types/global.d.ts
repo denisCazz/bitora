@@ -15,6 +15,7 @@ export interface BitoraAttribution {
 
 declare global {
   interface Window {
+    bitoraWorld?: import('../scripts/world/engine').WorldHandle;
     bitoraTrack?: (
       eventName: string,
       parameters?: {
