@@ -109,7 +109,12 @@ export function createWorld(
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.4 : 1.75));
+  let dpr = Math.min(window.devicePixelRatio || 1, compact ? 1.4 : 1.75);
+  renderer.setPixelRatio(dpr);
+  // Dispositivi touch: lo scroll nativo è già fluido, ammorbidirlo ancora fa
+  // "galleggiare" il 3D rispetto ai contenuti; e l'altezza cambia di continuo
+  // (barra degli indirizzi, tastiera) senza che il layout cambi davvero.
+  const touch = window.matchMedia('(pointer: coarse)').matches;
   renderer.setClearColor(0x050607, 1);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
@@ -270,13 +275,35 @@ export function createWorld(
   let refs: number[] = [];
   const tanH = Math.tan((FOV * Math.PI) / 360);
 
+  let sizeKey = '';
+  let stagePage = { left: 0, top: 0 };
+
   function measure() {
     const r = host.getBoundingClientRect();
-    renderer.setSize(r.width, r.height, false);
+    // Ridimensionare il canvas lo svuota per un frame (lampeggio): lo
+    // facciamo solo se la dimensione è cambiata davvero.
+    const key = `${Math.round(r.width)}x${Math.round(r.height)}@${dpr}`;
+    const [kw, rest] = sizeKey.split('x');
+    const kh = Number(rest?.split('@')[0]);
+    const sameWidth = kw === String(Math.round(r.width)) && sizeKey.endsWith(`@${dpr}`);
+    // Su touch, a parità di larghezza, i cambi d'altezza (barra indirizzi,
+    // tastiera) non ridimensionano il canvas: niente lampeggi.
+    const smallHeightChange = touch && sameWidth && Math.abs(kh - r.height) < r.height * 0.25;
+    if (key !== sizeKey && !smallHeightChange) {
+      sizeKey = key;
+      renderer.setSize(r.width, r.height, false);
+    }
     camera.aspect = r.width / r.height;
     camera.updateProjectionMatrix();
+    const widthChanged = window.innerWidth !== vw;
     vw = window.innerWidth;
-    vh = window.innerHeight;
+    if (!touch || widthChanged || vh <= 1) vh = window.innerHeight;
+    if (picker) {
+      // Posizione dell'area hero ricavata dallo scroll: nessuna lettura del
+      // layout a ogni frame (su mobile causava scatti).
+      const sr = { left: stagePage.left, top: stagePage.top - window.scrollY };
+      stagePage = { left: sr.left, top: sr.top + window.scrollY };
+    }
     const aspect = camera.aspect;
     const sy = window.scrollY;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
@@ -425,6 +452,8 @@ export function createWorld(
   let lastYs = ys;
   let vel = 0;
   let scrimDim = -1;
+  let slowAvg = 1 / 60;
+  let lastDowngrade = 0;
   let ready = false;
   const look = new Vector2(0, 0);
   const camTarget = new Vector3();
@@ -436,7 +465,17 @@ export function createWorld(
     time += dt;
 
     // Scroll ammorbidito: il volo resta fluido anche con la rotella.
-    ys += (window.scrollY - ys) * Math.min(1, dt * 9);
+    ys = touch ? window.scrollY : ys + (window.scrollY - ys) * Math.min(1, dt * 9);
+
+    // Qualità adattiva: se il telefono fatica, scendiamo di risoluzione.
+    slowAvg = lerp(slowAvg, dt, 0.05);
+    if (slowAvg > 1 / 32 && dpr > 1 && time - lastDowngrade > 2) {
+      lastDowngrade = time;
+      dpr = Math.max(1, dpr - 0.25);
+      renderer.setPixelRatio(dpr);
+      sizeKey = '';
+      measure();
+    }
     vel = lerp(vel, Math.abs(ys - lastYs) / Math.max(dt, 0.001), 0.1);
     lastYs = ys;
 
@@ -575,13 +614,29 @@ export function createWorld(
   const onResize = () => {
     // Su mobile la barra degli indirizzi cambia l'altezza: ignoriamo i
     // piccoli salti verticali per non far sobbalzare la camera.
-    if (window.innerWidth === lastW && Math.abs(window.innerHeight - vh) < 120) return;
+    if (window.innerWidth === lastW && (touch || Math.abs(window.innerHeight - vh) < 120)) return;
     lastW = window.innerWidth;
     queueMeasure();
   };
   window.addEventListener('resize', onResize);
   const ro = new ResizeObserver(queueMeasure);
   ro.observe(document.body);
+
+  // Su mobile il sistema può togliere il contesto WebGL (memoria, app in
+  // background): mostriamo il sito classico e riprendiamo quando torna.
+  function onContextLost(e: Event) {
+    e.preventDefault();
+    stop();
+    document.documentElement.classList.remove('world-on');
+  }
+  function onContextRestored() {
+    sizeKey = '';
+    measure();
+    start();
+    document.documentElement.classList.add('world-on');
+  }
+  canvas.addEventListener('webglcontextlost', onContextLost);
+  canvas.addEventListener('webglcontextrestored', onContextRestored);
 
   measure();
   start();
@@ -591,6 +646,8 @@ export function createWorld(
     bindPicker(b) {
       if (!core) return null;
       picker = b;
+      const sr = b.stage.getBoundingClientRect();
+      stagePage = { left: sr.left, top: sr.top + window.scrollY };
       b.stage.addEventListener('pointerdown', onStageDown);
       window.addEventListener('pointermove', onStageMove, { passive: true });
       window.addEventListener('pointerup', onStageUp);
