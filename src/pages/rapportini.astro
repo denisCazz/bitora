@@ -1,6 +1,7 @@
 ﻿---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import StudioSection from '../components/studio/StudioSection.astro';
 import ProductUi from '../components/product/ProductUi.astro';
 import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 
@@ -201,6 +202,8 @@ const flowChips = ['Intervento', 'Compilazione', 'Foto e ricambi', 'Firma', 'PDF
         </div>
       </div>
     </section>
+
+    <StudioSection preset={['gestionale', 'app']} sector="tecnici" />
 
     <!-- INTRO -->
     <section class="band">

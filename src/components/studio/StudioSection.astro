@@ -1,0 +1,43 @@
+---
+/**
+ * Lo Studio dentro una pagina servizio: subito dopo la hero, con il modulo
+ * della pagina già montato in 3D. Chi arriva da Google su "e-commerce" entra
+ * nello Studio partendo proprio dall'e-commerce.
+ */
+import AiStudio from './AiStudio.astro';
+import type { ModuleId, SectorId } from '../../lib/studio/catalog';
+
+interface Props {
+  preset: ModuleId[];
+  sector?: SectorId;
+  eyebrow?: string;
+  title?: string;
+}
+const {
+  preset,
+  sector,
+  eyebrow = 'Bitora Studio · gratis, un minuto',
+  title = 'Prima di leggere oltre: <span class="b-grad">guardalo sulla tua attività.</span>',
+} = Astro.props;
+---
+
+<section class="b-section b-section--line ss" id="progetta">
+  <div class="b-shell ss__inner">
+    <div class="b-head">
+      <p class="b-eyebrow">{eyebrow}</p>
+      <h2 class="b-h2" set:html={title} />
+    </div>
+    <AiStudio variant="embed" preset={preset} sector={sector} />
+  </div>
+</section>
+
+<style>
+  .ss {
+    overflow: clip;
+    background:
+      radial-gradient(50% 60% at 80% 40%, rgba(34, 211, 238, 0.08), transparent 70%), var(--b-ink);
+  }
+  .ss .b-head {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+</style>

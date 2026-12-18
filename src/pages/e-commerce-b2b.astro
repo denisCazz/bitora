@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import StudioSection from '../components/studio/StudioSection.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import FaqList from '../components/ui/FaqList.astro';
@@ -145,6 +146,8 @@ const faqItems = [
     }}
     secondary={{ label: 'Vedi l’anteprima portale B2B', href: '#vendita-b2b' }}
   />
+
+  <StudioSection preset={['ecommerce', 'gestionale']} sector="b2b" />
 
   <!-- KPI STRIP -->
   <section class="b-section b-section--tight b-section--line">

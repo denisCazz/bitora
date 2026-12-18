@@ -10,6 +10,7 @@ const navLinks = [
     external: true,
     track: 'header_nav_shopnfc',
   },
+  { name: 'Contatti', url: '/contattaci/' },
   { name: 'Lavori', url: '/lavori/' },
   { name: 'Metodo', url: '/servizi/#metodo' },
   { name: 'Chi siamo', url: '/chi-siamo/' },
@@ -25,21 +26,26 @@ const platformLinks = [
   { name: 'Bitora CRM', url: '/bitora-crm/' },
 ];
 
-const topicByPath: Record<string, string> = {
-  '/siti-web-professionali': 'sito',
-  '/e-commerce': 'ecommerce',
-  '/e-commerce-b2b': 'ecommerce-b2b',
-  '/nfc-ecosystem': 'nfc',
-  '/sistemi-aziendali': 'sistemi',
-  '/app-mobile': 'app',
-  '/intelligenza-artificiale': 'ai',
-  '/gestione-interventi': 'interventi',
-  '/rapportini': 'interventi',
-  '/ticketing': 'interventi',
-  '/bitora-crm': 'crm',
-};
-const topic = topicByPath[path];
-const ctaHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
+// Il pulsante principale porta allo Studio: nella pagina se c'è, altrimenti /progetta/.
+const STUDIO_PAGES = [
+  '/siti-web-professionali',
+  '/e-commerce',
+  '/e-commerce-b2b',
+  '/sistemi-aziendali',
+  '/app-mobile',
+  '/intelligenza-artificiale',
+  '/nfc-ecosystem',
+  '/gestione-interventi',
+  '/rapportini',
+  '/ticketing',
+  '/bitora-crm',
+];
+const ctaHref =
+  path === '/' || path === '/progetta'
+    ? '#studio'
+    : STUDIO_PAGES.includes(path)
+      ? '#progetta'
+      : '/progetta/';
 
 function isActive(url: string) {
   const clean = url.replace(/\/$/, '').split('#')[0];
@@ -165,7 +171,7 @@ const solutionsActive =
         data-track="cta_click"
         data-track-location="header"
       >
-        Preventivo gratuito
+        Progetta gratis in 3D
       </a>
       <button
         id="mob-toggle"
@@ -212,7 +218,7 @@ const solutionsActive =
           data-track="cta_click"
           data-track-location="header_mobile"
         >
-          Preventivo gratuito{' '}
+          Progetta gratis in 3D{' '}
           <span class="b-arrow" aria-hidden="true">
             →
           </span>

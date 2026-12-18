@@ -1,5 +1,7 @@
 ---
+import type { ModuleId, SectorId } from '../../lib/studio/catalog';
 import Layout from '../../layouts/Layout.astro';
+import StudioSection from '../studio/StudioSection.astro';
 import PageHero from './PageHero.astro';
 import ProjectCard from './ProjectCard.astro';
 import FaqList from './FaqList.astro';
@@ -73,6 +75,16 @@ const others = pillars.filter(p => p.id !== pillar);
 const work = getWorkBySlugs(projects);
 const featureWork = feature ? getWorkBySlugs([feature.slug])[0] : undefined;
 const ctaHref = `/contattaci/?topic=${topic}`;
+// Ogni pagina servizio apre lo Studio con il suo modulo già montato.
+const STUDIO: Record<string, { preset: ModuleId[]; sector?: SectorId }> = {
+  siti: { preset: ['sito'] },
+  ecommerce: { preset: ['ecommerce'], sector: 'negozio' },
+  software: { preset: ['gestionale'] },
+  app: { preset: ['app'], sector: 'tecnici' },
+  ai: { preset: ['ai'] },
+  nfc: { preset: ['nfc'], sector: 'ristorazione' },
+};
+const studio = STUDIO[pillar] ?? { preset: [] };
 const pageUrl = `https://bitora.it${current.href}`;
 ---
 
@@ -102,9 +114,15 @@ const pageUrl = `https://bitora.it${current.href}`;
       { name: 'Servizi', href: '/servizi/' },
       { name: current.title, href: current.href },
     ]}
-    primary={{ label: ctaLabel, href: ctaHref, track: `${pillar}_hero` }}
-    secondary={hero.secondary ?? { label: 'Vedi i lavori', href: '#lavori' }}
+    primary={{
+      label: 'Guardalo sulla tua attività',
+      href: '#progetta',
+      track: `${pillar}_hero_studio`,
+    }}
+    secondary={{ label: ctaLabel, href: ctaHref }}
   />
+
+  <StudioSection preset={studio.preset} sector={studio.sector} />
 
   <!-- Signals -->
   <section class="b-section b-section--line">

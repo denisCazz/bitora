@@ -1,6 +1,7 @@
 ﻿---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import StudioSection from '../components/studio/StudioSection.astro';
 import ProductUi from '../components/product/ProductUi.astro';
 import FAQ from '../components/FAQ.astro';
 import FAQPageSchema from '../components/schema/FAQPage.astro';
@@ -90,6 +91,8 @@ const flusso = [
         </div>
       </div>
     </section>
+
+    <StudioSection preset={['gestionale', 'app']} sector="tecnici" />
 
     <!-- MESSAGGIO -->
     <section class="band">

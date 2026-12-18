@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import StudioSection from '../components/studio/StudioSection.astro';
 import VideoHero from '../components/VideoHero.astro';
 import MediaShowcase from '../components/MediaShowcase.astro';
 import FAQ from '../components/FAQ.astro';
@@ -38,6 +39,8 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
       question="Come funzionano le tessere NFC per ristoranti e attività locali?"
       answer="Una tessera NFC programmata apre con un tap dello smartphone una pagina personalizzata: recensioni Google, menu digitale, WhatsApp o contatti. Bitora programma il chip, include gli aggiornamenti previsti nella proposta e nessun abbonamento mensile. Ideale per bar, ristoranti e professionisti in Piemonte."
     />
+
+    <StudioSection preset={['nfc']} sector="ristorazione" />
 
     <section
       id="come-funziona"
