@@ -19,7 +19,9 @@ function createPrismaClient(): PrismaClient {
   if (!url) {
     throw new Error('DATABASE_URL mancante');
   }
-  const adapter = new PrismaPg({ connectionString: url });
+  // Se il database non risponde meglio arrendersi presto: il blog ripiega sugli
+  // articoli di base invece di lasciare la pagina a caricare per minuti.
+  const adapter = new PrismaPg({ connectionString: url, connectionTimeoutMillis: 5000 });
   return new PrismaClient({ adapter });
 }
 

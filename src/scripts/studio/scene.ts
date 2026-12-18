@@ -408,7 +408,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compact ? 1.25 : 2));
   renderer.setClearColor(0x000000, 0);
   const canvas = renderer.domElement;
   canvas.className = 'st3d__canvas';
@@ -613,7 +613,8 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   let dragging = false;
   let lastX = 0;
   let moved = 0;
-  let autoRotate = true;
+  // Su mobile niente rotazione automatica: il 3D si muove solo se serve.
+  let autoRotate = !compact;
   let lastInteraction = 0;
   const raycaster = new Raycaster();
   const ndc = new Vector2();
@@ -701,10 +702,10 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     acc = 0;
     time += dt;
 
-    if (!autoRotate && now - lastInteraction > 4000) autoRotate = true;
+    if (!compact && !autoRotate && now - lastInteraction > 4000) autoRotate = true;
     if (!dragging) {
       yawVel *= 0.92;
-      yaw += yawVel + (autoRotate ? dt * (thinking ? 0.6 : 0.12) : 0);
+      yaw += yawVel + (autoRotate || thinking ? dt * (thinking ? 0.6 : 0.12) : 0);
     }
     world.rotation.y = yaw;
 
@@ -783,8 +784,23 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     }
 
     renderer.render(scene, camera);
+
+    // Riposo su mobile: quando nulla si muove (niente tocco, niente AI al
+    // lavoro, animazioni finite) smettiamo di disegnare. Lo scroll della
+    // pagina resta così completamente libero; ogni tocco o cambio risveglia.
+    if (
+      compact &&
+      !dragging &&
+      !thinking &&
+      confT < 0 &&
+      Math.abs(yawVel) < 0.0005 &&
+      now - lastWake > 3000
+    ) {
+      stop();
+    }
   }
 
+  let lastWake = performance.now();
   function start() {
     if (running || !visible || document.hidden) return;
     running = true;
@@ -796,15 +812,20 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     cancelAnimationFrame(raf);
   }
   function wake() {
+    lastWake = performance.now();
     start();
   }
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible) start();
-    else stop();
+    if (!visible) return stop();
+    // Su mobile, rientrando nello schermo durante lo scroll, basta un fotogramma.
+    if (compact) {
+      lastWake = performance.now() - 2950;
+      start();
+    } else wake();
   });
   io.observe(container);
-  const onVis = () => (document.hidden ? stop() : start());
+  const onVis = () => (document.hidden ? stop() : wake());
   document.addEventListener('visibilitychange', onVis);
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault();
@@ -837,7 +858,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     },
     setThinking(on) {
       thinking = on;
-      if (on) autoRotate = true;
+      if (on && !compact) autoRotate = true;
       wake();
     },
     celebrate() {
