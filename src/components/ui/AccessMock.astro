@@ -18,7 +18,7 @@ const logs = [
 ---
 
 <div
-  class="am"
+  class="am b-dark"
   role="img"
   aria-label="Centrale accessi e app di apertura varchi realizzate da Bitora: App Sbarre &amp; Varchi"
 >
@@ -121,7 +121,7 @@ const logs = [
     inset: 0;
     background:
       radial-gradient(ellipse 60% 70% at 78% 30%, rgba(16, 185, 129, 0.22), transparent 65%),
-      radial-gradient(ellipse 55% 60% at 15% 85%, rgba(34, 211, 238, 0.14), transparent 60%),
+      radial-gradient(ellipse 55% 60% at 15% 85%, rgb(var(--b-acc) / 0.14), transparent 60%),
       linear-gradient(160deg, #0b1324 0%, #050816 70%);
   }
   .am__shade {
@@ -149,7 +149,7 @@ const logs = [
     gap: 1.1cqw;
     border-radius: 2.2cqw;
     background: rgba(15, 23, 42, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgb(var(--b-on) / 0.12);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     box-shadow: 0 3cqw 6cqw -2cqw rgba(0, 0, 0, 0.6);
@@ -215,10 +215,7 @@ const logs = [
   }
   .am__label {
     margin: 0.4cqw 0 0;
-    font-family: var(--f-mono);
     font-size: 1.05cqw;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: rgba(226, 232, 240, 0.42);
   }
   .am__gates,
@@ -233,8 +230,8 @@ const logs = [
     gap: 1cqw;
     padding: 1cqw 1.4cqw;
     border-radius: 1.2cqw;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgb(var(--b-on) / 0.05);
+    border: 1px solid rgb(var(--b-on) / 0.08);
   }
   .am__gate b {
     display: block;
@@ -264,7 +261,6 @@ const logs = [
     color: rgba(226, 232, 240, 0.75);
   }
   .am__log em {
-    font-family: var(--f-mono);
     font-style: normal;
     color: rgba(226, 232, 240, 0.5);
   }
@@ -288,7 +284,7 @@ const logs = [
     border-radius: 4.2cqw;
     background: #1d232c;
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 0 0 1px rgb(var(--b-on) / 0.08),
       0 4cqw 8cqw -2cqw rgba(0, 0, 0, 0.8),
       0 0 8cqw -2cqw rgba(16, 185, 129, 0.35);
     transform: rotate(-3deg);
@@ -376,7 +372,7 @@ const logs = [
     background: rgba(15, 23, 42, 0.62);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgb(var(--b-on) / 0.12);
   }
   .am__glass b {
     display: block;
@@ -419,10 +415,9 @@ const logs = [
     border-radius: 1.4cqw;
     font-size: 1.1cqw;
     color: rgba(226, 232, 240, 0.7);
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--b-on) / 0.05);
   }
   .am__mini em {
-    font-family: var(--f-mono);
     font-style: normal;
     color: var(--g2);
     margin-right: 0.4cqw;

@@ -86,7 +86,7 @@ const platforms = [
   />
   <PageHero
     eyebrow="Servizi"
-    title='Sei competenze. <span class="b-grad">Un solo interlocutore.</span>'
+    title="Sei competenze. Un solo interlocutore."
     lede="Dal sito per farti trovare al gestionale che organizza il lavoro, fino all’app e all’AI che automatizzano le attività ripetitive. Scegli da dove partire: il resto si collega."
     crumbs={[{ name: 'Servizi', href: '/servizi/' }]}
     primary={{ label: 'Preventivo gratuito', href: '/contattaci/', track: 'servizi_hero' }}
@@ -95,8 +95,8 @@ const platforms = [
 
   <section class="b-section b-section--line">
     <div class="b-shell srv">
-      {pillars.map((p, i) => (
-        <a href={p.href} class="srv__row" data-reveal data-reveal-delay={String((i % 2) + 1)}>
+      {pillars.map(p => (
+        <a href={p.href} class="srv__row">
           <span class="b-mono srv__n">{p.n}</span>
           <div class="srv__main">
             <p class="srv__kicker">{p.kicker}</p>
@@ -120,12 +120,10 @@ const platforms = [
 
   <section class="b-section b-section--alt b-section--line" id="metodo">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Metodo</p>
-          <h2 class="b-h2">
-            Come lavoriamo, <span class="b-accent">passo per passo</span>.
-          </h2>
+          <h2 class="b-h2">Come lavoriamo, passo per passo.</h2>
         </div>
         <p class="b-text">
           Ogni progetto segue lo stesso percorso trasparente, che si tratti di una landing page o di
@@ -133,8 +131,8 @@ const platforms = [
         </p>
       </div>
       <ol class="mth">
-        {method.map((m, i) => (
-          <li class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+        {method.map(m => (
+          <li class="b-card">
             <span class="b-step__n">{m.n}</span>
             <h3 class="b-h3 b-step__t">{m.t}</h3>
             <p class="b-text">{m.d}</p>
@@ -146,21 +144,19 @@ const platforms = [
 
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Piattaforme pronte</p>
-        <h2 class="b-h2">
-          Vuoi partire <span class="b-accent">subito</span>?
-        </h2>
+        <h2 class="b-h2">Vuoi partire subito?</h2>
         <p class="b-lede">
           Piattaforme già sviluppate e collaudate, configurate sulla tua azienda in pochi giorni.
         </p>
       </div>
       <div class="plt">
-        {platforms.map((p, i) => (
-          <a href={p.href} class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+        {platforms.map(p => (
+          <a href={p.href} class="b-card">
             <h3 class="b-h3">{p.t}</h3>
             <p class="b-text plt__d">{p.d}</p>
-            <span class="b-mono plt__go">Scopri →</span>
+            <span class="b-mono plt__go">Scopri</span>
           </a>
         ))}
       </div>
@@ -193,7 +189,7 @@ const platforms = [
   }
   .srv__n {
     font-size: 0.82rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .srv__kicker {
     margin: 0 0 0.5rem;
@@ -206,7 +202,7 @@ const platforms = [
       transform 0.4s var(--b-ease);
   }
   .srv__row:hover .srv__title {
-    color: var(--b-cyan);
+    color: var(--b-accent);
     transform: translateX(8px);
   }
   .srv__side .b-chips {
@@ -233,9 +229,9 @@ const platforms = [
     }
   }
   .srv__row:hover .srv__go {
-    background: var(--b-cyan);
-    border-color: var(--b-cyan);
-    color: #001318;
+    background: var(--b-accent);
+    border-color: var(--b-accent);
+    color: var(--b-on-accent);
   }
 
   .mth {
@@ -275,6 +271,6 @@ const platforms = [
   }
   .plt__go {
     font-size: 0.8rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 </style>

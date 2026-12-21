@@ -1,0 +1,174 @@
+---
+/**
+ * Il corso: una fila di negozi dove ogni vetrina è un sito vero fatto da
+ * Bitora. Insegna = attività, vetrina = schermata del sito, targa = paese.
+ */
+import { getWorkBySlugs } from '../../data/work';
+
+const look: Record<
+  string,
+  { sign: string; wall: string; text: string; awning: string; h: number }
+> = {
+  'garavella-7': { sign: 'Garavella 7', wall: '#0f3d28', text: '#fff', awning: '#cc2d18', h: 7.5 },
+  'sartoria-kristina': {
+    sign: 'Sartoria Kristina',
+    wall: '#fff',
+    text: '#10291c',
+    awning: '#17633d',
+    h: 9.5,
+  },
+  'mistral-impianti': {
+    sign: 'Mistral Impianti',
+    wall: '#cc2d18',
+    text: '#fff',
+    awning: '#0f3d28',
+    h: 6.5,
+  },
+  dalina: { sign: 'D’Alina', wall: '#f0f4ee', text: '#10291c', awning: '#cc2d18', h: 8.5 },
+  'speedy-pizza': {
+    sign: 'Speedy Pizza',
+    wall: '#17633d',
+    text: '#fff',
+    awning: '#e39a00',
+    h: 7,
+  },
+  'agriturismo-la-natura': {
+    sign: 'La Natura',
+    wall: '#fff',
+    text: '#10291c',
+    awning: '#cc2d18',
+    h: 9,
+  },
+  ricambixstufe: {
+    sign: 'RicambiXStufe',
+    wall: '#0f3d28',
+    text: '#fff',
+    awning: '#e39a00',
+    h: 7.5,
+  },
+};
+const shops = getWorkBySlugs(Object.keys(look)).map(w => ({ ...w, ...look[w.slug] }));
+---
+
+<ul class="corso" aria-label="Siti fatti da Bitora" tabindex="0">
+  {shops.map((s, i) => (
+    <li style={`--wall:${s.wall};--ink:${s.text};--awning:${s.awning};--h:${s.h}rem`}>
+      <a
+        href={`/progetti/${s.slug}/`}
+        data-track="work_click"
+        data-track-location={`home_corso_${s.slug}`}
+      >
+        <span class="corso__sign">
+          <strong>{s.sign}</strong>
+          <span>{s.location.split('·')[0].trim()}</span>
+        </span>
+        <span class="corso__awning" aria-hidden="true" />
+        <span class="corso__window">
+          <img
+            src={s.shot}
+            alt={`Il sito di ${s.sign}`}
+            width="1200"
+            height="750"
+            loading={i < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .corso {
+    display: flex;
+    align-items: flex-end;
+    margin: 0;
+    /* Il primo negozio parte allineato al testo sopra. */
+    padding: 0 calc((100% - var(--b-shell)) / 2);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: calc((100% - var(--b-shell)) / 2);
+    scrollbar-width: none;
+    /* Il marciapiede */
+    border-bottom: 14px solid var(--b-green);
+  }
+  .corso::-webkit-scrollbar {
+    display: none;
+  }
+  .corso li {
+    flex: 0 0 clamp(17rem, 27vw, 24rem);
+    scroll-snap-align: start;
+  }
+  .corso a {
+    display: block;
+    background: var(--wall);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .corso a:hover {
+    opacity: 1;
+  }
+  .corso a:focus-visible {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 4px var(--b-fg);
+  }
+  .corso__sign {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: var(--h);
+    padding: 1rem 1.25rem 0.9rem;
+  }
+  .corso__sign strong {
+    font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+    font-weight: 850;
+    font-stretch: 78%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .corso__sign span {
+    margin-top: 0.35rem;
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+  /* Tenda a righe con il bordo smerlato: ogni riga finisce tonda. */
+  .corso__awning {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 2.6rem;
+    margin: 0 0.6rem -1.3rem;
+    background: repeating-linear-gradient(90deg, var(--awning) 0 2rem, #fff 2rem 4rem);
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 1rem) no-repeat,
+      radial-gradient(circle at 50% 0, #000 0.98rem, transparent 1rem) 0 100% / 2rem 1rem repeat-x;
+    filter: drop-shadow(0 3px 0 rgb(16 41 28 / 0.22));
+    transform-origin: top;
+    transition: transform 0.35s var(--b-ease);
+  }
+  /* Al passaggio la tenda si alza e si vede tutto il sito. */
+  .corso a:hover .corso__awning,
+  .corso a:focus-visible .corso__awning {
+    transform: scaleY(0.45);
+  }
+  .corso__window {
+    display: block;
+    margin: 0 1.1rem;
+    border: 5px solid #10291c;
+    border-bottom: 0;
+    background: #10291c;
+  }
+  .corso__window img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (max-width: 640px) {
+    .corso li {
+      flex-basis: 78vw;
+    }
+  }
+</style>

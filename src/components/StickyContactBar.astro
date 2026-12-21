@@ -1,15 +1,18 @@
 ---
+/** Barra di contatto fissa, solo da telefono. */
 import { whatsappLink } from '../data/services';
+import { primaryCta, normalizePath } from '../data/cta';
 
-const path = (Astro.url.pathname.replace(/\/$/, '') || '/') as string;
-const hidden = path.startsWith('/ops') || path === '/contattaci' || path === '/richiedi-demo';
+const path = normalizePath(Astro.url.pathname);
+const hide = ['/contattaci', '/richiedi-demo', '/landing'].includes(path);
+const cta = primaryCta(path);
 ---
 
-{!hidden && (
-  <div class="stk" role="navigation" aria-label="Contatti rapidi">
+{!hide && (
+  <div class="stk" data-sticky-bar>
     <a
-      href={whatsappLink('Ciao Bitora, ho visitato il sito e vorrei informazioni.')}
-      class="stk__wa"
+      href={whatsappLink('Ciao Bitora, vorrei informazioni.')}
+      class="b-btn b-btn--wa"
       data-track="whatsapp_click"
       data-track-location="sticky_bar"
       target="_blank"
@@ -17,60 +20,52 @@ const hidden = path.startsWith('/ops') || path === '/contattaci' || path === '/r
     >
       WhatsApp
     </a>
-    <a href="/progetta/" class="stk__cta" data-track="cta_click" data-track-location="sticky_bar">
-      Progetta in 3D →
+    <a
+      href={cta.href}
+      class="b-btn b-btn--primary"
+      data-track="cta_click"
+      data-track-location="sticky_bar"
+    >
+      {cta.label}
     </a>
   </div>
 )}
 
+<script>
+  // Quando il modulo del piè di pagina è sullo schermo la barra è di troppo.
+  const form = document.getElementById('preventivo');
+  if (form) {
+    new IntersectionObserver(([e]) =>
+      document.documentElement.classList.toggle('lead-in-view', e.isIntersecting)
+    ).observe(form);
+  }
+</script>
+
 <style>
-  /* Mentre lo Studio è sullo schermo, una sola azione: niente barra. */
-  .stk {
-    transition: transform 0.3s ease;
-  }
-  :global(html.studio-focus) .stk {
-    transform: translateY(160%);
-    pointer-events: none;
-  }
   .stk {
     position: fixed;
-    inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom)) 0.75rem;
+    inset: auto 0 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 0.4rem;
-    padding: 0.4rem;
-    border-radius: 999px;
-    background: rgba(10, 12, 15, 0.85);
-    border: 1px solid var(--b-line-2);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9);
+    grid-template-columns: 1fr 1.5fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--b-ink);
+    border-top: 1px solid var(--b-line-2);
+    transition: transform 0.25s ease;
+  }
+  /* Mentre si usa lo Studio o il modulo, una sola azione alla volta. */
+  :global(html.studio-focus) .stk,
+  :global(html.lead-in-view) .stk {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+  :global(html.has-cookie-banner) .stk {
+    display: none;
   }
   @media (min-width: 768px) {
     .stk {
       display: none;
     }
-  }
-  .stk a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.85rem 0.5rem;
-    border-radius: 999px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .stk__wa {
-    color: #d9fbe6;
-    background: rgba(37, 211, 102, 0.14);
-  }
-  .stk__cta {
-    color: #001318;
-    background: var(--b-cyan);
-  }
-  :global(html.has-cookie-banner) .stk {
-    display: none;
   }
 </style>

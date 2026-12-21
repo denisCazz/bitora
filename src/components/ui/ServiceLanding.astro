@@ -130,29 +130,20 @@ const pageUrl = `https://bitora.it${current.href}`;
       { name: 'Servizi', href: '/servizi/' },
       { name: current.title, href: current.href },
     ]}
-    primary={{
-      label: 'Guardalo sulla tua attività',
-      href: '#progetta',
-      track: `${pillar}_hero_studio`,
-    }}
-    secondary={{ label: ctaLabel, href: ctaHref }}
+    primary={{ label: ctaLabel, href: ctaHref, track: `${pillar}_hero` }}
+    secondary={hero.secondary ?? { label: 'Provalo sulla tua attività', href: '#progetta' }}
   />
-
-  <StudioSection preset={studio.preset} sector={studio.sector} />
 
   <!-- Signals -->
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Ti riconosci?</p>
         <h2 class="b-h2" set:html={signals.title} />
       </div>
       <div class="sl-grid sl-grid--3">
-        {signals.items.map((s, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
-            <span class="sl-x" aria-hidden="true">
-              ✕
-            </span>
+        {signals.items.map(s => (
+          <article class="b-card">
             <h3 class="b-h3 sl-card-t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
           </article>
@@ -164,7 +155,7 @@ const pageUrl = `https://bitora.it${current.href}`;
   <!-- Deliverables -->
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Cosa ottieni</p>
           <h2 class="b-h2" set:html={deliverables.title} />
@@ -172,9 +163,8 @@ const pageUrl = `https://bitora.it${current.href}`;
         {deliverables.lede && <p class="b-text">{deliverables.lede}</p>}
       </div>
       <div class="sl-grid sl-grid--3">
-        {deliverables.items.map((s, i) => (
-          <article class="b-card b-card--hover" data-reveal data-reveal-delay={String((i % 3) + 1)}>
-            <span class="b-mono sl-n">{String(i + 1).padStart(2, '0')}</span>
+        {deliverables.items.map(s => (
+          <article class="b-card b-card--hover">
             <h3 class="b-h3 sl-card-t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
           </article>
@@ -186,10 +176,8 @@ const pageUrl = `https://bitora.it${current.href}`;
   {feature && (featureWork || feature.mock) && (
     <section class="b-section b-section--line" id={feature.id}>
       <div class="b-shell sl-feature">
-        <div data-reveal>
-          {featureWork ? <ProjectCard item={featureWork} size="lg" /> : <AccessMock />}
-        </div>
-        <div data-reveal data-reveal-delay="1">
+        <div>{featureWork ? <ProjectCard item={featureWork} size="lg" /> : <AccessMock />}</div>
+        <div>
           <p class="b-eyebrow">{feature.eyebrow}</p>
           <h2 class="b-h2">{feature.title}</h2>
           <p class="b-lede">{feature.text}</p>
@@ -200,7 +188,7 @@ const pageUrl = `https://bitora.it${current.href}`;
           </ul>
           {featureHref && (
             <a href={featureHref} class="b-link">
-              {feature.linkLabel ?? 'Leggi il caso completo'} <span aria-hidden="true">→</span>
+              {feature.linkLabel ?? 'Leggi il caso completo'}
             </a>
           )}
         </div>
@@ -213,17 +201,13 @@ const pageUrl = `https://bitora.it${current.href}`;
   {formats && (
     <section class="b-section b-section--alt b-section--line">
       <div class="b-shell">
-        <div class="b-head" data-reveal>
+        <div class="b-head">
           <p class="b-eyebrow">Formati</p>
           <h2 class="b-h2" set:html={formats.title} />
         </div>
         <div class:list={['sl-grid', formats.items.length === 2 ? 'sl-grid--2' : 'sl-grid--3']}>
           {formats.items.map((f, i) => (
-            <article
-              class:list={['b-card', 'sl-format', { 'is-pop': i === 1 }]}
-              data-reveal
-              data-reveal-delay={String(i + 1)}
-            >
+            <article class:list={['b-card', 'sl-format', { 'is-pop': i === 1 }]}>
               {i === 1 && <span class="sl-pop">Il più richiesto</span>}
               <h3 class="b-h3">{f.t}</h3>
               <p class="b-mono sl-time">{f.time}</p>
@@ -244,7 +228,7 @@ const pageUrl = `https://bitora.it${current.href}`;
             </article>
           ))}
         </div>
-        <p class="b-small sl-format-note" data-reveal>
+        <p class="b-small sl-format-note">
           Ogni progetto è quotato su misura dopo la call gratuita: prezzo fisso per fase, nessun
           costo nascosto.
         </p>
@@ -256,20 +240,18 @@ const pageUrl = `https://bitora.it${current.href}`;
   {work.length > 0 && (
     <section class="b-section b-section--line" id="lavori">
       <div class="b-shell">
-        <div class="b-head b-head--split" data-reveal>
+        <div class="b-head b-head--split">
           <div>
             <p class="b-eyebrow">Lavori</p>
-            <h2 class="b-h2">
-              Esempi reali, <span class="b-accent">online</span>.
-            </h2>
+            <h2 class="b-h2">Esempi reali, online.</h2>
           </div>
           <a href="/lavori/" class="b-link sl-all">
-            Tutti i progetti reali <span aria-hidden="true">→</span>
+            Tutti i progetti reali
           </a>
         </div>
         <div class:list={['sl-work', { 'sl-work--4': work.length >= 4 }]}>
-          {work.map((w, i) => (
-            <div data-reveal data-reveal-delay={String((i % 4) + 1)}>
+          {work.map(w => (
+            <div>
               <ProjectCard item={w} />
             </div>
           ))}
@@ -278,18 +260,18 @@ const pageUrl = `https://bitora.it${current.href}`;
     </section>
   )}
 
+  <StudioSection preset={studio.preset} sector={studio.sector} />
+
   <!-- Process -->
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Come lavoriamo</p>
-        <h2 class="b-h2">
-          Quattro passi. <span class="b-accent">Zero sorprese.</span>
-        </h2>
+        <h2 class="b-h2">Quattro passi. Zero sorprese.</h2>
       </div>
       <ol class="b-steps sl-steps">
-        {steps.map((s, i) => (
-          <li class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+        {steps.map(s => (
+          <li class="b-card">
             <span class="b-step__n">{s.n}</span>
             <h3 class="b-h3 b-step__t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
@@ -297,7 +279,7 @@ const pageUrl = `https://bitora.it${current.href}`;
         ))}
       </ol>
       {stack.length > 0 && (
-        <div class="sl-stack" data-reveal>
+        <div class="sl-stack">
           <p class="b-mono">Tecnologie che usiamo</p>
           <div class="b-chips">
             {stack.map(s => (
@@ -314,18 +296,10 @@ const pageUrl = `https://bitora.it${current.href}`;
   <!-- Other pillars -->
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
-      <p class="b-eyebrow" data-reveal>
-        Si collega anche a
-      </p>
+      <p class="b-eyebrow">Si collega anche a</p>
       <div class="sl-others">
-        {others.map((p, i) => (
-          <a
-            href={p.href}
-            class="b-card sl-other"
-            data-reveal
-            data-reveal-delay={String((i % 5) + 1)}
-          >
-            <span class="b-mono">{p.n}</span>
+        {others.map(p => (
+          <a href={p.href} class="b-card sl-other">
             <strong>{p.title}</strong>
             <small>{p.kicker}</small>
           </a>
@@ -351,23 +325,8 @@ const pageUrl = `https://bitora.it${current.href}`;
       grid-template-columns: repeat(3, 1fr);
     }
   }
-  .sl-x {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 50%;
-    background: rgba(248, 113, 113, 0.1);
-    color: #fca5a5;
-    font-size: 0.75rem;
-  }
-  .sl-n {
-    font-size: 0.78rem;
-    color: var(--b-cyan);
-  }
   .sl-card-t {
-    margin: 1.25rem 0 0.6rem;
+    margin: 0 0 0.6rem;
   }
 
   .sl-feature {
@@ -390,8 +349,7 @@ const pageUrl = `https://bitora.it${current.href}`;
     flex-direction: column;
   }
   .sl-format.is-pop {
-    border-color: rgba(34, 211, 238, 0.45);
-    background: linear-gradient(180deg, rgba(34, 211, 238, 0.07), rgba(255, 255, 255, 0.015));
+    border: 2px solid var(--b-fg);
   }
   .sl-pop {
     position: absolute;
@@ -399,17 +357,15 @@ const pageUrl = `https://bitora.it${current.href}`;
     right: 1.5rem;
     font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #001318;
-    background: var(--b-cyan);
-    border-radius: 999px;
+    color: #10291c;
+    background: var(--b-yellow);
+    border-radius: 5px;
     padding: 0.3rem 0.7rem;
   }
   .sl-time {
     margin: 0.5rem 0 1rem;
     font-size: 0.78rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .sl-format-list {
     margin: 1.5rem 0 2rem;
@@ -461,8 +417,6 @@ const pageUrl = `https://bitora.it${current.href}`;
   .sl-stack .b-mono {
     margin: 0;
     font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: var(--b-fg-3);
   }
 
@@ -479,14 +433,9 @@ const pageUrl = `https://bitora.it${current.href}`;
   .sl-other {
     padding: 1.25rem !important;
   }
-  .sl-other .b-mono {
-    font-size: 0.72rem;
-    color: var(--b-cyan);
-  }
   .sl-other strong {
     display: block;
-    margin-top: 1rem;
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
   .sl-other small {
     display: block;

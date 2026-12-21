@@ -27,11 +27,11 @@ const listSchema = {
 };
 
 const accessHighlights = [
-  '1. Partiamo dalle sbarre e dai cancelli che l’azienda ha già (FAAC e altri marchi)',
-  '2. Installiamo un modulo sicuro nella centralina senza cambiare motori o fotocellule',
-  '3. Consegniamo l’App aziendale su iPhone e Android per aprire con un tocco',
-  '4. Orari automatici, inviti temporanei per fornitori e storico completo delle aperture',
-  '5. Zero token da comprare e zero abbonamenti mensili per utente',
+  'Partiamo dalle sbarre e dai cancelli che l’azienda ha già (FAAC e altri marchi)',
+  'Installiamo un modulo sicuro nella centralina senza cambiare motori o fotocellule',
+  'Consegniamo l’App aziendale su iPhone e Android per aprire con un tocco',
+  'Orari automatici, inviti temporanei per fornitori e storico completo delle aperture',
+  'Zero token da comprare e zero abbonamenti mensili per utente',
 ];
 ---
 
@@ -48,22 +48,39 @@ const accessHighlights = [
     ]}
   />
   <PageHero
-    eyebrow={`Lavori · ${live} progetti online`}
-    title='Lavori e progetti veri. <span class="b-grad">In uso ogni giorno.</span>'
-    lede="Dall’app per comandare e automatizzare le sbarre aziendali senza abbonamenti agli e-commerce B2B, dai gestionali con AI ai siti per aziende e locali del territorio: ecco gli ultimi lavori realizzati."
+    eyebrow={`${live} progetti online`}
+    title="Lavori e progetti veri, in uso ogni giorno."
+    lede="Siti per locali, artigiani e professionisti, e-commerce B2B, gestionali e app. Apri un progetto per vedere da quale problema siamo partiti e che cosa abbiamo costruito."
     crumbs={[{ name: 'Lavori', href: '/lavori/' }]}
-    primary={{
-      label: 'App Sbarre & Varchi',
-      href: '/app-mobile/#sbarre-varchi',
-      track: 'lavori_hero_sbarre',
-    }}
-    secondary={{ label: 'E-commerce B2B', href: '/e-commerce-b2b/' }}
+    primary={{ label: 'Preventivo gratuito', href: '/contattaci/', track: 'lavori_hero' }}
   />
+
+  <section class="b-section b-section--line wk">
+    <div class="b-shell">
+      <div class="wk__filters" role="tablist" aria-label="Filtra per tipo di progetto">
+        <button type="button" class="wk__f is-on" data-filter="all" role="tab" aria-selected="true">
+          Tutti <span>{work.length}</span>
+        </button>
+        {kinds.map(k => (
+          <button type="button" class="wk__f" data-filter={k} role="tab" aria-selected="false">
+            {workKindLabels[k]} <span>{work.filter(w => w.kinds.includes(k)).length}</span>
+          </button>
+        ))}
+      </div>
+      <div class="wk__grid">
+        {work.map(w => (
+          <div class="wk__item" data-kinds={w.kinds.join(' ')}>
+            <ProjectCard item={w} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- FEATURED SPOTLIGHT: APP SBARRE & VARCHI -->
   <section class="b-section b-section--alt b-section--line wk-spot">
     <div class="b-shell">
-      <div class="b-card wk-spot__card" data-reveal>
+      <div class="b-card wk-spot__card">
         <div class="wk-spot__copy">
           <div class="b-chips wk-spot__badges">
             <span class="b-chip wk-spot__badge-main">
@@ -93,10 +110,7 @@ const accessHighlights = [
               data-track="cta_click"
               data-track-location="lavori_spotlight_sbarre"
             >
-              Scopri come funziona{' '}
-              <span class="b-arrow" aria-hidden="true">
-                →
-              </span>
+              Scopri come funziona
             </a>
             <a
               href="/contattaci/?topic=sbarre"
@@ -116,33 +130,6 @@ const accessHighlights = [
   </section>
 
   <AgriPromo track="lavori_agri_promo" />
-
-  <section class="b-section b-section--line wk">
-    <div class="b-shell">
-      <div class="wk__filters" role="tablist" aria-label="Filtra per tipo di progetto">
-        <button type="button" class="wk__f is-on" data-filter="all" role="tab" aria-selected="true">
-          Tutti <span>{work.length}</span>
-        </button>
-        {kinds.map(k => (
-          <button type="button" class="wk__f" data-filter={k} role="tab" aria-selected="false">
-            {workKindLabels[k]} <span>{work.filter(w => w.kinds.includes(k)).length}</span>
-          </button>
-        ))}
-      </div>
-      <div class="wk__grid">
-        {work.map((w, i) => (
-          <div
-            class="wk__item"
-            data-kinds={w.kinds.join(' ')}
-            data-reveal
-            data-reveal-delay={String((i % 3) + 1)}
-          >
-            <ProjectCard item={w} />
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 </Layout>
 
 <script>
@@ -170,10 +157,6 @@ const accessHighlights = [
     display: grid;
     gap: 2.5rem;
     align-items: center;
-    border-color: rgba(34, 211, 238, 0.38);
-    background:
-      radial-gradient(ellipse 70% 90% at 0% 0%, rgba(34, 211, 238, 0.14), transparent 65%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
     padding: clamp(1.75rem, 4vw, 3.25rem);
   }
   @media (min-width: 980px) {
@@ -186,9 +169,9 @@ const accessHighlights = [
     margin-bottom: 1.25rem;
   }
   .wk-spot__badge-main {
-    border-color: rgba(34, 211, 238, 0.45);
-    background: rgba(34, 211, 238, 0.12);
-    color: var(--b-cyan-2);
+    border-color: rgb(var(--b-acc) / 0.45);
+    background: rgb(var(--b-acc) / 0.12);
+    color: var(--b-accent-2);
   }
   .wk-spot__title {
     font-size: clamp(1.65rem, 3vw, 2.5rem);
@@ -226,21 +209,20 @@ const accessHighlights = [
       border-color 0.2s;
   }
   .wk__f span {
-    font-family: var(--f-mono);
     font-size: 0.75rem;
     color: var(--b-fg-3);
   }
   .wk__f:hover {
-    border-color: rgba(255, 255, 255, 0.35);
+    border-color: rgb(var(--b-on) / 0.35);
     color: var(--b-fg);
   }
   .wk__f.is-on {
-    background: var(--b-cyan);
-    border-color: var(--b-cyan);
-    color: #001318;
+    background: var(--b-accent);
+    border-color: var(--b-accent);
+    color: var(--b-on-accent);
   }
   .wk__f.is-on span {
-    color: rgba(0, 19, 24, 0.6);
+    color: var(--b-on-accent);
   }
   .wk__grid {
     display: grid;

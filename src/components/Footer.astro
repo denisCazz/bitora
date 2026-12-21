@@ -1,107 +1,64 @@
-﻿---
+---
 import { pillars, whatsappLink, phoneDisplay, phoneHref, email } from '../data/services';
+import { normalizePath, topicFor, TOPIC_VALUE } from '../data/cta';
+import QuoteForm from './lead/QuoteForm.astro';
 
 const year = new Date().getFullYear();
-const path = (Astro.url.pathname.replace(/\/$/, '') || '/') as string;
-const hideCta = path === '/contattaci' || path === '/richiedi-demo' || path.startsWith('/ops');
-
-const topicByPath: Record<string, string> = {
-  '/siti-web-professionali': 'sito',
-  '/e-commerce': 'ecommerce',
-  '/e-commerce-b2b': 'ecommerce-b2b',
-  '/nfc-ecosystem': 'nfc',
-  '/sistemi-aziendali': 'sistemi',
-  '/app-mobile': 'app',
-  '/intelligenza-artificiale': 'ai',
-};
-const topic = topicByPath[path];
-// Il pulsante principale porta allo Studio: nella pagina se c'è, altrimenti /progetta/.
-const STUDIO_PAGES = [
-  '/siti-web-professionali',
-  '/e-commerce',
-  '/e-commerce-b2b',
-  '/sistemi-aziendali',
-  '/app-mobile',
-  '/intelligenza-artificiale',
-  '/nfc-ecosystem',
-  '/gestione-interventi',
-  '/rapportini',
-  '/ticketing',
-  '/bitora-crm',
-];
-const ctaHref =
-  path === '/' || path === '/progetta'
-    ? '#studio'
-    : STUDIO_PAGES.includes(path)
-      ? '#progetta'
-      : '/progetta/';
-// Preventivo classico, per chi preferisce il form.
-const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
+const path = normalizePath(Astro.url.pathname);
+// Pagine che hanno già un loro modulo o un loro invito all'azione.
+const hideCta = ['/contattaci', '/richiedi-demo', '/e-commerce-b2b', '/landing'].includes(path);
+const topic = topicFor(path);
+const selected = topic ? TOPIC_VALUE[topic] : '';
 ---
 
 {!hideCta && (
-  <section class="fcta" aria-labelledby="fcta-title">
-    <div class="b-glow-orb fcta__orb" aria-hidden="true" />
-    <div class="b-shell fcta__inner" data-reveal>
-      <p class="b-eyebrow">Prossimo passo</p>
-      <h2 id="fcta-title" class="b-display">
-        Un minuto.
-        <br />
-        <span class="b-grad">E la vedi costruita.</span>
-      </h2>
-      <p class="b-lede">
-        Dicci che lavoro fai: l’AI ti mostra in 3D cosa serve alla tua attività. Poi, se ti
-        convince, Denis ti risponde entro 24 ore con il preventivo. Gratis e senza impegno.
-      </p>
-      <div class="b-cta-row">
-        <a
-          href={ctaHref}
-          class="b-btn b-btn--primary b-btn--lg"
-          data-track="cta_click"
-          data-track-location="footer_cta"
-        >
-          Progetta la tua attività{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-        <a
-          href={whatsappLink('Ciao Bitora, vorrei parlarvi di un progetto.')}
-          class="b-btn b-btn--wa b-btn--lg"
-          data-track="whatsapp_click"
-          data-track-location="footer_cta"
-          target="_blank"
-          rel="noopener"
-        >
-          Scrivici su WhatsApp
-        </a>
+  <section class="fcta" id="preventivo" aria-labelledby="fcta-title">
+    <div class="b-shell fcta__inner">
+      <div>
+        <h2 id="fcta-title" class="b-h1">
+          Dicci cosa ti serve. Ti diciamo quanto costa.
+        </h2>
+        <p class="fcta__lede">
+          Entro 24 ore lavorative ti risponde Denis, che poi il progetto lo segue davvero. Se
+          preferisci parlarne subito, chiama o scrivi.
+        </p>
+        <div class="b-cta-row">
+          <a
+            href={whatsappLink('Ciao Bitora, vorrei parlarvi di un progetto.')}
+            class="b-btn b-btn--wa b-btn--lg"
+            data-track="whatsapp_click"
+            data-track-location="footer_cta"
+            target="_blank"
+            rel="noopener"
+          >
+            Scrivici su WhatsApp
+          </a>
+          <a
+            href={phoneHref}
+            class="b-btn b-btn--ghost b-btn--lg"
+            data-track="phone_click"
+            data-track-location="footer_cta"
+          >
+            Chiama {phoneDisplay}
+          </a>
+        </div>
       </div>
-      <p class="fcta__classic">
-        Preferisci il modulo classico?
-        <a href={quoteHref} data-track="cta_click" data-track-location="footer_classic">
-          Richiedi il preventivo gratuito
-        </a>
-      </p>
-      <ul class="fcta__proof">
-        <li>Risposta entro 24 ore</li>
-        <li>Ti risponde Denis, non un call center</li>
-        <li>Un unico referente</li>
-      </ul>
+      <div class="fcta__form">
+        <QuoteForm selected={selected} location={`footer:${path}`} />
+      </div>
     </div>
   </section>
 )}
 
-<footer class="ftr">
+<footer class="ftr b-dark">
   <div class="b-shell">
     <div class="ftr__grid">
       <div class="ftr__brand">
-        <a href="/" class="ftr__logo" aria-label="Bitora — home">
-          <img src="/bitora-mark.png" alt="" width="70" height="32" loading="lazy" />
-          <span>BITORA</span>
+        <a href="/" class="ftr__logo" aria-label="Bitora, home">
+          <img src="/bitora-mark.png" alt="" width="122" height="56" loading="lazy" />
         </a>
         <p class="b-small">
-          Studio digitale a Carmagnola (TO). Siti, e-commerce, gestionali, app e AI per aziende del
-          Piemonte e di tutta Italia.
+          Siti, e-commerce, gestionali e app per aziende del Piemonte e di tutta Italia.
         </p>
         <div class="ftr__contacts">
           <a href={`mailto:${email}`}>{email}</a>
@@ -121,7 +78,7 @@ const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
       </div>
 
       <nav aria-label="Soluzioni">
-        <h3>Soluzioni</h3>
+        <h2>Soluzioni</h2>
         <ul>
           {pillars.map(p => (
             <li>
@@ -146,7 +103,7 @@ const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
       </nav>
 
       <nav aria-label="Piattaforme">
-        <h3>Piattaforme</h3>
+        <h2>Piattaforme</h2>
         <ul>
           <li>
             <a href="/gestione-interventi/">Gestione interventi</a>
@@ -173,10 +130,13 @@ const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
       </nav>
 
       <nav aria-label="Bitora">
-        <h3>Bitora</h3>
+        <h2>Bitora</h2>
         <ul>
           <li>
             <a href="/lavori/">Lavori</a>
+          </li>
+          <li>
+            <a href="/progetta/">Studio 3D</a>
           </li>
           <li>
             <a href="/servizi/">Servizi e metodo</a>
@@ -211,15 +171,8 @@ const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
       </nav>
     </div>
 
-    <p class="ftr__wordmark" aria-hidden="true">
-      BITORA
-    </p>
-
     <div class="ftr__bottom">
-      <p>
-        © {year} Bitora — un prodotto di Denis Cazzulo · P.IVA 13359170019 · Carmagnola (TO) · Dati
-        trattati secondo il GDPR
-      </p>
+      <p>© {year} Bitora di Denis Cazzulo, Carmagnola (TO). P.IVA 13359170019.</p>
       <div>
         <a href="/sicurezza-e-gdpr/">Sicurezza & GDPR</a>
         <a href="/privacy-policy/">Privacy</a>
@@ -233,158 +186,126 @@ const quoteHref = topic ? `/contattaci/?topic=${topic}` : '/contattaci/';
 </footer>
 
 <style>
-  .fcta__classic {
-    margin: 1rem 0 0;
-    color: var(--b-fg-3);
-    font-size: 0.9rem;
-  }
-  .fcta__classic a {
-    color: var(--b-cyan-2);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   .fcta {
-    position: relative;
-    overflow: hidden;
-    border-top: 1px solid var(--b-line);
-    padding-block: clamp(5rem, 12vw, 9rem);
-    background:
-      radial-gradient(ellipse 60% 80% at 85% 100%, rgba(34, 211, 238, 0.1), transparent 60%),
-      var(--b-ink);
-  }
-  .fcta__orb {
-    right: -12rem;
-    top: -10rem;
+    padding-block: clamp(3.5rem, 7.5vw, 6.5rem);
+    background: var(--b-yellow);
+    scroll-margin-top: var(--b-hdr);
   }
   .fcta__inner {
-    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
   }
-  .fcta__proof {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    margin: 2.25rem 0 0;
-    padding: 0;
-    color: var(--b-fg-3);
-    font-size: 0.9rem;
+  @media (min-width: 960px) {
+    .fcta__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
   }
-  .fcta__proof li::before {
-    content: '✓';
-    color: var(--b-cyan);
-    margin-right: 0.5rem;
+  .fcta__lede {
+    max-width: 32rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--b-fg);
+  }
+  .fcta__form {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border-radius: var(--b-radius);
+    background: var(--b-ink);
   }
 
   .ftr {
-    border-top: 1px solid var(--b-line);
-    background: var(--b-ink);
-    padding: clamp(3.5rem, 7vw, 5rem) 0 calc(1.5rem + 64px);
-    overflow: hidden;
+    padding: clamp(3rem, 6vw, 4.5rem) 0 calc(1.5rem + 76px);
+    background: var(--b-green);
   }
   @media (min-width: 768px) {
     .ftr {
       padding-bottom: 1.5rem;
     }
   }
+  .ftr nav {
+    height: auto;
+  }
   .ftr__grid {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 1.5rem;
   }
-  @media (min-width: 768px) {
+  .ftr__brand {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 900px) {
     .ftr__grid {
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    }
+    .ftr__brand {
+      grid-column: auto;
     }
   }
   .ftr__logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
-    color: var(--b-fg);
-    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 1rem;
   }
   .ftr__logo img {
-    height: 32px;
-    width: auto;
-  }
-  .ftr__logo span {
-    font-family: var(--f-display);
-    font-weight: 600;
-    letter-spacing: 0.32em;
+    width: 122px;
+    height: auto;
   }
   .ftr__brand .b-small {
-    max-width: 22rem;
+    max-width: 21rem;
+    color: var(--b-fg-2);
   }
   .ftr__contacts {
     display: grid;
+    justify-items: start;
     gap: 0.45rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
-  .ftr__contacts a,
-  .ftr ul a,
-  .ftr__bottom a {
-    color: var(--b-fg-2);
+  .ftr__contacts a {
+    font-weight: 600;
+  }
+  .ftr a {
+    color: var(--b-fg);
     text-decoration: none;
-    font-size: 0.92rem;
-    transition: color 0.2s;
   }
-  .ftr__contacts a:hover,
-  .ftr ul a:hover,
-  .ftr__bottom a:hover {
-    color: var(--b-cyan);
+  .ftr a:hover {
     opacity: 1;
+    text-decoration: underline;
+    text-decoration-color: var(--b-yellow);
+    text-decoration-thickness: 2px;
   }
-  .ftr h3 {
-    font-family: var(--f-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--b-fg-3);
-    margin: 0 0 1.1rem;
+  .ftr h2 {
+    margin: 0 0 0.9rem;
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--b-yellow);
   }
   .ftr ul {
-    list-style: none;
+    display: grid;
+    gap: 0.55rem;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0.6rem;
-  }
-  .ftr__wordmark {
-    margin: clamp(3rem, 6vw, 5rem) 0 0;
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(4rem, 19vw, 17rem);
-    line-height: 0.8;
-    letter-spacing: -0.02em;
-    text-align: center;
-    color: transparent;
-    background: linear-gradient(
-      180deg,
-      rgba(34, 211, 238, 0.16) 0%,
-      rgba(255, 255, 255, 0.04) 55%,
-      transparent 95%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    user-select: none;
+    list-style: none;
+    font-size: 1rem;
+    line-height: 1.35;
   }
   .ftr__bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
+    gap: 0.75rem 1.5rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--b-line);
-    font-size: 0.85rem;
-    color: var(--b-fg-3);
+    font-size: 0.92rem;
+    color: var(--b-fg-2);
   }
   .ftr__bottom p {
     margin: 0;
   }
   .ftr__bottom div {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
   }
 </style>

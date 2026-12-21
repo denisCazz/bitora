@@ -26,13 +26,12 @@ const whatsappLink = `https://wa.me/393514979670?text=${whatsappMessage}&${utm}`
       >
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 backdrop-blur-md text-sm font-medium text-gray-600 dark:text-gray-400 mb-4">
           <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 dark:bg-gray-500 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-900 dark:bg-white"></span>
           </span>
-          Hai scansionato il QR · Parliamo adesso
+          Hai scansionato il QR
         </div>
 
-        <h1 class="text-5xl md:text-8xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-gray-900 dark:from-white to-gray-400 dark:to-white/60">
+        <h1 class="text-5xl md:text-8xl font-bold tracking-tight text-gray-900">
           Parliamone <br />
           <span class="text-gray-900 dark:text-white">su WhatsApp.</span>
         </h1>
@@ -46,7 +45,7 @@ const whatsappLink = `https://wa.me/393514979670?text=${whatsappMessage}&${utm}`
         <div class="flex flex-col sm:flex-row gap-4 justify-center pt-8">
           <a
             href={whatsappLink}
-            class="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black rounded-full font-bold text-lg hover:scale-105 transition-transform"
+            class="px-8 py-4 bg-[#cc2d18] text-white rounded-lg font-bold text-lg hover:scale-105 transition-transform"
           >
             Apri WhatsApp adesso
           </a>
@@ -116,7 +115,7 @@ const whatsappLink = `https://wa.me/393514979670?text=${whatsappMessage}&${utm}`
               <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
                 {item.desc}
               </p>
-              <div class="text-xs text-gray-500 font-mono uppercase tracking-wider">{item.sub}</div>
+              <div class="text-xs text-gray-500 font-mono">{item.sub}</div>
             </a>
           ))}
         </div>

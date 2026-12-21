@@ -31,10 +31,7 @@ const how = [
     <div class="pg__bg" aria-hidden="true"></div>
     <div class="b-shell pg__inner">
       <p class="b-eyebrow">Bitora Studio · gratis, senza registrazione</p>
-      <h1 class="b-display pg__title">
-        Dicci che lavoro fai.
-        <span class="b-grad">Te lo costruiamo in 3D.</span>
-      </h1>
+      <h1 class="b-display pg__title">Dicci che lavoro fai. Te lo costruiamo in 3D.</h1>
       <AiStudio variant="page" />
     </div>
   </section>
@@ -43,9 +40,7 @@ const how = [
     <div class="b-shell">
       <div class="b-head">
         <p class="b-eyebrow">Come funziona</p>
-        <h2 class="b-h2">
-          Un minuto per te. <span class="b-accent">Il resto lo facciamo noi.</span>
-        </h2>
+        <h2 class="b-h2">Un minuto per te. Il resto lo facciamo noi.</h2>
       </div>
       <div class="pg__how">
         {how.map(h => (
@@ -69,7 +64,7 @@ const how = [
   .pg__bg {
     position: absolute;
     inset: 0;
-    background: radial-gradient(60% 50% at 70% 35%, rgba(34, 211, 238, 0.12), transparent 70%);
+    background: var(--b-ink-2);
   }
   .pg__inner {
     position: relative;
@@ -93,6 +88,6 @@ const how = [
     }
   }
   .pg__n {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 </style>

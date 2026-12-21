@@ -50,7 +50,7 @@ const flusso = [
 >
   <div class="product-page">
     <!-- HERO -->
-    <section class="prod-hero">
+    <section class="prod-hero b-dark">
       <div class="prod-hero-media" aria-hidden="true">
         <img
           src="/editorial/operations.png"
@@ -97,7 +97,7 @@ const flusso = [
     <!-- MESSAGGIO -->
     <section class="band">
       <div class="shell band-inner">
-        <div class="max-w-3xl" data-reveal>
+        <div class="max-w-3xl">
           <p class="eyebrow">Perché insieme</p>
           <h2 class="headline">Un processo solo, due moduli collegabili</h2>
           <p class="body mb-5">
@@ -115,23 +115,22 @@ const flusso = [
     </section>
 
     <!-- DUE APPLICAZIONI -->
-    <section id="due-applicazioni" class="border-t border-white/[0.06] bg-white/[0.015]">
-      <div class="max-w-7xl mx-auto px-8 md:px-16 lg:px-24 py-24 md:py-32">
-        <div class="mb-14" data-reveal>
-          <p class="text-xs font-semibold tracking-[0.3em] text-white/35 uppercase mb-6">
-            Applicazioni
-          </p>
-          <h2 class="text-[clamp(1.85rem,4vw,3.25rem)] font-bold tracking-tight leading-[1.08] max-w-3xl">
-            Due pagine dedicate, un ecosistema unico
-          </h2>
+    <section
+      id="due-applicazioni"
+      class="border-t border-[var(--prod-line)] bg-[var(--prod-bg-alt)]"
+    >
+      <div class="shell band-inner">
+        <div class="mb-14">
+          <p class="font-semibold text-[var(--b-accent)] mb-6">Applicazioni</p>
+          <h2 class="headline max-w-3xl">Due pagine dedicate, un ecosistema unico</h2>
         </div>
-        <div class="grid lg:grid-cols-2 gap-6" data-reveal>
+        <div class="grid lg:grid-cols-2 gap-6">
           <a
             href="/ticketing/"
-            class="group border border-white/[0.1] bg-black/50 p-8 md:p-10 hover:border-white/25 hover:bg-white/[0.03] transition-all duration-300 block"
+            class="group border border-[var(--prod-line)] bg-[var(--prod-bg)] p-8 md:p-10 hover:border-[var(--b-fg)] hover:bg-[var(--prod-bg-alt)] transition-all duration-300 block"
           >
             <div class="flex items-center gap-3 mb-8">
-              <span class="w-10 h-10 border border-white/15 flex items-center justify-center text-white/50">
+              <span class="w-10 h-10 border border-[var(--prod-line)] flex items-center justify-center text-[var(--prod-secondary)]">
                 <svg
                   class="w-5 h-5"
                   fill="none"
@@ -147,29 +146,26 @@ const flusso = [
                   ></path>
                 </svg>
               </span>
-              <p class="text-xs font-semibold tracking-[0.2em] text-white/40 uppercase">
-                Ticketing
-              </p>
+              <p class="font-semibold text-[var(--b-accent)]">Ticketing</p>
             </div>
             <h3 class="text-2xl md:text-3xl font-bold mb-4 group-hover:translate-x-1 transition-transform">
               Gestione pratiche
             </h3>
-            <p class="text-white/50 leading-relaxed mb-8">
+            <p class="text-[var(--prod-secondary)] leading-relaxed mb-8">
               Registra, assegna e monitora le richieste di assistenza. Stati chiari, CAT e
               manutentori distinti, cronologia completa fino alla chiusura.
             </p>
-            <span class="text-sm font-semibold text-white inline-flex items-center gap-2">
+            <span class="text-sm font-semibold text-[var(--prod-text)] inline-flex items-center gap-2">
               Apri la pagina ticketing
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
             </span>
           </a>
 
           <a
             href="/rapportini/"
-            class="group border border-white/[0.1] bg-black/50 p-8 md:p-10 hover:border-white/25 hover:bg-white/[0.03] transition-all duration-300 block"
+            class="group border border-[var(--prod-line)] bg-[var(--prod-bg)] p-8 md:p-10 hover:border-[var(--b-fg)] hover:bg-[var(--prod-bg-alt)] transition-all duration-300 block"
           >
             <div class="flex items-center gap-3 mb-8">
-              <span class="w-10 h-10 border border-white/15 flex items-center justify-center text-white/50">
+              <span class="w-10 h-10 border border-[var(--prod-line)] flex items-center justify-center text-[var(--prod-secondary)]">
                 <svg
                   class="w-5 h-5"
                   fill="none"
@@ -185,20 +181,17 @@ const flusso = [
                   ></path>
                 </svg>
               </span>
-              <p class="text-xs font-semibold tracking-[0.2em] text-white/40 uppercase">
-                Rapportini
-              </p>
+              <p class="font-semibold text-[var(--b-accent)]">Rapportini</p>
             </div>
             <h3 class="text-2xl md:text-3xl font-bold mb-4 group-hover:translate-x-1 transition-transform">
               Gestione rapportini
             </h3>
-            <p class="text-white/50 leading-relaxed mb-8">
+            <p class="text-[var(--prod-secondary)] leading-relaxed mb-8">
               Compila, firma e archivia i rapporti di intervento da mobile. Foto, ricambi, PDF
               automatico e storico centralizzato per l’amministrazione.
             </p>
-            <span class="text-sm font-semibold text-white inline-flex items-center gap-2">
+            <span class="text-sm font-semibold text-[var(--prod-text)] inline-flex items-center gap-2">
               Apri la pagina rapportini
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
             </span>
           </a>
         </div>
@@ -206,13 +199,11 @@ const flusso = [
     </section>
 
     <!-- FLUSSO UNIFICATO -->
-    <section id="flusso" class="border-t border-white/[0.06]">
-      <div class="max-w-7xl mx-auto px-8 md:px-16 lg:px-24 py-24 md:py-32">
-        <div class="mb-12" data-reveal>
-          <p class="text-xs font-semibold tracking-[0.3em] text-white/35 uppercase mb-6">Flusso</p>
-          <h2 class="text-[clamp(1.85rem,4vw,3.25rem)] font-bold tracking-tight leading-[1.08] mb-6 max-w-3xl">
-            Il ciclo completo
-          </h2>
+    <section id="flusso" class="border-t border-[var(--prod-line)]">
+      <div class="shell band-inner">
+        <div class="mb-12">
+          <p class="font-semibold text-[var(--b-accent)] mb-6">Flusso</p>
+          <h2 class="headline max-w-3xl">Il ciclo completo</h2>
           <div class="flow-rail mb-4">
             {[
               'Pratica',
@@ -235,15 +226,17 @@ const flusso = [
             )}
           </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-px bg-white/[0.06]" data-reveal>
+        <div class="grid md:grid-cols-2 gap-px bg-[var(--prod-bg-alt)]">
           {flusso.map(s => (
-            <div class="bg-black p-10 md:p-14 flex gap-8 md:gap-12 items-start min-h-[200px]">
-              <span class="text-[clamp(2.5rem,4vw,4rem)] font-bold leading-none text-white/[0.08] tabular-nums shrink-0">
+            <div class="bg-[var(--prod-bg)] p-10 md:p-14 flex gap-8 md:gap-12 items-start min-h-[200px]">
+              <span class="text-[clamp(2.5rem,4vw,4rem)] font-bold leading-none text-[var(--b-red)] tabular-nums shrink-0">
                 {s.n}
               </span>
               <div class="pt-2">
                 <h3 class="text-2xl font-bold mb-3">{s.t}</h3>
-                <p class="text-white/45 text-sm md:text-base leading-relaxed max-w-sm">{s.d}</p>
+                <p class="text-[var(--prod-secondary)] text-sm md:text-base leading-relaxed max-w-sm">
+                  {s.d}
+                </p>
               </div>
             </div>
           ))}
@@ -254,7 +247,7 @@ const flusso = [
     <!-- VISUAL SPLIT -->
     <section class="band band-alt">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch" data-reveal>
+        <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
           <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--prod-line-soft)]">
             <img
               src="/hero-field-service.jpg"
@@ -264,7 +257,7 @@ const flusso = [
               decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <p class="absolute bottom-5 left-5 right-5 text-sm text-white/85 font-medium tracking-tight">
+            <p class="absolute bottom-5 left-5 right-5 text-sm text-[#fff] font-medium tracking-tight">
               Sul campo: rapportino, foto e firme sul dispositivo
             </p>
           </div>
@@ -277,7 +270,7 @@ const flusso = [
               decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
-            <p class="absolute bottom-5 left-5 right-5 text-sm text-white/85 font-medium tracking-tight">
+            <p class="absolute bottom-5 left-5 right-5 text-sm text-[#fff] font-medium tracking-tight">
               In ufficio: pratiche, stati e assegnazioni sotto controllo
             </p>
           </div>
@@ -286,18 +279,16 @@ const flusso = [
     </section>
 
     <!-- COMMERCIALE -->
-    <section class="border-t border-white/[0.06]">
-      <div class="max-w-7xl mx-auto px-8 md:px-16 lg:px-24 py-24 md:py-32">
-        <div class="grid lg:grid-cols-12 gap-14" data-reveal>
+    <section class="border-t border-[var(--prod-line)]">
+      <div class="shell band-inner">
+        <div class="grid lg:grid-cols-12 gap-14">
           <div class="lg:col-span-5">
-            <p class="text-xs font-semibold tracking-[0.3em] text-white/35 uppercase mb-6">
-              Commerciale
-            </p>
-            <h2 class="text-[clamp(2rem,4vw,3.25rem)] font-bold tracking-tight leading-[1.05] mb-6">
+            <p class="font-semibold text-[var(--b-accent)] mb-6">Commerciale</p>
+            <h2 class="headline">
               Attivazione
               <br />+ canone.
             </h2>
-            <p class="text-white/50 leading-relaxed mb-10 max-w-md">
+            <p class="text-[var(--prod-secondary)] leading-relaxed mb-10 max-w-md">
               Setup e formazione all’inizio. Poi canone in base a utenti, tecnici, centri e moduli.
               Ticketing e rapportini si attivano insieme o in fasi successive.
             </p>
@@ -306,15 +297,15 @@ const flusso = [
             </a>
           </div>
           <div class="lg:col-span-6 lg:col-start-7">
-            <div class="border-t border-white/[0.08]">
+            <div class="border-t border-[var(--prod-line)]">
               {[
                 { t: 'Setup / onboarding', d: 'Incluso a progetto' },
                 { t: 'Canone', d: 'Mensile o annuale' },
                 { t: 'Moduli', d: 'Attivabili nel tempo' },
                 { t: 'Demo', d: 'Su richiesta' },
               ].map(row => (
-                <div class="flex justify-between gap-6 py-6 border-b border-white/[0.08]">
-                  <span class="text-white/55">{row.t}</span>
+                <div class="flex justify-between gap-6 py-6 border-b border-[var(--prod-line)]">
+                  <span class="text-[var(--prod-secondary)]">{row.t}</span>
                   <span class="font-semibold text-right">{row.d}</span>
                 </div>
               ))}
@@ -325,52 +316,19 @@ const flusso = [
     </section>
 
     <!-- FAQ -->
-    <section class="border-t border-white/[0.06]">
-      <div class="max-w-7xl mx-auto px-8 md:px-16 lg:px-24 py-24 md:py-32">
-        <div class="grid lg:grid-cols-12 gap-12" data-reveal>
+    <section class="border-t border-[var(--prod-line)]">
+      <div class="shell band-inner">
+        <div class="grid lg:grid-cols-12 gap-12">
           <div class="lg:col-span-4">
-            <p class="text-xs font-semibold tracking-[0.3em] text-white/35 uppercase mb-6">FAQ</p>
-            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Domande frequenti</h2>
-            <p class="text-white/45 leading-relaxed">Ecosistema, applicazioni e modello.</p>
+            <p class="font-semibold text-[var(--b-accent)] mb-6">FAQ</p>
+            <h2 class="headline">Domande frequenti</h2>
+            <p class="text-[var(--prod-secondary)] leading-relaxed">
+              Ecosistema, applicazioni e modello.
+            </p>
           </div>
           <div class="lg:col-span-7 lg:col-start-6">
             <FAQ items={faqItems} />
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="border-t border-white/10 py-32 md:py-40 px-8 md:px-16 lg:px-24 text-center">
-      <div data-reveal>
-        <p class="text-xs font-semibold tracking-[0.3em] text-white/30 uppercase mb-8">Demo</p>
-        <h2 class="text-[clamp(2.5rem,7vw,5rem)] font-bold leading-[1.02] tracking-tight mb-6 max-w-4xl mx-auto">
-          Pronto a vedere
-          <br />
-          l’ecosistema?
-        </h2>
-        <p class="text-white/45 text-lg mb-12 max-w-md mx-auto leading-relaxed">
-          Bitora sviluppa piattaforme per aziende che gestiscono assistenza tecnica, interventi e
-          manutenzioni. Dalla richiesta iniziale al rapportino firmato, ogni attività può essere
-          organizzata, assegnata e documentata in un unico sistema.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href="/richiedi-demo/"
-            class="sl-btn-primary"
-            data-track="cta_click"
-            data-track-location="ecosystem_final"
-          >
-            Richiedi una demo
-          </a>
-          <a
-            href="https://wa.me/393514979670?text=Ciao%2C%20vorrei%20una%20demo%20della%20piattaforma%20gestione%20interventi."
-            class="sl-btn-secondary"
-            data-track="whatsapp_click"
-            data-track-location="ecosystem_final"
-          >
-            WhatsApp
-          </a>
         </div>
       </div>
     </section>

@@ -34,9 +34,7 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
     <p class="pcard__excerpt">
       {size === 'lg' ? article.abstract || article.excerpt : article.excerpt}
     </p>
-    <span class="pcard__go">
-      Leggi <span aria-hidden="true">→</span>
-    </span>
+    <span class="pcard__go">Leggi</span>
   </div>
 </a>
 
@@ -59,8 +57,8 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
   .pcard:hover {
     opacity: 1;
     transform: translateY(-4px);
-    border-color: rgba(34, 211, 238, 0.4);
-    box-shadow: 0 40px 90px -40px rgba(34, 211, 238, 0.3);
+    border-color: rgb(var(--b-acc) / 0.4);
+    box-shadow: 0 40px 90px -40px rgb(var(--b-acc) / 0.3);
   }
   .pcard:hover :global(.bc img) {
     transform: scale(1.04);
@@ -74,14 +72,10 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
     top: 1rem;
     padding: 0.35rem 0.75rem;
     border-radius: 99px;
-    font-family: var(--f-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--b-fg);
-    background: rgba(5, 6, 7, 0.72);
-    border: 1px solid var(--b-line-2);
-    backdrop-filter: blur(10px);
+    font-weight: 600;
+    color: #10291c;
+    background: #fff;
   }
   .pcard__body {
     display: flex;
@@ -92,7 +86,6 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
   }
   .pcard__meta {
     margin: 0;
-    font-family: var(--f-mono);
     font-size: 0.75rem;
     color: var(--b-fg-3);
   }
@@ -101,7 +94,7 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
     transition: color 0.25s;
   }
   .pcard:hover .pcard__title {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .pcard__excerpt {
     margin: 0;
@@ -114,7 +107,7 @@ const Heading = size === 'lg' ? 'h2' : 'h3';
     padding-top: 0.6rem;
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 
   @media (min-width: 900px) {

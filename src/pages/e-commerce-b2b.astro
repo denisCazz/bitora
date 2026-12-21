@@ -125,7 +125,7 @@ const faqItems = [
 
   <PageHero
     eyebrow="E-commerce B2B · Produttori, Grossisti, Ricambi e Distributori"
-    title='Il portale <span class="b-grad">E-commerce B2B</span> che fa ordinare i tuoi clienti da soli.'
+    title="Il portale E-commerce B2B che fa ordinare i tuoi clienti da soli."
     lede="Basta ordini dettati al telefono, listini Excel mandati via mail ed errori sui codici articolo. Costruiamo il tuo portale B2B su misura con listini dedicati per ogni Partita IVA, riordino rapido in 30 secondi e collegamento al tuo gestionale — senza commissioni."
     chips={[
       'Listini personalizzati per P.IVA',
@@ -152,7 +152,7 @@ const faqItems = [
   <!-- KPI STRIP -->
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
-      <div class="b-kpis" data-reveal>
+      <div class="b-kpis">
         <div class="b-kpi">
           <div class="b-kpi__v">0%</div>
           <div class="b-kpi__l">Commissioni Bitora sulle tue vendite B2B</div>
@@ -176,15 +176,13 @@ const faqItems = [
   <!-- PAINS -->
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Perché le aziende passano a un portale B2B</p>
-        <h2 class="b-h2">
-          Quanto tempo perde oggi il tuo ufficio <span class="b-accent">per ogni ordine</span>?
-        </h2>
+        <h2 class="b-h2">Quanto tempo perde oggi il tuo ufficio per ogni ordine?</h2>
       </div>
       <div class="b2b-pains">
-        {pains.map((p, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+        {pains.map(p => (
+          <article class="b-card">
             <span class="b2b-pains__x" aria-hidden="true">
               ✕
             </span>
@@ -202,12 +200,10 @@ const faqItems = [
   <!-- SECTORS -->
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Per chi lo progettiamo</p>
-          <h2 class="b-h2">
-            Costruito sulle <span class="b-accent">regole vere</span> del commercio tra aziende.
-          </h2>
+          <h2 class="b-h2">Costruito sulle regole vere del commercio tra aziende.</h2>
         </div>
         <p class="b-text">
           Ogni settore B2B ha le proprie regole: chi vende per codice tecnico, chi vende a bancali,
@@ -216,8 +212,8 @@ const faqItems = [
         </p>
       </div>
       <div class="b2b-sectors">
-        {sectors.map((s, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 2) + 1)}>
+        {sectors.map(s => (
+          <article class="b-card">
             <span class="b-mono b2b-sectors__n">{s.n}</span>
             <h3 class="b-h3 b2b-sectors__t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
@@ -230,20 +226,18 @@ const faqItems = [
   <!-- REAL B2B PROJECTS -->
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Casi reali Bitora</p>
-          <h2 class="b-h2">
-            E-commerce B2B e piattaforme aziendali <span class="b-accent">già in produzione</span>.
-          </h2>
+          <h2 class="b-h2">E-commerce B2B e piattaforme aziendali già in produzione.</h2>
         </div>
         <a href="/lavori/" class="b-link">
-          Vedi tutti i lavori →
+          Vedi tutti i lavori
         </a>
       </div>
       <div class="b2b-projects">
-        {b2bProjects.map((w, i) => (
-          <div data-reveal data-reveal-delay={String(i + 1)}>
+        {b2bProjects.map(w => (
+          <div>
             <ProjectCard item={w} />
           </div>
         ))}
@@ -277,7 +271,7 @@ const faqItems = [
     height: 1.9rem;
     border-radius: 50%;
     background: rgba(248, 113, 113, 0.12);
-    color: #fca5a5;
+    color: var(--b-err);
     font-size: 0.75rem;
   }
   .b2b-pains__t {
@@ -295,7 +289,7 @@ const faqItems = [
   }
   .b2b-sectors__n {
     font-size: 0.78rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .b2b-sectors__t {
     margin: 1rem 0 0.5rem;

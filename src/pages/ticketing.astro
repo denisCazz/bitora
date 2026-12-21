@@ -251,7 +251,7 @@ const flowChips = [
 >
   <div class="product-page">
     <!-- HERO -->
-    <section class="prod-hero">
+    <section class="prod-hero b-dark">
       <div class="prod-hero-media" aria-hidden="true">
         <img
           src="/editorial/operations.png"
@@ -294,7 +294,7 @@ const flowChips = [
     <!-- INTRO -->
     <section class="band">
       <div class="shell band-inner">
-        <div class="max-w-3xl mb-12" data-reveal>
+        <div class="max-w-3xl mb-12">
           <p class="eyebrow">Il messaggio</p>
           <h2 class="headline">Ogni segnalazione diventa una pratica tracciabile</h2>
           <p class="body">
@@ -303,7 +303,7 @@ const flowChips = [
             una piattaforma per pratiche di assistenza tecnica, manutenzioni e post-vendita.
           </p>
         </div>
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div class="lg:col-span-6">
             <p class="eyebrow" style="margin-bottom:1rem">
               Cosa contiene una pratica
@@ -337,7 +337,7 @@ const flowChips = [
     <!-- NUOVA PRATICA -->
     <section id="nuova-pratica" class="band band-alt">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           <div class="lg:col-span-5">
             <p class="eyebrow">Apertura pratica</p>
             <h2 class="headline">Nuova pratica in pochi passaggi</h2>
@@ -368,14 +368,12 @@ const flowChips = [
             </p>
           </div>
           <div class="lg:col-span-7">
-            <div class="ui-frame" aria-hidden="true">
+            <div class="ui-frame b-dark" aria-hidden="true">
               <div class="ui-chrome">
                 <span class="ui-dot"></span>
                 <span class="ui-dot"></span>
                 <span class="ui-dot"></span>
-                <span class="ml-3 text-xs text-[var(--prod-faint)] tracking-wide">
-                  Pratiche · Nuova pratica
-                </span>
+                <span class="ml-3 text-xs text-[var(--prod-faint)]">Pratiche · Nuova pratica</span>
               </div>
               <div class="p-5 md:p-8">
                 <div class="flex items-center justify-between mb-6 gap-4">
@@ -385,62 +383,58 @@ const flowChips = [
                 <div class="space-y-4">
                   <div class="grid md:grid-cols-2 gap-4">
                     <div>
-                      <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
-                        Cliente
-                      </span>
-                      <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm">
+                      <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">Cliente</span>
+                      <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-2.5 text-sm">
                         Rossi Impianti Srl
                       </div>
                     </div>
                     <div>
-                      <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
+                      <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">
                         Tipo intervento
                       </span>
-                      <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm">
+                      <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-2.5 text-sm">
                         Manutenzione
                       </div>
                     </div>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
+                    <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">
                       Descrizione problema
                     </span>
-                    <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-3 text-sm text-[var(--prod-secondary)] min-h-[72px]">
+                    <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-3 text-sm text-[var(--prod-secondary)] min-h-[72px]">
                       Caldaia in blocco dopo intervento precedente. Cliente segnala rumore anomalo.
                     </div>
                   </div>
                   <div class="grid md:grid-cols-2 gap-4">
                     <div>
-                      <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
+                      <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">
                         Centro assistenza (CAT)
                       </span>
-                      <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm">
+                      <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-2.5 text-sm">
                         CAT Nord-Ovest
                       </div>
                     </div>
                     <div>
-                      <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
-                        Stato
-                      </span>
-                      <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm flex items-center gap-2">
+                      <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">Stato</span>
+                      <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-2.5 text-sm flex items-center gap-2">
                         <span class="status-dot" style="background:#60a5fa"></span>
                         Ricevuta
                       </div>
                     </div>
                   </div>
                   <div>
-                    <span class="text-[10px] uppercase tracking-wider text-[var(--prod-faint)] mb-1.5 block">
+                    <span class="text-[10px] text-[var(--prod-faint)] mb-1.5 block">
                       Note per gli operatori
                     </span>
-                    <div class="rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-sm text-[var(--prod-muted)]">
+                    <div class="rounded-lg border border-[var(--prod-line)] bg-[var(--prod-bg-alt)] px-3 py-2.5 text-sm text-[var(--prod-muted)]">
                       Preferenza intervento entro 48 ore · accesso cortile
                     </div>
                   </div>
                   <div class="flex flex-wrap gap-3 pt-2">
-                    <span class="px-4 py-2 text-xs font-semibold rounded-full bg-[#f5f5f7] text-black">
+                    <span class="px-4 py-2 text-xs font-semibold rounded-md bg-[var(--b-yellow)] text-[#10291c]">
                       Crea pratica
                     </span>
-                    <span class="px-4 py-2 text-xs font-semibold rounded-full border border-white/20 text-[var(--prod-muted)]">
+                    <span class="px-4 py-2 text-xs font-semibold rounded-full border border-[var(--prod-line)] text-[var(--prod-muted)]">
                       Annulla
                     </span>
                   </div>
@@ -460,7 +454,7 @@ const flowChips = [
     <!-- COME FUNZIONA -->
     <section id="come-funziona" class="band">
       <div class="shell band-inner">
-        <div class="mb-12" data-reveal>
+        <div class="mb-12">
           <p class="eyebrow">Come funziona</p>
           <h2 class="headline max-w-3xl">Sei passaggi, dalla segnalazione alla chiusura</h2>
           <div class="flow-rail mt-2">
@@ -476,13 +470,10 @@ const flowChips = [
             )}
           </div>
         </div>
-        <div
-          class="grid md:grid-cols-2 xl:grid-cols-3 gap-px bg-[var(--prod-line-soft)] rounded-2xl overflow-hidden"
-          data-reveal
-        >
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-px bg-[var(--prod-line-soft)] rounded-2xl overflow-hidden">
           {steps.map(s => (
             <div class="step-cell">
-              <span class="text-3xl font-bold text-white/10 tabular-nums mb-4 block tracking-tight">
+              <span class="text-3xl font-bold text-[var(--b-red)] tabular-nums mb-4 block tracking-tight">
                 {s.n}
               </span>
               <h3 class="text-base font-bold mb-2.5 tracking-tight">{s.t}</h3>
@@ -496,7 +487,7 @@ const flowChips = [
     <!-- STATI -->
     <section id="stati" class="band band-alt">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14">
           <div class="lg:col-span-5">
             <p class="eyebrow">Stati della pratica</p>
             <h2 class="headline">Esempio di configurazione degli stati</h2>
@@ -511,7 +502,7 @@ const flowChips = [
           </div>
           <div class="lg:col-span-7 space-y-2.5">
             {stati.map(s => (
-              <div class="rounded-xl border border-[var(--prod-line-soft)] bg-black/30 p-5 flex gap-4 items-start">
+              <div class="rounded-xl border border-[var(--prod-line-soft)] bg-[var(--prod-bg)] p-5 flex gap-4 items-start">
                 <span class="status-dot mt-1.5 shrink-0" style={`background:${s.c}`}></span>
                 <div>
                   <h3 class="font-bold mb-1 tracking-tight">{s.t}</h3>
@@ -527,11 +518,11 @@ const flowChips = [
     <!-- FUNZIONALITÀ -->
     <section id="funzionalita" class="band">
       <div class="shell band-inner">
-        <div class="mb-12 max-w-2xl" data-reveal>
+        <div class="mb-12 max-w-2xl">
           <p class="eyebrow">Funzionalità</p>
           <h2 class="headline">Cosa gestisce la piattaforma</h2>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5" data-reveal>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {features.map(f => (
             <div class="feat-card">
               <svg
@@ -559,7 +550,7 @@ const flowChips = [
     <!-- COLLEGAMENTO RAPPORTINI -->
     <section class="band band-alt">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-14">
           <div class="lg:col-span-5">
             <p class="eyebrow">Ecosistema</p>
             <h2 class="headline">Collegata ai rapportini digitali</h2>
@@ -579,14 +570,14 @@ const flowChips = [
               </a>
               <a
                 href="/gestione-interventi/"
-                class="text-sm text-[var(--prod-muted)] hover:text-white underline underline-offset-4 self-center"
+                class="text-sm text-[var(--prod-muted)] hover:text-[var(--prod-text)] underline underline-offset-4 self-center"
               >
                 Vedi l’ecosistema
               </a>
             </div>
           </div>
           <div class="lg:col-span-6 lg:col-start-7">
-            <div class="rounded-2xl border border-[var(--prod-line-soft)] bg-black/40 p-6 md:p-8">
+            <div class="rounded-2xl border border-[var(--prod-line-soft)] bg-[var(--prod-bg)] p-6 md:p-8">
               <p class="eyebrow" style="margin-bottom:1.25rem">
                 Flusso collegato
               </p>
@@ -594,9 +585,9 @@ const flowChips = [
                 {flussoRapportini.map((step, i) => (
                   <li class="flex gap-4 items-start">
                     <div class="flex flex-col items-center">
-                      <span class="w-2.5 h-2.5 rounded-full bg-white/40 mt-1.5"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[var(--prod-bg-alt)] mt-1.5"></span>
                       {i < flussoRapportini.length - 1 && (
-                        <span class="w-px flex-1 min-h-[28px] bg-white/10"></span>
+                        <span class="w-px flex-1 min-h-[28px] bg-[var(--prod-bg-alt)]"></span>
                       )}
                     </div>
                     <span class="text-sm text-[var(--prod-secondary)] pb-5">{step}</span>
@@ -612,7 +603,7 @@ const flowChips = [
     <!-- VANTAGGI -->
     <section class="band">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div class="lg:col-span-5">
             <p class="eyebrow">Vantaggi</p>
             <h2 class="headline">
@@ -629,7 +620,7 @@ const flowChips = [
           <div class="lg:col-span-6 lg:col-start-7">
             <ul class="grid sm:grid-cols-2 gap-2.5">
               {vantaggi.map(v => (
-                <li class="rounded-xl border border-[var(--prod-line-soft)] bg-white/[0.02] px-4 py-3.5 text-sm text-[var(--prod-secondary)]">
+                <li class="rounded-xl border border-[var(--prod-line-soft)] bg-[var(--prod-bg-alt)] px-4 py-3.5 text-sm text-[var(--prod-secondary)]">
                   {v}
                 </li>
               ))}
@@ -642,11 +633,11 @@ const flowChips = [
     <!-- DESTINATARI -->
     <section class="band band-alt">
       <div class="shell band-inner">
-        <div class="mb-10 max-w-3xl" data-reveal>
+        <div class="mb-10 max-w-3xl">
           <p class="eyebrow">Destinatari</p>
           <h2 class="headline">Pensata per aziende che coordinano assistenza e interventi</h2>
         </div>
-        <div class="flex flex-wrap gap-2.5" data-reveal>
+        <div class="flex flex-wrap gap-2.5">
           {destinatari.map(d => (
             <span class="status-pill">{d}</span>
           ))}
@@ -657,7 +648,7 @@ const flowChips = [
     <!-- PERSONALIZZAZIONE -->
     <section class="band">
       <div class="shell band-inner">
-        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16" data-reveal>
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div class="lg:col-span-6">
             <p class="eyebrow">Personalizzazione</p>
             <h2 class="headline">Configurata sul vostro modo di lavorare</h2>
@@ -700,36 +691,11 @@ const flowChips = [
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="band-cta">
-      <div class="shell band-cta-inner" data-reveal>
-        <p class="eyebrow">Demo</p>
-        <h2 class="display" style="font-size:clamp(2rem,5vw,3.5rem);margin-bottom:1.25rem">
-          Vuoi sapere sempre a che punto si trova ogni pratica?
-        </h2>
-        <p class="lede" style="margin-inline:auto;margin-bottom:2.5rem;text-align:center">
-          Raccontaci come gestisci oggi richieste, tecnici e rapportini. Ti mostreremo una
-          configurazione dimostrativa costruita intorno al tuo processo.
-        </p>
-        <div class="cta-row" style="justify-content:center">
-          <a
-            href="/richiedi-demo/"
-            class="sl-btn-primary"
-            data-track="cta_click"
-            data-track-location="ticketing_final"
-          >
-            Richiedi una demo
-          </a>
-          <a href="/contattaci/" class="sl-btn-secondary">
-            Parla con Bitora
-          </a>
-        </div>
-        <p class="text-xs text-[var(--prod-faint)] mt-10 max-w-xl mx-auto leading-relaxed text-center">
-          Le interfacce mostrate appartengono a un ambiente dimostrativo. Funzionalità, moduli,
-          campi e flussi possono variare in base alla configurazione scelta per il progetto.
-        </p>
-      </div>
-    </section>
+    <!-- Il modulo di richiesta è nel piè di pagina -->
+    <p class="shell body-sm" style="padding-bottom:2.5rem">
+      Le interfacce mostrate appartengono a un ambiente dimostrativo. Funzionalità, moduli, campi e
+      flussi possono variare in base alla configurazione scelta per il progetto.
+    </p>
   </div>
 
   <ProductUi />

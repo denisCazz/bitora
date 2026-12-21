@@ -60,7 +60,7 @@ const stack = [
   />
   <PageHero
     eyebrow="Chi siamo"
-    title='Un piccolo studio, <span class="b-grad">a Carmagnola</span>. Con grandi standard.'
+    title="Un piccolo studio, a Carmagnola. Con grandi standard."
     lede="Bitora nasce nel 2020 con un’idea semplice: dare alle aziende del territorio strumenti digitali fatti su misura, con la qualità delle grandi agenzie e il rapporto diretto di una bottega."
     crumbs={[{ name: 'Chi siamo', href: '/chi-siamo/' }]}
     primary={{ label: 'Conosciamoci', href: '/contattaci/', track: 'about_hero' }}
@@ -69,7 +69,7 @@ const stack = [
 
   <section class="b-section b-section--line">
     <div class="b-shell ab">
-      <div class="ab__card b-card" data-reveal>
+      <div class="ab__card b-card">
         <img src="/bitora-mark.png" alt="" width="140" height="64" loading="lazy" />
         <dl>
           <div>
@@ -94,7 +94,7 @@ const stack = [
           </div>
         </dl>
       </div>
-      <div data-reveal data-reveal-delay="1">
+      <div>
         <p class="b-eyebrow">La storia</p>
         <h2 class="b-h2">Dal sito per il bar sotto casa al gestionale con l’AI.</h2>
         <div class="ab__text">
@@ -120,15 +120,13 @@ const stack = [
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Come la pensiamo</p>
-        <h2 class="b-h2">
-          Quattro regole che <span class="b-accent">non cambiamo</span>.
-        </h2>
+        <h2 class="b-h2">Quattro regole che non cambiamo.</h2>
       </div>
       <div class="vals">
         {values.map((v, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+          <article class="b-card">
             <span class="b-step__n">0{i + 1}</span>
             <h3 class="b-h3 b-step__t">{v.t}</h3>
             <p class="b-text">{v.d}</p>
@@ -140,31 +138,29 @@ const stack = [
 
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Strumenti</p>
-          <h2 class="b-h2">
-            Tecnologie moderne, <span class="b-accent">scelte con criterio</span>.
-          </h2>
+          <h2 class="b-h2">Tecnologie moderne, scelte con criterio.</h2>
         </div>
         <p class="b-text">
           Usiamo gli stessi strumenti delle aziende tech più avanzate, ma solo quando servono. Ogni
           progetto gira su infrastruttura monitorata 24/7, con backup e avvisi automatici.
         </p>
       </div>
-      <div class="b-chips ab__stack" data-reveal>
+      <div class="b-chips ab__stack">
         {stack.map(s => (
           <span class="b-chip">{s}</span>
         ))}
       </div>
     </div>
-    <div class="ab__marquee" data-reveal>
+    <div class="ab__marquee">
       <ShotMarquee reverse speed={80} />
     </div>
   </section>
 
   <section class="b-section b-section--alt b-section--line">
-    <div class="b-shell ab__local" data-reveal>
+    <div class="b-shell ab__local">
       <div>
         <p class="b-eyebrow">Dove siamo</p>
         <h2 class="b-h2">Carmagnola, tra Torino e Cuneo.</h2>
@@ -180,10 +176,7 @@ const stack = [
         data-track="cta_click"
         data-track-location="about_local"
       >
-        Fissa un incontro{' '}
-        <span class="b-arrow" aria-hidden="true">
-          →
-        </span>
+        Fissa un incontro
       </a>
     </div>
   </section>

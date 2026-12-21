@@ -1,0 +1,250 @@
+---
+/**
+ * Modulo di richiesta preventivo. Uno solo per pagina: nel piè di pagina
+ * (breve) o in /contattaci/ (con budget e tempi, facoltativi).
+ */
+import { topicOptions } from '../../data/cta';
+
+export interface Props {
+  id?: string;
+  /** Valore del campo argomento già selezionato. */
+  selected?: string;
+  /** Aggiunge budget e tempi. */
+  detailed?: boolean;
+  /** Da dove parte la richiesta, per le statistiche. */
+  location: string;
+}
+const { id = 'quote-form', selected = '', detailed = false, location } = Astro.props;
+const budgets = [
+  'Da definire',
+  'Fino a 2.000 €',
+  '2.000 – 5.000 €',
+  '5.000 – 15.000 €',
+  'Oltre 15.000 €',
+];
+const timings = ['Sto valutando', 'Il prima possibile', 'Entro 1–2 mesi', 'Entro 6 mesi'];
+---
+
+<form
+  id={id}
+  class="qf"
+  action="/api/contact/"
+  method="POST"
+  novalidate
+  data-lead-form
+  data-location={location}
+>
+  <input
+    type="text"
+    name="_gotcha"
+    class="qf__hp"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <input type="hidden" name="_ts" value="" />
+
+  <div class="b-field">
+    <label class="b-label" for="argomento">
+      Cosa ti serve?
+    </label>
+    <select class="b-input" id="argomento" name="argomento">
+      <option value="">Scegli, se lo sai già</option>
+      {topicOptions.map(o => (
+        <option value={o.v} selected={o.v === selected}>
+          {o.l}
+        </option>
+      ))}
+    </select>
+  </div>
+
+  <div class="qf__row">
+    <div class="b-field">
+      <label class="b-label" for="nome">
+        Nome e cognome
+      </label>
+      <input
+        class="b-input"
+        type="text"
+        id="nome"
+        name="nome"
+        required
+        autocomplete="name"
+        aria-describedby="nome-err"
+      />
+      <p id="nome-err" class="qf__err" data-err="nome" hidden>
+        Scrivi il tuo nome
+      </p>
+    </div>
+    <div class="b-field">
+      <label class="b-label" for="email">
+        Email
+      </label>
+      <input
+        class="b-input"
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        aria-describedby="email-err"
+      />
+      <p id="email-err" class="qf__err" data-err="email" hidden>
+        Controlla l’indirizzo, per esempio nome@azienda.it
+      </p>
+    </div>
+  </div>
+
+  <div class="qf__row">
+    <div class="b-field">
+      <label class="b-label" for="telefono">
+        Telefono <span>(facoltativo)</span>
+      </label>
+      <input class="b-input" type="tel" id="telefono" name="telefono" autocomplete="tel" />
+    </div>
+    <div class="b-field">
+      <label class="b-label" for="azienda">
+        Attività <span>(facoltativo)</span>
+      </label>
+      <input class="b-input" type="text" id="azienda" name="azienda" autocomplete="organization" />
+    </div>
+  </div>
+
+  {detailed && (
+    <div class="qf__row">
+      <div class="b-field">
+        <label class="b-label" for="budget">
+          Budget indicativo
+        </label>
+        <select class="b-input" id="budget" name="budget">
+          {budgets.map(b => (
+            <option value={b}>{b}</option>
+          ))}
+        </select>
+      </div>
+      <div class="b-field">
+        <label class="b-label" for="tempi">
+          Quando ti serve
+        </label>
+        <select class="b-input" id="tempi" name="tempi">
+          {timings.map(t => (
+            <option value={t}>{t}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+  )}
+
+  <div class="b-field">
+    <label class="b-label" for="messaggio">
+      Raccontaci in due righe
+    </label>
+    <textarea
+      class="b-input"
+      id="messaggio"
+      name="messaggio"
+      rows={detailed ? 5 : 3}
+      required
+      placeholder="Che attività hai e cosa vorresti ottenere"
+      aria-describedby="messaggio-err"
+    ></textarea>
+    <p id="messaggio-err" class="qf__err" data-err="messaggio" hidden>
+      Bastano poche parole, almeno 10 caratteri
+    </p>
+  </div>
+
+  <div>
+    <label class="qf__privacy">
+      <input type="checkbox" id="privacy" name="privacy" required aria-describedby="privacy-err" />
+      <span>
+        Ho letto la{' '}
+        <a href="/privacy-policy/" target="_blank">
+          privacy policy
+        </a>{' '}
+        e acconsento al trattamento dei dati per ricevere una risposta.
+      </span>
+    </label>
+    <p id="privacy-err" class="qf__err" data-err="privacy" hidden>
+      Senza questo consenso non possiamo risponderti
+    </p>
+  </div>
+
+  <div class="qf__fail" data-form-error role="alert" hidden></div>
+
+  <button type="submit" class="b-btn b-btn--primary b-btn--lg qf__submit">
+    Chiedi il preventivo gratuito
+  </button>
+  <p class="qf__fine">Rispondiamo entro 24 ore lavorative. Nessun impegno.</p>
+</form>
+
+<script>
+  import '../../scripts/leadForm';
+</script>
+
+<style>
+  .qf {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .qf__hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .qf__row {
+    display: grid;
+    gap: 1.1rem;
+    align-items: start;
+  }
+  @media (min-width: 560px) {
+    .qf__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .qf .b-label span {
+    font-weight: 400;
+  }
+  .qf textarea {
+    resize: vertical;
+  }
+  .qf [aria-invalid='true'] {
+    border-color: var(--b-err);
+  }
+  .qf__err {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--b-err);
+  }
+  .qf__privacy {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: var(--b-fg-2);
+  }
+  .qf__privacy input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.05rem 0 0;
+    accent-color: var(--b-accent);
+  }
+  .qf__fail {
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--b-err);
+    color: var(--b-err);
+    font-size: 0.95rem;
+  }
+  .qf__submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .qf__fine {
+    margin: 0;
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--b-fg-3);
+  }
+</style>
