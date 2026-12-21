@@ -37,20 +37,16 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     <div class="ar-hero__grid b-grid-bg" aria-hidden="true"></div>
     <div class="b-glow-orb ar-hero__orb" aria-hidden="true"></div>
     <div class="b-shell ar-hero__inner">
-      <nav class="ar-crumbs b-rise" aria-label="Breadcrumb">
+      <nav class="ar-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true">/</span>
         <a href="/blog/">Blog</a>
         <span aria-hidden="true">/</span>
         <span>{article.category}</span>
       </nav>
-      <h1 class="b-h1 ar-title b-rise" style="animation-delay:.08s">
-        {article.title}
-      </h1>
-      <p class="b-lede ar-lede b-rise" style="animation-delay:.16s">
-        {article.abstract || article.excerpt}
-      </p>
-      <div class="ar-byline b-rise" style="animation-delay:.24s">
+      <h1 class="b-h1 ar-title">{article.title}</h1>
+      <p class="b-lede ar-lede">{article.abstract || article.excerpt}</p>
+      <div class="ar-byline">
         <img src="/bitora-mark.png" alt="" width="294" height="135" />
         <div>
           <p>
@@ -75,7 +71,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     </div>
   </header>
 
-  <div class="b-shell ar-cover b-rise" style="animation-delay:.3s">
+  <div class="b-shell ar-cover">
     <Cover src={article.coverImage} alt={article.coverAlt} topic={article.topic} eager />
   </div>
 
@@ -208,7 +204,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
                   {cs?.location ? ` · ${cs.location}` : ''}
                 </p>
                 <p>{block.lesson}</p>
-                <span class="ar-case__go">Guarda il progetto →</span>
+                <span class="ar-case__go">Guarda il progetto</span>
               </div>
             </a>
           );
@@ -465,7 +461,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   .ar-progress span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, var(--b-cyan-deep), var(--b-cyan));
+    background: linear-gradient(90deg, var(--b-accent-deep), var(--b-accent));
     box-shadow: 0 0 12px var(--b-glow);
     transform: scaleX(0);
     transform-origin: left;
@@ -497,7 +493,6 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     justify-content: center;
     gap: 0.5rem;
     margin-bottom: 1.75rem;
-    font-family: var(--f-mono);
     font-size: 0.78rem;
     color: var(--b-fg-3);
   }
@@ -506,10 +501,10 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     text-decoration: none;
   }
   .ar-crumbs a:hover {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ar-crumbs span:last-child {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ar-title {
     margin: 0 auto;
@@ -529,7 +524,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     padding: 0.6rem 1.1rem 0.6rem 0.6rem;
     border-radius: 99px;
     border: 1px solid var(--b-line);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--b-on) / 0.03);
     text-align: left;
   }
   .ar-byline img {
@@ -551,7 +546,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     text-decoration: none;
   }
   .ar-byline a:hover {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ar-byline__meta {
     font-weight: 400 !important;
@@ -565,7 +560,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   .ar-cover :global(.bc) {
     border-radius: var(--b-radius);
     border: 1px solid var(--b-line-2);
-    box-shadow: 0 60px 120px -50px rgba(34, 211, 238, 0.25);
+    box-shadow: 0 60px 120px -50px rgb(var(--b-acc) / 0.25);
   }
 
   .ar-layout {
@@ -614,7 +609,6 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
       border-color 0.2s;
   }
   .ar-toc a span {
-    font-family: var(--f-mono);
     font-size: 0.72rem;
     padding-top: 0.15rem;
   }
@@ -623,14 +617,13 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     color: var(--b-fg);
   }
   .ar-toc a.is-active {
-    border-left-color: var(--b-cyan);
+    border-left-color: var(--b-accent);
   }
   .ar-toc a.is-active span {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ar-depth {
     margin: 1.2rem 0 0;
-    font-family: var(--f-mono);
     font-size: 0.75rem;
     color: var(--b-fg-3);
   }
@@ -680,9 +673,9 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   }
   .ar-body :global(p a),
   .ar-body :global(li a) {
-    color: var(--b-cyan);
+    color: var(--b-accent);
     text-decoration: underline;
-    text-decoration-color: rgba(34, 211, 238, 0.4);
+    text-decoration-color: rgb(var(--b-acc) / 0.4);
     text-underline-offset: 3px;
   }
   .ar-list {
@@ -703,7 +696,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     width: 7px;
     height: 7px;
     border-radius: 2px;
-    background: var(--b-cyan);
+    background: var(--b-accent);
     box-shadow: 0 0 10px var(--b-glow);
   }
   ol.ar-list {
@@ -718,18 +711,15 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     position: absolute;
     left: 0;
     top: 0.15em;
-    font-family: var(--f-mono);
     font-size: 0.8rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 
   .ar-signal {
     padding: clamp(1.5rem, 3vw, 2.2rem);
     border-radius: var(--b-radius);
-    border: 1px solid rgba(34, 211, 238, 0.28);
-    background:
-      radial-gradient(ellipse 80% 120% at 100% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
-      var(--b-ink-2);
+    border: 1px solid rgb(var(--b-acc) / 0.28);
+    background: var(--b-ink-2);
   }
   .ar-signal__top {
     display: flex;
@@ -751,7 +741,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     width: 3.4rem;
     height: 3.4rem;
     border-radius: 50%;
-    background: conic-gradient(var(--b-cyan) calc(var(--p) * 1%), rgba(255, 255, 255, 0.08) 0);
+    background: conic-gradient(var(--b-accent) calc(var(--p) * 1%), rgb(var(--b-on) / 0.08) 0);
   }
   .ar-ring span {
     display: grid;
@@ -760,7 +750,6 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     height: 2.7rem;
     border-radius: 50%;
     background: var(--b-ink-2);
-    font-family: var(--f-mono);
     font-size: 0.72rem;
     color: var(--b-fg);
   }
@@ -782,7 +771,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     font-size: 0.9rem;
   }
   .ar-proof a {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 
   .ar-case {
@@ -801,7 +790,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   .ar-case:hover {
     opacity: 1;
     transform: translateY(-3px);
-    border-color: rgba(34, 211, 238, 0.4);
+    border-color: rgb(var(--b-acc) / 0.4);
   }
   @media (min-width: 640px) {
     .ar-case:has(img) {
@@ -837,14 +826,14 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     margin-top: 0.7rem;
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 
   .ar-quote {
     margin-left: 0;
     margin-right: 0;
     padding: 0.4rem 0 0.4rem 1.5rem;
-    border-left: 3px solid var(--b-cyan);
+    border-left: 3px solid var(--b-accent);
   }
   .ar-quote p {
     margin: 0;
@@ -898,10 +887,8 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   .ar-cta {
     padding: clamp(1.6rem, 4vw, 2.6rem);
     border-radius: var(--b-radius);
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    background:
-      radial-gradient(ellipse 70% 120% at 0% 100%, rgba(34, 211, 238, 0.16), transparent 60%),
-      var(--b-ink-3);
+    border: 1px solid rgb(var(--b-acc) / 0.35);
+    background: var(--b-ink-2);
   }
   .ar-cta p {
     margin: 0 0 1.2rem;
@@ -968,14 +955,14 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     height: 4.2rem;
     border-radius: 0.7rem;
     overflow: hidden;
-    border: 1px solid rgba(34, 211, 238, 0.35);
+    border: 1px solid rgb(var(--b-acc) / 0.35);
     background: linear-gradient(135deg, #0b1218, #13202a);
   }
   .nfc-card::after {
     content: '';
     position: absolute;
     inset: 22% 24%;
-    border: 2px solid var(--b-cyan);
+    border: 2px solid var(--b-accent);
     border-radius: 0.4rem;
     opacity: 0.7;
   }
@@ -1000,7 +987,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
     top: 50%;
     width: 1.4rem;
     height: 1.4rem;
-    border: 2px solid var(--b-cyan);
+    border: 2px solid var(--b-accent);
     border-radius: 50%;
     opacity: 0;
   }

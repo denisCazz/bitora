@@ -12,8 +12,8 @@ const how = [
   },
   {
     n: '02',
-    t: 'Lo vedi costruito in 3D',
-    d: 'L’AI sceglie i pezzi che servono alla tua attività e te li mostra montati. Aggiungi o togli con un tocco.',
+    t: 'Vedi cosa ti serve',
+    d: 'Sito, e-commerce, gestionale, app: ti proponiamo solo i pezzi utili alla tua attività. Aggiungi o togli con un tocco.',
   },
   {
     n: '03',
@@ -24,17 +24,14 @@ const how = [
 ---
 
 <Layout
-  title="Progetta il digitale della tua attività in 3D | Bitora Studio"
-  description="Dicci che attività hai: in un minuto l’AI ti mostra in 3D sito, e-commerce, gestionale e app che ti servono. Gratis, senza registrazione. Bitora, Carmagnola (TO)."
+  title="Sito, e-commerce o gestionale: scopri cosa ti serve | Bitora"
+  description="Dicci che attività hai: in un minuto ti diciamo se ti servono sito, e-commerce, gestionale o app. Gratis, senza registrazione. Bitora, Carmagnola (TO)."
 >
   <section class="pg">
     <div class="pg__bg" aria-hidden="true"></div>
     <div class="b-shell pg__inner">
-      <p class="b-eyebrow">Bitora Studio · gratis, senza registrazione</p>
-      <h1 class="b-display pg__title">
-        Dicci che lavoro fai.
-        <span class="b-grad">Te lo costruiamo in 3D.</span>
-      </h1>
+      <p class="b-eyebrow">Gratis, senza registrarti</p>
+      <h1 class="b-display pg__title">Dicci che lavoro fai. Ti diciamo cosa ti serve.</h1>
       <AiStudio variant="page" />
     </div>
   </section>
@@ -43,9 +40,7 @@ const how = [
     <div class="b-shell">
       <div class="b-head">
         <p class="b-eyebrow">Come funziona</p>
-        <h2 class="b-h2">
-          Un minuto per te. <span class="b-accent">Il resto lo facciamo noi.</span>
-        </h2>
+        <h2 class="b-h2">Un minuto per te. Il resto lo facciamo noi.</h2>
       </div>
       <div class="pg__how">
         {how.map(h => (
@@ -69,7 +64,7 @@ const how = [
   .pg__bg {
     position: absolute;
     inset: 0;
-    background: radial-gradient(60% 50% at 70% 35%, rgba(34, 211, 238, 0.12), transparent 70%);
+    background: var(--b-ink-2);
   }
   .pg__inner {
     position: relative;
@@ -93,6 +88,6 @@ const how = [
     }
   }
   .pg__n {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
 </style>

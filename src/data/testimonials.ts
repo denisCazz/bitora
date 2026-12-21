@@ -38,18 +38,6 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'Il portfolio sviluppato da bitora.it ha trasformato completamente la mia presenza online. Design elegante, performance eccellenti e perfetta ottimizzazione SEO. Ora i clienti mi trovano facilmente e il mio lavoro parla da solo.',
-    author: 'Denis Cazzulo',
-    company: 'Portfolio Professionale',
-    role: 'Creative Developer',
-    image: '/code.jpg',
-    site: 'https://aboutdenis.eu',
-    results: 'Portfolio professionale online',
-    rating: 5,
-    category: 'web',
-  },
-  {
-    quote:
       'Il nuovo percorso digitale di Bar Chantilly racconta la nostra storia e permette ai clienti di lasciare recensioni con un tap grazie alle tessere NFC.',
     author: 'Federica',
     company: 'Bar Chantilly Carmagnola',

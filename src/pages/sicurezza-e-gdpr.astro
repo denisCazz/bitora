@@ -135,7 +135,7 @@ const gdprFaqs = [
 
   <PageHero
     eyebrow="Sicurezza, Privacy & Conformità GDPR"
-    title='I dati della tua azienda sono <span class="b-grad">al sicuro</span>.'
+    title="I dati della tua azienda sono al sicuro."
     lede="Bitora è un prodotto di Denis Cazzulo. Progettiamo e gestiamo siti web, e-commerce, software gestionali, app e intelligenza artificiale trattando i dati dei clienti nel pieno rispetto del GDPR (Regolamento UE 2016/679), con server in Unione Europea e responsabilità diretta."
     crumbs={[{ name: 'Sicurezza e GDPR', href: '/sicurezza-e-gdpr/' }]}
     primary={{
@@ -156,7 +156,7 @@ const gdprFaqs = [
   <!-- IDENTITÀ E IMPEGNO DIRETTO -->
   <section class="b-section b-section--line">
     <div class="b-shell id-grid">
-      <div class="b-card id-card" data-reveal>
+      <div class="b-card id-card">
         <div class="id-card__badge">
           <span class="id-card__dot" aria-hidden="true"></span>
           Garanzia di titolarità e trasparenza
@@ -196,11 +196,9 @@ const gdprFaqs = [
         </dl>
       </div>
 
-      <div data-reveal data-reveal-delay="1">
+      <div>
         <p class="b-eyebrow">Perché puoi fidarti</p>
-        <h2 class="b-h2">
-          La sicurezza nasce da <span class="b-accent">chi ha le chiavi</span> dei tuoi sistemi.
-        </h2>
+        <h2 class="b-h2">La sicurezza nasce da chi ha le chiavi dei tuoi sistemi.</h2>
         <div class="id-copy">
           <p class="b-text">
             Quando affidi a un partner esterno il sito web, l’e-commerce o il software gestionale
@@ -249,12 +247,12 @@ const gdprFaqs = [
   <!-- 4 PILASTRI INFRASTRUTTURALI -->
   <section class="b-section b-section--alt b-section--line" id="infrastruttura">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Infrastruttura e protezione tecnica</p>
           <h2 class="b-h2">
             Quattro livelli di difesa <br />
-            per <span class="b-grad">ogni progetto</span>.
+            per ogni progetto.
           </h2>
         </div>
         <p class="b-text">
@@ -264,8 +262,8 @@ const gdprFaqs = [
       </div>
 
       <div class="infra-grid">
-        {infraPillars.map((item, i) => (
-          <article class="b-card infra-card" data-reveal data-reveal-delay={String((i % 2) + 1)}>
+        {infraPillars.map(item => (
+          <article class="b-card infra-card">
             <div class="infra-card__top">
               <span class="b-icon" aria-hidden="true">
                 <svg
@@ -298,12 +296,10 @@ const gdprFaqs = [
   <!-- GARANZIE LEGALI E RISERVATEZZA B2B -->
   <section class="b-section b-section--line" id="garanzie-clienti">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Impegno verso il cliente</p>
-          <h2 class="b-h2">
-            Riservatezza contrattuale e <span class="b-accent">conformità GDPR</span>.
-          </h2>
+          <h2 class="b-h2">Riservatezza contrattuale e conformità GDPR.</h2>
         </div>
         <p class="b-text">
           La sicurezza tecnica non basta senza regole chiare su chi può vedere i dati, come vengono
@@ -313,7 +309,7 @@ const gdprFaqs = [
 
       <div class="legal-grid">
         {legalGuarantees.map((g, i) => (
-          <article class="b-card legal-card" data-reveal data-reveal-delay={String((i % 2) + 1)}>
+          <article class="b-card legal-card">
             <span class="b-mono legal-card__num">GARANZIA 0{i + 1}</span>
             <h3 class="b-h3 legal-card__title">{g.title}</h3>
             <p class="b-text">{g.desc}</p>
@@ -327,11 +323,11 @@ const gdprFaqs = [
   <section class="b-section b-section--alt b-section--line ai-sec" id="ai-privacy">
     <div class="b-glow-orb ai-sec__orb" aria-hidden="true"></div>
     <div class="b-shell ai-sec__inner">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Intelligenza Artificiale & Riservatezza</p>
         <h2 class="b-h2">
           L’AI lavora per la tua azienda, <br />
-          <span class="b-accent">senza mai esporre i tuoi segreti</span>.
+          senza mai esporre i tuoi segreti.
         </h2>
         <p class="b-lede">
           Molte aziende temono che usare l’intelligenza artificiale significhi regalare i propri
@@ -340,8 +336,8 @@ const gdprFaqs = [
       </div>
 
       <div class="ai-sec__grid">
-        {aiGuarantees.map((a, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+        {aiGuarantees.map(a => (
+          <article class="b-card">
             <p class="b-mono ai-sec__tag">{a.tag}</p>
             <h3 class="b-h3 ai-sec__title">{a.title}</h3>
             <p class="b-text">{a.desc}</p>
@@ -354,14 +350,12 @@ const gdprFaqs = [
   <!-- CHECKLIST TECNICA RIASSUNTIVA -->
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Riepilogo delle misure</p>
-        <h2 class="b-h2">
-          Cosa applichiamo di serie su <span class="b-grad">tutti i sistemi Bitora</span>.
-        </h2>
+        <h2 class="b-h2">Cosa applichiamo di serie su tutti i sistemi Bitora.</h2>
       </div>
 
-      <div class="b-card matrix" data-reveal>
+      <div class="b-card matrix">
         <div class="matrix__col">
           <h3 class="b-h3">Protezione dei dati in transito e a riposo</h3>
           <ul class="b-checks">
@@ -382,7 +376,7 @@ const gdprFaqs = [
         </div>
       </div>
 
-      <div class="b-card direct-banner" data-reveal>
+      <div class="b-card direct-banner">
         <div>
           <p class="b-eyebrow">Domande specifiche o necessità di un NDA?</p>
           <h3 class="b-h3 direct-banner__title">
@@ -401,10 +395,7 @@ const gdprFaqs = [
             data-track="cta_click"
             data-track-location="gdpr_direct_banner"
           >
-            Contattaci in riservatezza{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
+            Contattaci in riservatezza
           </a>
           <a
             href={whatsappLink(
@@ -444,10 +435,8 @@ const gdprFaqs = [
     }
   }
   .id-card {
-    background:
-      radial-gradient(ellipse 80% 60% at 100% 0%, rgba(34, 211, 238, 0.1), transparent 60%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-    border-color: rgba(34, 211, 238, 0.25);
+    background: var(--b-ink-2);
+    border-color: rgb(var(--b-acc) / 0.25);
   }
   .id-card__badge {
     display: inline-flex;
@@ -457,11 +446,8 @@ const gdprFaqs = [
     border-radius: 999px;
     border: 1px solid rgba(52, 211, 153, 0.35);
     background: rgba(52, 211, 153, 0.08);
-    color: #6ee7b7;
-    font-family: var(--f-mono);
+    color: var(--b-ok);
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     margin-bottom: 1.25rem;
   }
   .id-card__dot {
@@ -498,7 +484,7 @@ const gdprFaqs = [
     text-align: right;
   }
   .id-card__dl a {
-    color: var(--b-cyan);
+    color: var(--b-accent);
     text-decoration: none;
   }
   .id-card__dl a:hover {
@@ -543,10 +529,7 @@ const gdprFaqs = [
   .infra-card__kicker {
     margin: 0 0 0.45rem;
     font-size: 0.8rem;
-    font-family: var(--f-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .infra-card__desc {
     margin: 0.75rem 0 1.5rem;
@@ -569,8 +552,7 @@ const gdprFaqs = [
   .legal-card__num {
     display: inline-block;
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    color: var(--b-cyan);
+    color: var(--b-accent);
     margin-bottom: 0.9rem;
   }
   .legal-card__title {
@@ -599,9 +581,7 @@ const gdprFaqs = [
   .ai-sec__tag {
     margin: 0 0 1.25rem;
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ai-sec__title {
     margin-bottom: 0.65rem;
@@ -626,9 +606,7 @@ const gdprFaqs = [
     display: grid;
     gap: 1.75rem;
     align-items: center;
-    background:
-      radial-gradient(ellipse 60% 100% at 100% 50%, rgba(34, 211, 238, 0.1), transparent 65%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+    background: var(--b-ink-2);
   }
   @media (min-width: 900px) {
     .direct-banner {

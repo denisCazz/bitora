@@ -14,11 +14,8 @@ import {
 } from '../data/seo';
 // Self-hosted fonts: bundled by Vite into /assets/ (immutable cache), no
 // render-blocking request to Google and no visitor IP sent to a third party.
-import '@fontsource-variable/geist/wght.css';
-import '@fontsource-variable/unbounded/wght.css';
-import '@fontsource/geist-mono/400.css';
-import '@fontsource/geist-mono/500.css';
-import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '@fontsource-variable/archivo/wdth.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/brand.css';
 
@@ -95,9 +92,6 @@ const graph = {
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <script is:inline>
-      document.documentElement.classList.add('dark');
-    </script>
     <!-- Consent Mode v2 defaults (denied until opt-in) -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -164,8 +158,6 @@ const graph = {
           entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             const el = entry.target as HTMLElement;
-            const delay = Number(el.dataset.revealDelay || 0);
-            if (delay) el.style.transitionDelay = `${delay * 90}ms`;
             el.classList.add('is-in', 'is-visible', 'rv');
             observer.unobserve(el);
           });
@@ -173,7 +165,7 @@ const graph = {
         { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
       );
       function bootReveal() {
-        document.querySelectorAll('[data-reveal], .reveal-on-scroll').forEach(el => {
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
           if (reduced) el.classList.add('is-in', 'is-visible', 'rv');
           else observer.observe(el);
         });
@@ -181,49 +173,12 @@ const graph = {
       if (document.readyState === 'loading')
         document.addEventListener('DOMContentLoaded', bootReveal);
       else bootReveal();
-
-      // Profondità 3D sulle card cliccabili: solo mouse/trackpad e senza
-      // "riduci movimento". Un solo listener delegato, nessuna libreria.
-      if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        let current: HTMLElement | null = null;
-        let frame = 0;
-        const reset = (el: HTMLElement) => {
-          el.classList.remove('is-tilting');
-          el.style.removeProperty('--tilt-x');
-          el.style.removeProperty('--tilt-y');
-        };
-        document.addEventListener(
-          'pointermove',
-          e => {
-            if (e.pointerType !== 'mouse') return;
-            const card = (e.target as Element | null)?.closest<HTMLElement>(
-              'a.b-card, .b-card--hover, [data-tilt]'
-            );
-            if (current && current !== card) reset(current);
-            current = card ?? null;
-            if (!card) return;
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(() => {
-              const r = card.getBoundingClientRect();
-              const px = (e.clientX - r.left) / r.width - 0.5;
-              const py = (e.clientY - r.top) / r.height - 0.5;
-              card.classList.add('is-tilting');
-              card.style.setProperty('--tilt-x', `${(px * 7).toFixed(2)}deg`);
-              card.style.setProperty('--tilt-y', `${(-py * 7).toFixed(2)}deg`);
-              card.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
-              card.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
-            });
-          },
-          { passive: true }
-        );
-        document.addEventListener('pointerleave', () => current && reset(current));
-      }
     </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/bitora.png" />
-    <meta name="theme-color" content="#050607" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 

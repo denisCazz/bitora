@@ -5,11 +5,11 @@ module.exports = {
     extend: {
       colors: {
         bitora: {
-          primary: '#0F172A',
-          secondary: '#334155',
-          cta: '#0369A1',
-          bg: '#F8FAFC',
-          text: '#020617',
+          primary: '#10291c',
+          secondary: '#3b5145',
+          cta: '#17633d',
+          bg: '#f0f4ee',
+          text: '#10291c',
         },
         gray: {
           50: '#F9FAFB',
@@ -64,7 +64,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Archivo Variable"', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

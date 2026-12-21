@@ -1,7 +1,7 @@
 ---
 /**
  * Lo Studio dentro una pagina servizio: subito dopo la hero, con il modulo
- * della pagina già montato in 3D. Chi arriva da Google su "e-commerce" entra
+ * della pagina già montato. Chi arriva da Google su "e-commerce" entra
  * nello Studio partendo proprio dall'e-commerce.
  */
 import AiStudio from './AiStudio.astro';
@@ -16,8 +16,8 @@ interface Props {
 const {
   preset,
   sector,
-  eyebrow = 'Bitora Studio · gratis, un minuto',
-  title = 'Prima di leggere oltre: <span class="b-grad">guardalo sulla tua attività.</span>',
+  eyebrow = 'Gratis, senza registrarti',
+  title = 'Guardalo sulla tua attività, in un minuto',
 } = Astro.props;
 ---
 
@@ -34,8 +34,7 @@ const {
 <style>
   .ss {
     overflow: clip;
-    background:
-      radial-gradient(50% 60% at 80% 40%, rgba(34, 211, 238, 0.08), transparent 70%), var(--b-ink);
+    scroll-margin-top: var(--b-hdr);
   }
   .ss .b-head {
     margin-bottom: clamp(1.25rem, 3vw, 2rem);

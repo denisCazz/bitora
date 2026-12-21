@@ -1,22 +1,22 @@
 ﻿/* Design tokens for light & dark mode */
 :root {
-  --bg-primary: #f8fafc;
+  --bg-primary: #ffffff;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #eef2f7;
-  --text-primary: #020617;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --border-primary: #dbe3ee;
-  --border-secondary: #c6d2e3;
+  --bg-tertiary: #f0f4ee;
+  --text-primary: #10291c;
+  --text-secondary: #3b5145;
+  --text-muted: #5a6e62;
+  --border-primary: #d5ded2;
+  --border-secondary: #a9b8a8;
   --shadow-primary: rgba(15, 15, 20, 0.08);
   --shadow-secondary: rgba(15, 15, 20, 0.04);
   --overlay: rgba(245, 245, 247, 0.7);
   --surface-glass: rgba(255, 255, 255, 0.78);
   --surface-glass-border: rgba(10, 10, 12, 0.08);
-  --focus-ring: rgba(0, 0, 0, 0.2);
+  --focus-ring: #10291c;
   --brand-primary: #0f172a;
-  --brand-cta: #0369a1;
-  --brand-cta-hover: #075985;
+  --brand-cta: #17633d;
+  --brand-cta-hover: #0d3f27;
 }
 
 .dark {
@@ -55,7 +55,6 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-feature-settings: 'liga';
-  letter-spacing: -0.01em;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -71,55 +70,35 @@ body {
   color: #000000;
 }
 
-/* Button styles */
+/* Pulsanti delle pagine scritte con Tailwind: stesso aspetto di .b-btn */
 .btn-primary,
-a.btn-primary {
-  @apply font-bold rounded-full px-8 py-4 transition-all hover:scale-105;
-  background: var(--brand-cta);
-  color: #ffffff !important;
-  box-shadow: 0 0 30px rgba(3, 105, 161, 0.22);
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 text-base;
+  padding: 1rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-weight: 650;
+  line-height: 1.1;
 }
-.dark .btn-primary,
-.dark a.btn-primary {
-  background: var(--brand-cta);
-  color: #06121f !important;
-  box-shadow: 0 0 34px rgba(56, 189, 248, 0.18);
+a.btn-primary,
+.btn-primary {
+  background: var(--b-red);
+  color: #fff;
 }
-.btn-primary:hover,
-a.btn-primary:hover {
-  background: var(--brand-cta-hover);
-  box-shadow: 0 0 44px rgba(3, 105, 161, 0.3);
+.btn-primary:hover {
+  opacity: 1;
+  background: var(--b-red-deep);
 }
-.dark .btn-primary:hover,
-.dark a.btn-primary:hover {
-  background: var(--brand-cta-hover);
-  box-shadow: 0 0 46px rgba(14, 165, 233, 0.22);
+a.btn-secondary,
+.btn-secondary {
+  border-color: currentcolor;
+  color: var(--b-fg);
 }
-
-.btn-secondary,
-a.btn-secondary {
-  @apply font-bold rounded-full px-8 py-4 transition-all hover:scale-105;
-  background: rgba(15, 23, 42, 0.06);
-  border: 2px solid rgba(15, 23, 42, 0.9);
-  color: #0f172a !important;
-}
-.dark .btn-secondary,
-.dark a.btn-secondary {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.9);
-  color: #ffffff !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-.btn-secondary:hover,
-a.btn-secondary:hover {
-  background: rgba(0, 0, 0, 0.1);
-  border-color: #000000;
-}
-.dark .btn-secondary:hover,
-.dark a.btn-secondary:hover {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.2);
-  border-color: #ffffff;
+.btn-secondary:hover {
+  opacity: 1;
+  background: var(--b-fg);
+  border-color: var(--b-fg);
+  color: #fff;
 }
 
 /* Utility classes for consistent theming */
@@ -232,11 +211,11 @@ a:hover {
 /* Skip link for screen readers */
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: -80px;
   left: 6px;
   background: #000;
   color: white;
-  padding: 8px;
+  padding: 10px 14px;
   border-radius: 4px;
   text-decoration: none;
   z-index: 100;

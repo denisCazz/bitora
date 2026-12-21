@@ -1,0 +1,156 @@
+---
+/**
+ * Richiesta in due campi, per chi ha già detto che attività ha. Nome, settore e
+ * progetto partono da soli insieme al contatto (vedi scripts/project.ts).
+ */
+export interface Props {
+  id: string;
+  location: string;
+  topic: string;
+  button: string;
+}
+const { id, location, topic, button } = Astro.props;
+---
+
+<form
+  id={id}
+  class="ql"
+  action="/api/contact/"
+  method="POST"
+  novalidate
+  data-lead-form
+  data-inline
+  data-location={location}
+>
+  <input
+    type="text"
+    name="_gotcha"
+    class="ql__hp"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <input type="hidden" name="_ts" value="" />
+  <input type="hidden" name="argomento" value={topic} />
+  <input type="hidden" name="azienda" value="" />
+  <div class="ql__row">
+    <div class="b-field">
+      <label class="b-label" for={`${id}-nome`}>
+        Il tuo nome
+      </label>
+      <input
+        class="b-input"
+        id={`${id}-nome`}
+        name="nome"
+        required
+        autocomplete="name"
+        aria-describedby={`${id}-nome-err`}
+      />
+      <p id={`${id}-nome-err`} class="ql__err" data-err="nome" hidden>
+        Scrivi il tuo nome
+      </p>
+    </div>
+    <div class="b-field">
+      <label class="b-label" for={`${id}-recapito`}>
+        Telefono o email
+      </label>
+      <input
+        class="b-input"
+        id={`${id}-recapito`}
+        name="recapito"
+        required
+        autocomplete="tel"
+        aria-describedby={`${id}-recapito-err`}
+      />
+      <p id={`${id}-recapito-err`} class="ql__err" data-err="recapito" hidden>
+        Controlla: serve un numero o un’email a cui risponderti
+      </p>
+    </div>
+  </div>
+  <div>
+    <label class="ql__privacy">
+      <input type="checkbox" name="privacy" required aria-describedby={`${id}-privacy-err`} />
+      <span>
+        Ho letto la{' '}
+        <a href="/privacy-policy/" target="_blank">
+          privacy policy
+        </a>{' '}
+        e acconsento a ricevere una risposta.
+      </span>
+    </label>
+    <p id={`${id}-privacy-err`} class="ql__err" data-err="privacy" hidden>
+      Senza questo consenso non possiamo risponderti
+    </p>
+  </div>
+  <div class="ql__fail" data-form-error role="alert" hidden></div>
+  <button type="submit" class="b-btn b-btn--primary">
+    {button}
+  </button>
+</form>
+
+<script>
+  import '../../scripts/leadForm';
+</script>
+
+<style>
+  .ql {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+  }
+  .ql__hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .ql__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.8rem;
+    align-items: start;
+  }
+  .ql .b-field {
+    gap: 0.35rem;
+  }
+  .ql .b-input {
+    padding: 0.75rem 0.85rem;
+  }
+  .ql [aria-invalid='true'] {
+    border-color: var(--b-err);
+  }
+  .ql__err {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: var(--b-err);
+  }
+  .ql__privacy {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--b-fg-2);
+  }
+  .ql__privacy input {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.05rem 0 0;
+    accent-color: var(--b-accent);
+  }
+  .ql__fail {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--b-err);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--b-err);
+  }
+  .ql button {
+    justify-content: center;
+    width: 100%;
+  }
+  .ql button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+</style>

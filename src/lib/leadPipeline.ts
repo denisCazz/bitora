@@ -7,6 +7,7 @@ import { getPrisma, isDatabaseConfigured } from './db';
 
 export type SiteLead = {
   name: string;
+  /** Vuota quando la persona ha lasciato solo il telefono. */
   email: string;
   phone?: string;
   company?: string;
@@ -91,7 +92,7 @@ export function formatLeadAlert(lead: SiteLead): string {
     `🟢 <b>Nuovo lead Bitora</b>${lead.topic ? ` · ${e(lead.topic)}` : ''}`,
     '',
     `👤 <b>${e(lead.name)}</b>${lead.company ? ` — ${e(lead.company)}` : ''}`,
-    `📧 ${e(lead.email)}`,
+    lead.email ? `📧 ${e(lead.email)}` : '',
     lead.phone ? `📱 ${e(lead.phone)}` : '',
     ...Object.entries(answers).map(([k, v]) => `• ${e(k)}: ${e(v)}`),
     lead.message ? `\n💬 ${e(lead.message.slice(0, 1200))}` : '',

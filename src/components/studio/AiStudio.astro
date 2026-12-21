@@ -1,9 +1,10 @@
 ---
 /**
  * Bitora Studio: il visitatore progetta il digitale della sua attività con
- * l'AI e lo vede costruirsi in 3D.
+ * l'AI e vede i pezzi montarsi. Il 3D è solo il modo di mostrarli: nei testi
+ * non va citato, altrimenti sembra che Bitora venda modellazione 3D.
  *
- * Psicologia della conversione (pensata per PMI piemontesi):
+ * Come accompagna alla richiesta:
  * - primo passo minimo: un tocco sul settore, niente form all'inizio;
  * - "è mio": il nome dell'attività finisce sull'insegna 3D (effetto IKEA);
  * - prova locale vera: clienti Bitora reali dello stesso settore, con paese;
@@ -14,6 +15,7 @@
 import { MODULES, SECTORS, type ModuleId, type SectorId } from '../../lib/studio/catalog';
 import { getPublicCaseStudies } from '../../data/caseStudies';
 import { testimonials } from '../../data/testimonials';
+import QuickLead from '../lead/QuickLead.astro';
 import { whatsappNumber, phoneHref, phoneDisplay } from '../../data/services';
 
 interface Props {
@@ -94,7 +96,12 @@ const config = {
 };
 ---
 
-<section class:list={['st', `st--${variant}`]} id="studio" data-studio aria-label="Bitora Studio">
+<section
+  class:list={['st', `st--${variant}`]}
+  id="studio"
+  data-studio
+  aria-label="Scopri cosa ti serve"
+>
   <div class="st__stage" data-st-stage>
     <div class="st__ph" aria-hidden="true">
       <span class="st__ph-base"></span>
@@ -120,12 +127,12 @@ const config = {
     </div>
     <p class="st__stage-hint" data-st-hint>
       <span class="st__live" aria-hidden="true"></span>
-      <span data-st-hint-text>Il tuo progetto prende forma qui</span>
+      <span data-st-hint-text>Qui vedi i pezzi che ti servono</span>
     </p>
     <div class="st__shared" data-st-shared hidden>
       Questo progetto ti è stato condiviso.{' '}
       <button type="button" data-st-restart>
-        Progetta il tuo →
+        Progetta il tuo
       </button>
     </div>
   </div>
@@ -180,7 +187,7 @@ const config = {
           </svg>
         </button>
         <button type="submit" class="st__go" aria-label="Avanti">
-          →
+          <span aria-hidden="true">→</span>
         </button>
       </form>
       <p class="st__micro">Gratis · senza registrazione · un minuto</p>
@@ -189,7 +196,7 @@ const config = {
     <!-- 2 · Nome e paese (rende il progetto "suo") -->
     <form class="st__step" data-step="name" data-st-name hidden>
       <p class="st__q">Come si chiama la tua attività?</p>
-      <p class="st__sub">La scriviamo sull’insegna del tuo progetto 3D.</p>
+      <p class="st__sub">La scriviamo sull’insegna.</p>
       <div class="st__row">
         <label class="st__field">
           <span>Nome</span>
@@ -212,7 +219,7 @@ const config = {
       </div>
       <div class="st__actions">
         <button type="submit" class="b-btn b-btn--primary">
-          Costruisci il mio progetto <span aria-hidden="true">→</span>
+          Dimmi cosa mi serve
         </button>
         <button type="submit" class="st__link" data-st-skip>
           Salta
@@ -226,7 +233,7 @@ const config = {
       <ol class="st__thinking">
         <li data-think="0">Leggo com’è fatta la tua attività</li>
         <li data-think="1">Scelgo i pezzi che ti servono davvero</li>
-        <li data-think="2">Li costruisco in 3D</li>
+        <li data-think="2">Li metto insieme</li>
       </ol>
     </div>
 
@@ -250,73 +257,36 @@ const config = {
       <p class="st__sector-link" data-st-agri-link hidden>
         Hai un’azienda agricola o un agriturismo?{' '}
         <a href="/aziende-agricole/" data-track="cta_click" data-track-location="studio_agricole">
-          Guarda il nostro gestionale agricolo →
+          Guarda il nostro gestionale agricolo
         </a>
       </p>
 
       <div class="st__close">
         <p class="st__almost">
-          <strong data-st-pct>80%</strong> · Il progetto è pronto. Manca solo a chi mandarlo.
+          <strong>Il progetto è pronto.</strong> Dove ti mandiamo il prezzo?
         </p>
+        <QuickLead
+          id={`st-lead-${variant}`}
+          location="ai_studio"
+          topic="bitora-studio"
+          button="Dimmi quanto costa"
+        />
         <a
-          class="b-btn b-btn--wa st__wa"
+          class="b-btn b-btn--ghost st__wa"
           data-st-wa
           target="_blank"
           rel="noopener"
           data-track="whatsapp_click"
           data-track-location="ai_studio"
         >
-          Ricevi preventivo su WhatsApp
+          Preferisco WhatsApp
         </a>
-        <details class="st__mail" data-st-mail>
-          <summary>Preferisci la email?</summary>
-          <form class="st__form" data-st-form novalidate>
-            <input type="hidden" name="_ts" value="" />
-            <input
-              type="text"
-              name="_gotcha"
-              tabindex="-1"
-              autocomplete="off"
-              class="st__hp"
-              aria-hidden="true"
-            />
-            <label class="st__field">
-              <span>Nome e cognome</span>
-              <input name="nome" required autocomplete="name" />
-            </label>
-            <label class="st__field">
-              <span>Email</span>
-              <input name="email" type="email" required autocomplete="email" />
-            </label>
-            <label class="st__field">
-              <span>Telefono (facoltativo)</span>
-              <input name="telefono" type="tel" autocomplete="tel" />
-            </label>
-            <label class="st__privacy">
-              <input type="checkbox" name="privacy" required />
-              <span>
-                Ho letto la{' '}
-                <a href="/privacy-policy/" target="_blank">
-                  privacy policy
-                </a>
-                .
-              </span>
-            </label>
-            <button type="submit" class="b-btn b-btn--primary">
-              Mandatemi progetto e preventivo
-            </button>
-            <p class="st__err" data-st-err hidden></p>
-          </form>
-        </details>
-        <p class="st__trust">
-          Gratis e senza impegno · Risposta entro 24 ore · Ti risponde Denis, non un call center
-        </p>
+        <p class="st__trust">Gratis e senza impegno. Rispondiamo entro 24 ore lavorative.</p>
       </div>
 
       <div class="st__share">
         <p>
-          <strong>Decidi con qualcuno?</strong> Manda il tuo progetto 3D al socio o a chi ti
-          consiglia.
+          <strong>Decidi con qualcuno?</strong> Manda il tuo progetto al socio o a chi ti consiglia.
         </p>
         <button type="button" class="b-btn b-btn--ghost" data-st-share>
           Mandalo a chi decide con te
@@ -329,9 +299,10 @@ const config = {
 
     <!-- 5 · Fatto -->
     <div class="st__step" data-step="done" hidden aria-live="polite">
-      <p class="st__q">Fatto. Il tuo progetto è arrivato a Denis.</p>
+      <p class="st__q">Richiesta ricevuta.</p>
       <p class="st__sub">
-        Ti rispondiamo entro 24 ore. Se hai fretta chiama il <a href={phoneHref}>{phoneDisplay}</a>.
+        Abbiamo il tuo progetto e ti rispondiamo entro 24 ore lavorative. Se hai fretta chiama il{' '}
+        <a href={phoneHref}>{phoneDisplay}</a>.
       </p>
       <div class="st__share">
         <p>
@@ -339,7 +310,7 @@ const config = {
           si passa le cose buone.
         </p>
         <button type="button" class="b-btn b-btn--ghost" data-st-refer>
-          Mandale lo Studio
+          Mandale il link
         </button>
       </div>
     </div>
@@ -352,23 +323,22 @@ const config = {
   .st {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     width: 100%;
+    max-width: 100%;
   }
   @media (min-width: 1024px) {
     .st {
       grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
       gap: 2rem;
-      align-items: center;
-    }
-    .st__stage {
-      order: 2;
-      position: sticky;
-      top: 96px;
     }
   }
   .st {
     align-items: start;
+    padding: clamp(0.75rem, 2vw, 1.75rem);
+    border-radius: var(--b-radius);
+    background: var(--b-ink-2);
   }
 
   /* —— Palco 3D —— */
@@ -377,15 +347,19 @@ const config = {
     width: 100%;
     aspect-ratio: 1 / 0.82;
     max-height: min(600px, 70svh);
-    border-radius: 24px;
-    background:
-      radial-gradient(70% 60% at 50% 55%, rgba(34, 211, 238, 0.14), transparent 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
-    border: 1px solid var(--b-line);
+    border-radius: 8px;
+    background: #dce8dc;
     overflow: hidden;
     touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
+  }
+  @media (min-width: 1024px) {
+    .st__stage {
+      order: 2;
+      position: sticky;
+      top: 96px;
+    }
   }
   @media (max-width: 1023px) {
     .st__stage {
@@ -419,14 +393,14 @@ const config = {
     width: 74%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 1px solid rgba(34, 211, 238, 0.5);
-    background: radial-gradient(circle, rgba(34, 211, 238, 0.1), transparent 65%);
+    border: 1px solid rgb(var(--b-acc) / 0.5);
+    background: radial-gradient(circle, rgb(var(--b-acc) / 0.1), transparent 65%);
     transform: rotateX(68deg) translateY(10%);
   }
   .st__ph-house {
     width: 18%;
     aspect-ratio: 1 / 0.9;
-    border: 2px solid rgba(103, 232, 249, 0.8);
+    border: 2px solid rgb(var(--b-acc) / 0.8);
     border-radius: 4px;
     transform: translateY(-10%);
   }
@@ -435,7 +409,7 @@ const config = {
     width: 50%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 1px dashed rgba(34, 211, 238, 0.35);
+    border: 1px dashed rgb(var(--b-acc) / 0.35);
     transform: rotateX(68deg) translateY(10%);
     animation: stSpin 14s linear infinite;
   }
@@ -453,9 +427,9 @@ const config = {
     gap: 0.35rem;
     padding: 0.35rem 0.65rem;
     border-radius: 999px;
-    border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent);
-    background: rgba(8, 12, 16, 0.78);
-    color: var(--b-fg-2);
+    border: 1px dashed var(--c);
+    background: #fff;
+    color: var(--b-fg);
     font: 600 0.74rem/1 var(--f-body);
     white-space: nowrap;
     cursor: pointer;
@@ -469,7 +443,7 @@ const config = {
     border-style: solid;
     border-color: var(--c);
     color: #fff;
-    background: color-mix(in srgb, var(--c) 22%, rgba(8, 12, 16, 0.9));
+    background: var(--c);
   }
   .st__tag[aria-pressed='true'] .st__tag-plus {
     display: none;
@@ -485,9 +459,8 @@ const config = {
     margin: 0;
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
-    background: rgba(5, 6, 7, 0.6);
-    border: 1px solid var(--b-line);
-    color: var(--b-fg-2);
+    background: #10291c;
+    color: #fff;
     font-size: 0.76rem;
     white-space: nowrap;
     pointer-events: none;
@@ -496,7 +469,7 @@ const config = {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #34d399;
+    background: var(--b-accent);
     box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
     animation: stPing 1.8s infinite;
   }
@@ -507,15 +480,14 @@ const config = {
     top: 0.8rem;
     padding: 0.6rem 0.9rem;
     border-radius: 14px;
-    background: rgba(8, 12, 16, 0.85);
-    border: 1px solid rgba(34, 211, 238, 0.4);
+    background: #fff;
     color: var(--b-fg);
     font-size: 0.85rem;
   }
   .st__shared button {
     background: none;
     border: 0;
-    color: var(--b-cyan);
+    color: var(--b-accent);
     font-weight: 600;
     cursor: pointer;
   }
@@ -524,29 +496,25 @@ const config = {
   .st__panel {
     position: relative;
     padding: clamp(1.1rem, 3vw, 1.6rem);
-    border-radius: 24px;
-    border: 1px solid var(--b-line-2);
-    background: linear-gradient(180deg, rgba(16, 22, 28, 0.92), rgba(8, 10, 13, 0.92));
-    box-shadow: 0 30px 80px -40px rgba(34, 211, 238, 0.35);
+    border-radius: 8px;
+    background: var(--b-ink);
   }
   .st__progress {
     height: 4px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--b-on) / 0.06);
     overflow: hidden;
   }
   .st__progress-bar {
     display: block;
     height: 100%;
     width: var(--p, 4%);
-    background: linear-gradient(90deg, var(--b-cyan), #34d399);
+    background: var(--b-accent);
     transition: width 0.8s var(--b-ease);
   }
   .st__progress-label {
     margin: 0.45rem 0 1rem;
-    font: 500 0.72rem/1 var(--f-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 500 0.88rem/1 var(--f-body);
     color: var(--b-fg-3);
   }
   .st__step:not([hidden]) {
@@ -576,7 +544,7 @@ const config = {
     padding: 0.85rem 0.7rem;
     border-radius: 14px;
     border: 1px solid var(--b-line-2);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--b-on) / 0.03);
     color: var(--b-fg);
     font: 600 0.88rem/1.2 var(--f-body);
     text-align: left;
@@ -588,13 +556,13 @@ const config = {
   }
   .st__chip:hover,
   .st__chip:focus-visible {
-    border-color: var(--b-cyan);
-    background: rgba(34, 211, 238, 0.08);
+    border-color: var(--b-accent);
+    background: rgb(var(--b-acc) / 0.08);
     outline: none;
   }
   .st__chip.is-suggested {
-    border-color: rgba(34, 211, 238, 0.55);
-    background: rgba(34, 211, 238, 0.07);
+    border-color: rgb(var(--b-acc) / 0.55);
+    background: rgb(var(--b-acc) / 0.07);
   }
   .st__chip:active {
     transform: scale(0.97);
@@ -606,10 +574,10 @@ const config = {
     padding: 0.3rem;
     border-radius: 14px;
     border: 1px solid var(--b-line-2);
-    background: rgba(0, 0, 0, 0.25);
+    background: rgb(var(--b-on) / 0.035);
   }
   .st__ask:focus-within {
-    border-color: var(--b-cyan);
+    border-color: var(--b-accent);
   }
   .st__input {
     flex: 1;
@@ -634,7 +602,7 @@ const config = {
     font-size: 1.1rem;
   }
   .st__mic {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--b-on) / 0.06);
     color: var(--b-fg-2);
   }
   .st__mic.is-on {
@@ -642,8 +610,8 @@ const config = {
     color: #fff;
   }
   .st__go {
-    background: var(--b-cyan);
-    color: #001014;
+    background: var(--b-accent);
+    color: #fff;
     font-weight: 700;
   }
   .st__micro {
@@ -670,13 +638,13 @@ const config = {
     padding: 0.75rem 0.85rem;
     border-radius: 12px;
     border: 1px solid var(--b-line-2);
-    background: rgba(0, 0, 0, 0.25);
+    background: rgb(var(--b-on) / 0.035);
     color: var(--b-fg);
     font: 400 1rem var(--f-body);
   }
   .st__field input:focus {
     outline: none;
-    border-color: var(--b-cyan);
+    border-color: var(--b-accent);
   }
   .st__actions {
     display: flex;
@@ -722,7 +690,7 @@ const config = {
     color: var(--b-fg);
   }
   .st__thinking li.is-on::before {
-    border-color: var(--b-cyan);
+    border-color: var(--b-accent);
     border-top-color: transparent;
     animation: stSpin 0.8s linear infinite;
   }
@@ -730,16 +698,14 @@ const config = {
     color: var(--b-fg-2);
   }
   .st__thinking li.is-done::before {
-    background: #34d399;
-    border-color: #34d399;
+    background: var(--b-accent);
+    border-color: var(--b-accent);
     animation: none;
   }
   .st__eyebrow {
     margin: 0 0 0.3rem;
     font: 500 0.74rem/1.2 var(--f-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .st__title {
     margin: 0 0 0.5rem;
@@ -769,7 +735,7 @@ const config = {
     padding: 0.7rem 0.8rem;
     border-radius: 14px;
     border: 1px solid var(--b-line);
-    background: rgba(255, 255, 255, 0.025);
+    background: rgb(var(--b-on) / 0.025);
     color: var(--b-fg);
     text-align: left;
     cursor: pointer;
@@ -788,7 +754,6 @@ const config = {
   }
   .st__mods :global(.st__mod[aria-pressed='true'] .st__mod-dot) {
     background: var(--c);
-    box-shadow: 0 0 10px var(--c);
   }
   .st__mods :global(.st__mod strong) {
     display: block;
@@ -812,7 +777,7 @@ const config = {
     color: var(--b-fg-2);
   }
   .st__sector-link a {
-    color: var(--b-cyan);
+    color: var(--b-accent);
     font-weight: 600;
     text-decoration: none;
   }
@@ -823,14 +788,13 @@ const config = {
     margin: 0 0 1rem;
     padding: 0.85rem 0.95rem;
     border-radius: 14px;
-    background: rgba(251, 191, 36, 0.06);
-    border: 1px solid rgba(251, 191, 36, 0.25);
+    background: var(--b-ink-2);
   }
   .st__proof-title {
     margin: 0 0 0.5rem;
     font-weight: 600;
     font-size: 0.85rem;
-    color: #fde68a;
+    color: var(--b-fg);
   }
   .st__proof ul {
     list-style: none;
@@ -867,42 +831,11 @@ const config = {
     color: var(--b-fg-2);
   }
   .st__almost strong {
-    color: #34d399;
+    color: var(--b-ok);
   }
   .st__wa {
     justify-content: center;
     width: 100%;
-  }
-  .st__mail summary {
-    cursor: pointer;
-    color: var(--b-fg-2);
-    font-size: 0.86rem;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .st__form {
-    display: grid;
-    gap: 0.6rem;
-    margin-top: 0.75rem;
-  }
-  .st__hp {
-    position: absolute;
-    left: -9999px;
-  }
-  .st__privacy {
-    display: flex;
-    gap: 0.5rem;
-    align-items: flex-start;
-    font-size: 0.8rem;
-    color: var(--b-fg-2);
-  }
-  .st__privacy a {
-    color: var(--b-cyan-2);
-  }
-  .st__err {
-    margin: 0;
-    color: #fca5a5;
-    font-size: 0.82rem;
   }
   .st__trust {
     margin: 0;
@@ -976,6 +909,7 @@ const config = {
     type SectorId,
     type StudioPlan,
   } from '../../lib/studio/catalog';
+  import { getProject, setProject } from '../../scripts/project';
   import type { StudioScene } from '../../scripts/studio/scene';
 
   interface Proof {
@@ -1176,12 +1110,18 @@ const config = {
     const nameForm = $<HTMLFormElement>('[data-st-name]');
     function toName() {
       window.clearInterval(exTimer);
+      // Nome già scritto sull'insegna in home: non lo chiediamo di nuovo.
+      const known = getProject().business;
+      if (known) {
+        business = known;
+        think();
+        return;
+      }
       show('name');
       setProgress(30);
       loadScene();
-      const sec = sector ?? undefined;
-      if (sec) scene?.setSector(sec);
-      hintText.textContent = 'Il tuo progetto prende forma qui';
+      if (sector) scene?.setSector(sector);
+      hintText.textContent = 'Qui vedi i pezzi che ti servono';
       (nameForm.elements.namedItem('business') as HTMLInputElement).focus({ preventScroll: true });
     }
     nameForm.addEventListener('submit', e => {
@@ -1191,6 +1131,7 @@ const config = {
         ? ''
         : (nameForm.elements.namedItem('business') as HTMLInputElement).value.trim();
       city = skip ? '' : (nameForm.elements.namedItem('city') as HTMLInputElement).value.trim();
+      if (business || city) setProject({ business, city });
       track('studio_name', { named: business ? 1 : 0 });
       think();
     });
@@ -1200,6 +1141,7 @@ const config = {
       show('thinking');
       setProgress(55);
       scene?.setThinking(true);
+      loadScene();
       if (window.innerWidth < 1024) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       const items = root.querySelectorAll<HTMLElement>('[data-think]');
       let k = 0;
@@ -1344,7 +1286,7 @@ const config = {
       );
       show('result');
       setProgress(80);
-      hintText.textContent = 'Tocca i pezzi per aggiungerli o toglierli · trascina per ruotare';
+      hintText.textContent = 'Tocca un pezzo per toglierlo o aggiungerlo';
       $('[data-st-shared]').hidden = !shared;
       track('studio_result', { source: p.source, sector: p.sector, shared: shared ? 1 : 0 });
     }
@@ -1359,7 +1301,13 @@ const config = {
         .join('\n');
     }
     function updateWa() {
-      const msg = `Ciao Denis, ho progettato la mia attività con Bitora Studio e vorrei il preventivo.\n\n${summaryText()}`;
+      const summary = summaryText();
+      // Il progetto accompagna la richiesta da qualsiasi modulo del sito.
+      setProject({
+        sector: plan?.sector,
+        summary: `${summary}\nRivedi il progetto: ${shareUrl(false)}`,
+      });
+      const msg = `Ciao, vorrei il preventivo per questo progetto.\n\n${summary}`;
       waBtn.href = `https://wa.me/${cfg.wa}?text=${encodeURIComponent(msg)}`;
     }
     waBtn.addEventListener('click', () => {
@@ -1369,71 +1317,31 @@ const config = {
       track('studio_whatsapp', { sector: plan?.sector ?? '' });
     });
 
-    const form = $<HTMLFormElement>('[data-st-form]');
-    const ts = form.querySelector<HTMLInputElement>('[name="_ts"]')!;
-    ts.value = String(Date.now());
-    const err = $('[data-st-err]');
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-      btn.disabled = true;
-      err.hidden = true;
-      const data = new FormData(form);
-      data.set('messaggio', summaryText());
-      data.set('argomento', 'bitora-studio');
-      data.set('form_type', 'ai_studio');
-      if (business) data.set('azienda', business);
-      const attr = (
-        window as unknown as { bitoraAttribution?: () => Record<string, string> | null }
-      ).bitoraAttribution?.();
-      data.set('landing_page', attr?.landing || location.pathname);
-      const ref = attr?.referrer || document.referrer;
-      if (ref) data.set('referrer', ref);
-      const params = new URLSearchParams(location.search);
-      [
-        'utm_source',
-        'utm_medium',
-        'utm_campaign',
-        'utm_content',
-        'utm_term',
-        'gclid',
-        'fbclid',
-      ].forEach(k => {
-        const v = params.get(k);
-        if (v) data.set(k, v);
-      });
-      try {
-        const res = await fetch('/api/contact/', {
-          method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
-        });
-        const payload = await res.json().catch(() => null);
-        if (res.ok && payload?.ok) {
-          track('lead_form_submit', { channel: 'email', sector: plan?.sector ?? '' });
-          setProgress(100, 'Il tuo progetto · inviato');
-          show('done');
-          scene?.celebrate();
-          return;
-        }
-        err.textContent =
-          payload?.error || 'Invio non riuscito. Usa WhatsApp, ti rispondiamo subito.';
-      } catch {
-        err.textContent = 'Connessione assente. Usa WhatsApp, ti rispondiamo subito.';
-      }
-      err.hidden = false;
-      btn.disabled = false;
+    root.addEventListener('bitora:sent', () => {
+      setProgress(100, 'Il tuo progetto · inviato');
+      show('done');
+      scene?.celebrate();
+    });
+
+    // Dalla vetrina in home: nome e settore ci sono già, si parte dal risultato.
+    document.addEventListener('bitora:studio', () => {
+      const p = getProject();
+      if (!p.business || plan) return;
+      business = p.business;
+      if (!p.sector) return;
+      sector = p.sector;
+      request = `Settore: ${SECTORS.find(x => x.id === sector)?.label ?? 'altro'}`;
+      think();
     });
 
     // —— Passaparola ——
-    function shareUrl() {
+    function shareUrl(tagged = true) {
       const u = new URL('/progetta/', location.origin);
       if (plan) u.searchParams.set('s', plan.sector);
       if (business) u.searchParams.set('n', business);
       if (city) u.searchParams.set('c', city);
       if (active.length) u.searchParams.set('m', active.join(','));
-      u.searchParams.set('utm_source', 'passaparola');
+      if (tagged) u.searchParams.set('utm_source', 'passaparola');
       return u.toString();
     }
     async function share(text: string, url: string, kind: string) {
@@ -1441,7 +1349,7 @@ const config = {
       const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
       if (nav.share) {
         try {
-          await nav.share({ title: 'Bitora Studio', text, url });
+          await nav.share({ title: 'Bitora', text, url });
           return;
         } catch {
           /* annullato: proviamo WhatsApp */
@@ -1455,14 +1363,14 @@ const config = {
     }
     $('[data-st-share]').addEventListener('click', () =>
       share(
-        `Guarda il progetto digitale che ho preparato${business ? ` per ${business}` : ''}: si vede in 3D.`,
+        `Guarda il progetto digitale che ho preparato${business ? ` per ${business}` : ''}.`,
         shareUrl(),
         'project'
       )
     );
     $('[data-st-refer]').addEventListener('click', () =>
       share(
-        'Ho provato Bitora Studio: in un minuto ti mostra in 3D cosa serve alla tua attività. Prova anche tu:',
+        'In un minuto ti dice se alla tua attività serve un sito, un e-commerce o un gestionale. Prova anche tu:',
         `${location.origin}/progetta/?utm_source=passaparola&utm_medium=referral`,
         'referral'
       )
@@ -1474,6 +1382,7 @@ const config = {
         active = [];
         business = '';
         city = '';
+        setProject({ business: '', city: '', sector: undefined, summary: undefined });
         nameForm.reset();
         input.value = '';
         scene?.setModules(cfg.preset);

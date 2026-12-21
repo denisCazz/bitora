@@ -1,64 +1,78 @@
-﻿---
+---
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
-import ProjectCard from '../components/ui/ProjectCard.astro';
-import ShotMarquee from '../components/ui/ShotMarquee.astro';
+import Corso from '../components/home/Corso.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import AiStudio from '../components/studio/AiStudio.astro';
-import AgriPromo from '../components/ui/AgriPromo.astro';
-import { pillars, whatsappLink } from '../data/services';
-import { getWork, getWorkBySlugs } from '../data/work';
+import { whatsappLink } from '../data/services';
 import { testimonials } from '../data/testimonials';
 import { clientLogos } from '../data/clients';
+import { getWork } from '../data/work';
 import { homeFaq as faq } from '../data/faq';
 
-const work = getWork();
-const liveProjects = work.filter(w => !w.isWip).length;
-// Paesi reali dei clienti (dai casi studio): la prova del passaparola locale.
-const towns = [
-  ...new Set(
-    work.map(w => w.location.split('·')[0].trim()).filter(l => /\((TO|CN|AT|AL)\)/.test(l))
-  ),
+const needs = [
+  {
+    q: 'Su Google trovano gli altri, non me',
+    a: 'Un sito veloce, scritto per far chiamare, con la SEO locale e la scheda Google sistemate.',
+    link: 'Siti web',
+    href: '/siti-web-professionali/',
+  },
+  {
+    q: 'Voglio vendere anche quando sono chiuso',
+    a: 'Un negozio online con catalogo, pagamenti e spedizioni. Anche per rivenditori, con i loro listini.',
+    link: 'E-commerce',
+    href: '/e-commerce/',
+  },
+  {
+    q: 'I tecnici compilano ancora la carta',
+    a: 'Richieste, interventi e rapportini firmati dal telefono, con il PDF pronto per l’ufficio.',
+    link: 'Software per interventi',
+    href: '/gestione-interventi/',
+  },
+  {
+    q: 'Lavoriamo tra Excel, email e WhatsApp',
+    a: 'Un gestionale costruito sul tuo modo di lavorare: clienti, magazzino, preventivi, scadenze.',
+    link: 'Gestionali su misura',
+    href: '/sistemi-aziendali/',
+  },
+  {
+    q: 'Riscriviamo sempre le stesse cose',
+    a: 'Preventivi, risposte e documenti preparati dall’AI. Voi controllate e inviate.',
+    link: 'AI e automazioni',
+    href: '/intelligenza-artificiale/',
+  },
+  {
+    q: 'Ai clienti serve qualcosa sul telefono',
+    a: 'App iOS e Android per clienti e dipendenti, dalla progettazione alla pubblicazione.',
+    link: 'App mobile',
+    href: '/app-mobile/',
+  },
 ];
-const featured = getWorkBySlugs(['ricambixstufe', 'garavella-7']);
-const more = getWorkBySlugs([
-  'shopnfc',
-  'mistral-impianti',
-  'mistral-gestionale',
-  'garavella-7-gestionale',
-  'dalina',
-  'simone-contegiacomo',
-  'sartoria-kristina',
-]);
 
-const quotes = ['Mistral Impianti', 'Sartoria Kristina', 'Speedy Pizza', 'Bar Chantilly Carmagnola']
-  .map(c => testimonials.find(t => t.company === c))
-  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+const byCompany = (c: string) => testimonials.find(t => t.company === c)!;
+const lead = byCompany('Mistral Impianti');
+const quotes = ['Sartoria Kristina', 'Speedy Pizza'].map(byCompany);
 
 const steps = [
   {
-    n: '01',
-    t: 'Call conoscitiva',
-    time: '30 min · gratis',
-    d: 'Ci racconti obiettivi e problemi. Ti diciamo subito se e come possiamo aiutarti.',
+    t: 'Ne parliamo',
+    time: '30 minuti, gratis',
+    d: 'Al telefono, in video o da te se sei in zona. Se non ti serviamo, te lo diciamo.',
   },
   {
-    n: '02',
-    t: 'Proposta chiara',
-    time: 'entro 48 ore',
-    d: 'Cosa facciamo, in che ordine, con che tempi e costi. Diviso in fasi, senza sorprese.',
+    t: 'Ricevi il prezzo',
+    time: 'Entro 48 ore dalla call',
+    d: 'Cosa facciamo, in che ordine e quanto costa. Prezzo fisso per ogni fase.',
   },
   {
-    n: '03',
-    t: 'Sviluppo visibile',
-    time: 'anteprime settimanali',
-    d: 'Vedi il progetto crescere online e dai feedback mentre lo costruiamo.',
+    t: 'Lo vedi crescere',
+    time: 'Un’anteprima a settimana',
+    d: 'Provi il progetto mentre lo costruiamo e ci dici cosa cambiare.',
   },
   {
-    n: '04',
-    t: 'Lancio e crescita',
-    time: 'supporto continuo',
-    d: 'Formazione, misurazione e miglioramenti. Non spariamo dopo la consegna.',
+    t: 'Va online, e restiamo',
+    time: 'Assistenza continua',
+    d: 'Ti insegniamo a usarlo e ci trovi su WhatsApp. Codice, dominio e dati sono tuoi.',
   },
 ];
 ---
@@ -67,1017 +81,403 @@ const steps = [
   title="Web agency a Carmagnola: siti web ed e-commerce | Bitora"
   description="Siti web ed e-commerce B2B in Piemonte: Carmagnola, Carignano, Racconigi e Torino. Gestionali, app e AI su misura. Preventivo gratuito in 24 ore."
 >
-  <!-- HERO: Bitora Studio -->
   <section class="hero">
-    <div class="hero__bg" aria-hidden="true">
-      <div class="hero__aurora"></div>
-      <div class="hero__grid b-grid-bg"></div>
-    </div>
-
-    <div class="b-shell hero__inner">
-      <div class="hero__copy">
-        <p class="hero__status b-rise">
-          <span class="hero__dot" aria-hidden="true"></span>
-          Bitora Studio · gratis, senza registrazione
-        </p>
-        <h1 class="b-display hero__title b-rise" style="animation-delay:.1s">
-          Dicci che lavoro fai.
-          <span class="b-grad">Te lo costruiamo in 3D.</span>
-        </h1>
-        <p class="b-lede hero__lede b-rise" style="animation-delay:.22s">
-          In un minuto l’AI ti mostra cosa serve davvero alla tua attività: sito web, e-commerce,
-          gestionale, app. Poi decidi tu, con calma. Studio digitale a Carmagnola per aziende di
-          Torino, Cuneo e di tutto il Piemonte.
-        </p>
-      </div>
-
-      <AiStudio variant="hero" />
-
-      <div class="hero__proof b-rise" style="animation-delay:.46s">
-        <div class="hero__faces" aria-hidden="true">
-          {[
-            '/logo_eva.png',
-            '/logo_garavella.png',
-            '/mistral.jpg',
-            '/logo_natura.png',
-            '/logo_dalina.png',
-          ].map(src => (
-            <img src={src} alt="" width="36" height="36" loading="lazy" />
-          ))}
-        </div>
+    <div class="b-shell hero__copy">
+      <h1 class="b-display">
+        Siti web ed <span class="hero__nb">e-commerce</span> che ti portano clienti.
+      </h1>
+      <div class="hero__side">
         <p>
-          <strong>{liveProjects}+ attività tra Torino e Cuneo</strong> lavorano già con noi.
-          Preferisci il modo classico?{' '}
+          Li progettiamo a Carmagnola per negozi, locali e aziende di Torino, Cuneo e di tutto il
+          Piemonte. Ti segue una persona sola, dal preventivo in poi.
+        </p>
+        <div class="b-cta-row">
           <a
-            href="/contattaci/"
-            class="hero__inline-link"
+            href="/contattaci/?topic=sito"
+            class="b-btn b-btn--primary b-btn--lg"
             data-track="cta_click"
             data-track-location="home_hero"
           >
-            Preventivo gratuito in 24h
+            Preventivo in 24 ore
           </a>
-        </p>
+          <a
+            href={whatsappLink('Ciao Bitora, vorrei informazioni per un progetto.')}
+            class="b-btn b-btn--ghost b-btn--lg"
+            data-track="whatsapp_click"
+            data-track-location="home_hero"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </div>
       </div>
     </div>
+    <Corso />
   </section>
 
-  <!-- CLIENT STRIP -->
-  <section class="strip" aria-label="Alcuni clienti">
-    <div class="b-marquee" style="--b-marquee-speed:45s">
-      {[0, 1].map(copy => (
-        <div class="b-marquee__track" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {clientLogos.map(c => (
-            <span class="strip__name">{c.name}</span>
-          ))}
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- GESTIONALE AGRICOLO -->
-  <AgriPromo track="home_agri_promo" />
-
-  <!-- PASSAPAROLA -->
-  <section class="b-section b-section--alt b-section--line" id="passaparola">
+  <section class="b-section" id="soluzioni">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
-        <div>
-          <p class="b-eyebrow">Il passaparola, qui, conta più di tutto</p>
-          <h2 class="b-h2">
-            Chiedi a chi ci conosce. <span class="b-accent">Sono tuoi vicini.</span>
-          </h2>
-        </div>
-        <p class="b-text">
-          In Piemonte ci si fida di chi ha già lavorato bene per qualcuno che conosci. Per questo
-          lavoriamo così: un solo referente, niente sorprese, e un progetto che poi racconti tu.
-        </p>
-      </div>
-      <ul class="towns" data-reveal aria-label="Dove lavorano già i nostri clienti">
-        {towns.map(t => (
+      <h2 class="b-h2 needs__title">Qual è il problema da risolvere?</h2>
+      <ul class="needs">
+        {needs.map(n => (
           <li>
-            <span aria-hidden="true">●</span> {t}
+            <a href={n.href}>
+              <h3 class="b-h3">{n.q}</h3>
+              <p>{n.a}</p>
+              <span class="b-link">{n.link}</span>
+            </a>
           </li>
         ))}
       </ul>
-      <div class="quotes">
-        {quotes.map((t, i) => (
-          <figure class="b-card quote" data-reveal data-reveal-delay={String((i % 2) + 1)}>
-            <div class="quote__stars" aria-label="5 stelle su 5">
-              ★★★★★
-            </div>
-            <blockquote>“{t.quote}”</blockquote>
+    </div>
+  </section>
+
+  <section class="b-section proof b-dark" id="passaparola">
+    <div class="b-shell proof__grid">
+      <figure class="proof__lead">
+        <blockquote>{lead.quote}</blockquote>
+        <figcaption>
+          <img src={lead.image} alt="" width="56" height="56" loading="lazy" />
+          <span>
+            <strong>{lead.author}</strong>
+            {lead.role}, {lead.company}
+          </span>
+        </figcaption>
+      </figure>
+      <div class="proof__side">
+        {quotes.map(t => (
+          <figure>
+            <blockquote>{t.quote}</blockquote>
             <figcaption>
-              <img src={t.image} alt="" width="44" height="44" loading="lazy" />
               <span>
                 <strong>{t.author}</strong>
-                <small>
-                  {t.role} · {t.company}
-                </small>
+                {t.company}
               </span>
             </figcaption>
           </figure>
         ))}
       </div>
-      <div class="refer" data-reveal>
-        <p>
-          <strong>Conosci un’attività a cui servirebbe?</strong> Mandale lo Studio: in un minuto
-          vede in 3D cosa le serve. Gratis.
-        </p>
-        <div class="refer__btns">
-          <button type="button" class="b-btn b-btn--ghost" data-refer>
-            Consiglia Bitora a un amico
-          </button>
-          <a
-            href="/progetta/"
-            class="b-btn b-btn--primary"
-            data-track="cta_click"
-            data-track-location="home_passaparola"
-          >
-            Progetta la tua attività <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section class="b-section b-section--line" id="lavori">
-    <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
-        <div>
-          <p class="b-eyebrow">Lavori</p>
-          <h2 class="b-h2">
-            Progetti veri. <span class="b-accent">Online adesso.</span>
-          </h2>
-        </div>
-        <p class="b-text">
-          Dal bar in piazza all’azienda di impianti con 35 anni di storia: ogni progetto parte da un
-          problema concreto e finisce con uno strumento che si usa ogni giorno.
-        </p>
-      </div>
-      <div class="work-feat">
-        {featured.map((w, i) => (
-          <div data-reveal data-reveal-delay={String(i + 1)}>
-            <ProjectCard item={w} size="lg" />
-          </div>
-        ))}
-      </div>
-      <div class="work-more">
-        {more.map((w, i) => (
-          <div data-reveal data-reveal-delay={String((i % 4) + 1)}>
-            <ProjectCard item={w} />
-          </div>
-        ))}
-      </div>
-      <div class="work-cta" data-reveal>
-        <a href="/lavori/" class="b-btn b-btn--ghost">
-          Vedi tutti i {work.length} progetti{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
+      <p class="proof__names">
+        Hanno scelto Bitora {clientLogos.length} attività, tra cui{' '}
+        {clientLogos
+          .slice(0, 6)
+          .map(c => c.name)
+          .join(', ')}
+        .
+        <a class="b-link" href="/lavori/">
+          Guarda i {getWork().length} progetti
         </a>
-      </div>
-    </div>
-    <div class="work-marquee" data-reveal>
-      <ShotMarquee />
+      </p>
     </div>
   </section>
 
-  <!-- PILLARS -->
-  <section class="b-section b-section--alt b-section--line" id="soluzioni">
+  <section class="b-section try">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
-        <div>
-          <p class="b-eyebrow">Preferisci scegliere da solo?</p>
-          <h2 class="b-h2">
-            Tutto il tuo digitale. <br />
-            Da un solo studio.
-          </h2>
-        </div>
-        <p class="b-text">
-          Puoi partire da un sito e arrivare a un gestionale con app e AI, senza cambiare fornitore
-          e senza ricominciare da capo. Ogni pezzo è progettato per collegarsi al successivo.
+      <div class="b-head">
+        <h2 class="b-h2">Non sai da dove partire? Provalo sulla tua attività.</h2>
+        <p class="b-lede">
+          Dicci che lavoro fai: in un minuto vedi se ti servono un sito, un e-commerce, un
+          gestionale o altro. E cosa puoi lasciare perdere.
         </p>
       </div>
-      <div class="pillars">
-        {pillars.map((p, i) => (
-          <a
-            href={p.href}
-            class="b-card pillar"
-            data-reveal
-            data-reveal-delay={String((i % 3) + 1)}
-          >
-            <div class="pillar__top">
-              <span class="b-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d={p.icon} />
-                </svg>
-              </span>
-              <span class="b-mono pillar__n">{p.n}</span>
-            </div>
-            <p class="pillar__kicker">{p.kicker}</p>
-            <h3 class="b-h3">{p.title}</h3>
-            <p class="b-text pillar__short">{p.short}</p>
-            <div class="b-chips">
-              {p.bullets.map(b => (
-                <span class="b-chip">{b}</span>
-              ))}
-            </div>
-            <span class="pillar__go" aria-hidden="true">
-              →
-            </span>
-          </a>
-        ))}
-      </div>
+      <AiStudio variant="hero" />
     </div>
   </section>
 
-  <!-- PROCESS -->
-  <section class="b-section b-section--line" id="metodo">
+  <section class="b-section b-section--alt" id="metodo">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
-        <div>
-          <p class="b-eyebrow">Come lavoriamo</p>
-          <h2 class="b-h2">
-            Dalla prima call al lancio, <span class="b-accent">senza sorprese.</span>
-          </h2>
-        </div>
-        <p class="b-text">
-          Sai sempre cosa stiamo facendo, quanto manca e quanto costa. Il primo passo è gratuito.
-        </p>
-      </div>
-      <ol class="b-steps steps">
+      <h2 class="b-h2 steps__title">Sai quanto costa prima di cominciare.</h2>
+      <ol class="steps">
         {steps.map((s, i) => (
-          <li class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
-            <span class="b-step__n">{s.n}</span>
-            <h3 class="b-h3 b-step__t">{s.t}</h3>
-            <p class="steps__time b-mono">{s.time}</p>
-            <p class="b-text">{s.d}</p>
+          <li>
+            <span class="b-step__n" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="b-h3">{s.t}</h3>
+            <p class="steps__time">{s.time}</p>
+            <p>{s.d}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <FaqList items={faq} />
-
-  <section class="b-section b-section--tight b-section--line">
-    <div class="b-shell quick" data-reveal>
-      <p class="b-h3">Preferisci parlarne a voce?</p>
-      <div class="quick__btns">
+  <section class="b-section">
+    <div class="b-shell pair">
+      <article class="pair__agri b-dark">
+        <h2 class="b-h2">Hai un’azienda agricola?</h2>
+        <p>
+          Quaderno di campagna, trattamenti, magazzino, lotti e squadre in un gestionale fatto per i
+          campi. Funziona anche senza segnale.
+        </p>
         <a
-          href="tel:+393514979670"
+          href="/aziende-agricole/"
           class="b-btn b-btn--ghost"
-          data-track="phone_click"
-          data-track-location="home_quick"
+          data-track="cta_click"
+          data-track-location="home_agri_promo"
         >
-          Chiama +39 351 497 9670
+          Guarda il gestionale agricolo
         </a>
-        <a
-          href={whatsappLink('Ciao Bitora, vorrei fissare una call conoscitiva.')}
-          class="b-btn b-btn--wa"
-          data-track="whatsapp_click"
-          data-track-location="home_quick"
-          target="_blank"
-          rel="noopener"
-        >
-          WhatsApp
-        </a>
-      </div>
+      </article>
+      <article class="pair__nfc" id="shop-nfc">
+        <img
+          src="/shop-nfc-products.webp"
+          alt="Tessere e tag NFC in vendita sullo Shop NFC Bitora"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <h2 class="b-h2">Shop NFC Bitora</h2>
+          <p>
+            Tessere e tag già programmati: il cliente appoggia il telefono e lascia la recensione,
+            apre il menu o salva il contatto.
+          </p>
+          <a
+            href="https://shopnfc.bitora.it/"
+            class="b-btn b-btn--ghost"
+            rel="noopener"
+            data-track="cta_click"
+            data-track-location="home_shopnfc"
+          >
+            Compra online
+          </a>
+        </div>
+      </article>
     </div>
   </section>
+
+  <FaqList items={faq} />
 </Layout>
 
 <style>
-  /* Passaparola */
-  .towns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0 0 2rem;
-    padding: 0;
-    list-style: none;
-  }
-  .towns li {
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    background: rgba(251, 191, 36, 0.06);
-    color: var(--b-fg);
-    font-size: 0.88rem;
-  }
-  .towns span {
-    color: #fbbf24;
-    font-size: 0.6rem;
-    vertical-align: middle;
-  }
-  .refer {
-    display: grid;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    border-radius: var(--b-radius);
-    border: 1px dashed var(--b-line-2);
-  }
-  @media (min-width: 900px) {
-    .refer {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-    }
-  }
-  .refer p {
-    margin: 0;
-    color: var(--b-fg-2);
-  }
-  .refer strong {
-    color: var(--b-fg);
-  }
-  .refer__btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-
-  /* Hero */
   .hero {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    /* clip e non hidden: hidden blocca il palco 3D "sticky" dello Studio */
-    overflow: clip;
-    padding: calc(72px + 2rem) 0 4rem;
+    display: block;
+    min-height: 0;
+    padding-top: calc(var(--b-hdr) + clamp(1.75rem, 3vw, 2.75rem));
+    background: var(--b-yellow);
+    overflow: hidden;
   }
-  .hero__bg {
-    position: absolute;
-    inset: 0;
-  }
-  .hero__aurora {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(60% 55% at 74% 45%, rgba(34, 211, 238, 0.16), transparent 70%),
-      radial-gradient(40% 40% at 90% 85%, rgba(167, 139, 250, 0.1), transparent 70%),
-      linear-gradient(180deg, transparent 70%, var(--b-ink) 100%);
-  }
-  @media (max-width: 900px) {
-    .hero__aurora {
-      background:
-        radial-gradient(90% 45% at 50% 78%, rgba(34, 211, 238, 0.16), transparent 70%),
-        linear-gradient(180deg, transparent 80%, var(--b-ink) 100%);
-    }
-  }
-  .hero__grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.6;
-  }
-  .hero__inner {
-    position: relative;
+  .hero__copy {
     display: grid;
     gap: 1.5rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   }
-  .hero__title {
-    font-size: clamp(2rem, 4.4vw, 3.9rem);
-    max-width: 18ch;
-  }
-  .hero__title .b-grad {
-    display: block;
-  }
-  .hero__lede {
-    max-width: 46rem;
-  }
-  @media (max-width: 640px) {
-    .hero {
-      padding-top: calc(72px + 1.25rem);
-    }
-    .hero__lede {
-      display: none;
-    }
-    .hero__inner {
-      gap: 1rem;
+  @media (min-width: 1000px) {
+    .hero__copy {
+      grid-template-columns: 1.7fr 1fr;
+      gap: 3.5rem;
+      align-items: end;
     }
   }
-  .hero__status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0 0 1.75rem;
-    padding: 0.45rem 0.9rem 0.45rem 0.7rem;
-    border-radius: 999px;
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    background: rgba(34, 211, 238, 0.06);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--b-cyan-2);
+  .hero h1 {
+    font-size: clamp(2.7rem, 5.6vw, 5.25rem);
   }
-  .hero__dot {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-  }
-  .hero__dot::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid #34d399;
-    animation: ping 2s ease-out infinite;
-  }
-  .hero__proof {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 2.75rem;
-    color: var(--b-fg-2);
-    font-size: 0.92rem;
-  }
-  .hero__proof p {
-    margin: 0;
-    max-width: 22rem;
-  }
-  .hero__proof strong {
-    color: var(--b-fg);
-  }
-  .hero__inline-link {
-    color: var(--b-cyan-2);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .hero__inline-link:hover {
-    color: #fff;
-  }
-  .hero__faces {
-    display: flex;
-    flex-shrink: 0;
-  }
-  .hero__faces img {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #fff;
-    border: 2px solid var(--b-ink);
-    margin-left: -10px;
-  }
-  .hero__faces img:first-child {
-    margin-left: 0;
-  }
-
-  /* Strip */
-  .strip {
-    border-block: 1px solid var(--b-line);
-    padding: 1.4rem 0;
-    background: var(--b-ink-2);
-  }
-  .strip .b-marquee__track {
-    gap: 3rem;
-    padding-right: 3rem;
-  }
-  .strip__name {
-    font-family: var(--f-display);
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--b-fg-3);
+  .hero__nb {
     white-space: nowrap;
   }
-  .strip__name::after {
-    content: '✦';
-    margin-left: 3rem;
-    color: rgba(34, 211, 238, 0.45);
-    font-size: 0.7rem;
-    vertical-align: middle;
-  }
-
-  /* Pains */
-  .pains {
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 900px) {
-    .pains {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .pains__q {
-    font-family: var(--f-display);
-    font-size: 1.2rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--b-fg);
-    margin: 0 0 1.25rem;
-  }
-
-  /* Pillars */
-  .pillars {
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 720px) {
-    .pillars {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .pillars {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .pillar {
-    display: flex !important;
-    flex-direction: column;
-    min-height: 320px;
-  }
-  .pillar__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-  .pillar__n {
-    font-size: 0.78rem;
-    color: var(--b-fg-3);
-  }
-  .pillar__kicker {
-    margin: 0 0 0.5rem;
-    font-size: 0.82rem;
-    color: var(--b-cyan);
-  }
-  .pillar .b-h3 {
-    font-size: clamp(1.35rem, 2vw, 1.7rem);
-  }
-  .pillar__short {
-    margin: 0.75rem 0 1.5rem;
-    flex: 1;
-  }
-  .pillar__go {
-    position: absolute;
-    right: 1.75rem;
-    bottom: 1.6rem;
-    font-size: 1.3rem;
-    color: var(--b-fg-3);
-    transition:
-      transform 0.3s var(--b-ease),
-      color 0.3s;
-  }
-  .pillar:hover .pillar__go {
-    color: var(--b-cyan);
-    transform: translateX(4px);
-  }
-  .pillar .b-chips {
-    padding-right: 2rem;
-  }
-
-  /* Work */
-  .work-feat {
-    display: grid;
-    gap: 2rem;
-  }
-  .work-more {
-    display: grid;
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-  @media (min-width: 800px) {
-    .work-feat {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .work-more {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .work-more {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .work-cta {
-    margin-top: 3rem;
-    text-align: center;
-  }
-  .work-marquee {
-    margin-top: clamp(4rem, 8vw, 6rem);
-  }
-
-  /* E-commerce B2B Home Banner */
-  .b2b-home {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-    border-color: rgba(34, 211, 238, 0.35);
-    background:
-      radial-gradient(ellipse 65% 90% at 100% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
-    padding: clamp(1.75rem, 4vw, 3rem);
-  }
-  @media (min-width: 960px) {
-    .b2b-home {
-      grid-template-columns: 1.35fr auto;
-      gap: 3rem;
-    }
-  }
-  .b2b-home__title {
-    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
-    margin-bottom: 0.85rem;
-  }
-  .b2b-home__chips {
-    margin-top: 1.25rem;
-  }
-  .b2b-home__actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  /* Story */
-  .story {
-    display: grid;
-    gap: 3rem;
-    align-items: center;
-  }
-  @media (min-width: 960px) {
-    .story {
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 5rem;
-    }
-  }
-  .story__p {
-    margin: 1.25rem 0 2rem;
+  .hero__side p {
     max-width: 34rem;
+    margin: 0;
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    line-height: 1.45;
   }
-  .flow {
+  .hero__side .b-cta-row {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 640px) {
+    .hero__side .b-cta-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .hero__side .b-btn {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  .needs__title,
+  .steps__title {
+    max-width: 24ch;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+  .needs {
     display: grid;
-    gap: 0;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-radius: var(--b-radius);
-    border: 1px solid var(--b-line);
-    background: rgba(255, 255, 255, 0.02);
+    column-gap: 4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .flow__node {
-    display: grid;
-    gap: 0.25rem;
-    padding: 1.1rem 1.25rem;
-    border-radius: 16px;
-    border: 1px solid var(--b-line-2);
-    background: var(--b-ink-3);
+  @media (min-width: 860px) {
+    .needs {
+      grid-template-columns: 1fr 1fr;
+    }
   }
-  .flow__node span {
-    font-size: 0.72rem;
-    color: var(--b-fg-3);
+  .needs a {
+    display: block;
+    height: 100%;
+    padding: 1.6rem 0 1.75rem;
+    border-top: 2px solid var(--b-fg);
+    text-decoration: none;
   }
-  .flow__node b {
-    font-size: 1.05rem;
+  .needs a:hover {
+    opacity: 1;
   }
-  .flow__node em {
-    font-style: normal;
-    font-size: 0.85rem;
+  .needs a:hover .b-link {
+    text-decoration-thickness: 4px;
+  }
+  .needs .b-h3 {
+    font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+    font-stretch: 84%;
+  }
+  .needs p {
+    max-width: 46ch;
+    margin: 0.6rem 0 0.9rem;
+    line-height: 1.5;
     color: var(--b-fg-2);
   }
-  .flow__node .is-out {
-    color: #fca5a5;
-  }
-  .flow__node .is-ok {
-    color: #6ee7b7;
-  }
-  .flow__node.is-live {
-    border-color: rgba(34, 211, 238, 0.5);
-    box-shadow: 0 0 40px -10px var(--b-glow);
-  }
-  .flow__line {
-    position: relative;
-    height: 38px;
-    margin-left: 2rem;
-    width: 2px;
-    background: var(--b-line-2);
-    overflow: hidden;
-  }
-  .flow__line i {
-    position: absolute;
-    left: 0;
-    width: 2px;
-    height: 14px;
-    background: var(--b-cyan);
-    box-shadow: 0 0 10px var(--b-cyan);
-    animation: flowDot 1.6s linear infinite;
-  }
 
-  /* Reasons */
-  .reasons {
+  .proof {
+    background: var(--b-green);
+  }
+  .proof__grid {
     display: grid;
-    gap: 2.5rem 2rem;
+    gap: 3rem;
   }
-  @media (min-width: 720px) {
-    .reasons {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (min-width: 1100px) {
-    .reasons {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-  .reason {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--b-line-2);
-  }
-  .reason__n {
-    font-size: 0.78rem;
-    color: var(--b-cyan);
-  }
-  .reason .b-h3 {
-    margin: 1.25rem 0 0.6rem;
-  }
-  .why__kpis {
-    margin-top: clamp(3.5rem, 7vw, 5rem);
-  }
-
-  /* AI */
-  .ai {
-    overflow: hidden;
-  }
-  .ai__orb {
-    left: -20rem;
-    bottom: -25rem;
-  }
-  .ai__inner {
-    position: relative;
-  }
-  .ai__grid {
-    display: grid;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-  }
-  @media (min-width: 900px) {
-    .ai__grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  .ai__tag {
-    margin: 0 0 1.5rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--b-cyan);
-  }
-  .ai__grid .b-h3 {
-    margin-bottom: 0.6rem;
-  }
-  .ai__link {
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-  }
-
-  /* Steps */
-  .steps {
-    list-style: none;
-    padding: 0;
+  .proof figure,
+  .proof blockquote {
     margin: 0;
   }
-  .steps__time {
-    margin: 0 0 0.9rem;
-    font-size: 0.75rem;
-    color: var(--b-fg-3);
+  .proof__lead blockquote {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 650;
+    font-stretch: 88%;
+    line-height: 1.18;
+    text-wrap: pretty;
   }
-
-  /* Quotes */
-  .quotes {
-    display: grid;
-    gap: 1rem;
-  }
-  @media (min-width: 900px) {
-    .quotes {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  .quote {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .quote__stars {
-    color: var(--b-cyan);
-    letter-spacing: 0.2em;
-    font-size: 0.9rem;
-  }
-  .quote blockquote {
-    flex: 1;
-    margin: 1.25rem 0 1.75rem;
-    font-size: 1.08rem;
-    line-height: 1.6;
-    color: var(--b-fg);
-  }
-  .quote figcaption {
+  .proof figcaption {
     display: flex;
     align-items: center;
-    gap: 0.85rem;
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+    line-height: 1.35;
+    color: var(--b-fg-2);
   }
-  .quote img {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+  .proof figcaption strong {
+    display: block;
+    color: var(--b-yellow);
+  }
+  .proof figcaption img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
     object-fit: cover;
     background: #fff;
   }
-  .quote strong {
-    display: block;
-    font-size: 0.95rem;
-  }
-  .quote small {
-    font-size: 0.82rem;
-    color: var(--b-fg-3);
-  }
-
-  /* NFC */
-  .nfc {
-    display: grid !important;
-    gap: 2rem;
-    align-items: center;
-    overflow: hidden;
-    background:
-      radial-gradient(ellipse 60% 100% at 100% 50%, rgba(34, 211, 238, 0.12), transparent 60%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
-  }
-  @media (min-width: 900px) {
-    .nfc {
-      grid-template-columns: 1.3fr 0.7fr;
-      padding: clamp(2rem, 4vw, 3.5rem);
-    }
-  }
-  .nfc__title {
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    margin-bottom: 1rem;
-  }
-  .nfc__btn {
-    margin-top: 1.75rem;
-  }
-  .nfc__img img {
-    width: 100%;
-    max-width: 340px;
-    height: auto;
-    display: block;
-    margin-inline: auto;
-    border-radius: 20px;
-    transform: rotate(-3deg);
-    transition: transform 0.6s var(--b-ease);
-  }
-  .nfc:hover .nfc__img img {
-    transform: rotate(0deg) scale(1.03);
-  }
-
-  /* Trust & GDPR */
-  .trust-box {
+  .proof__side {
     display: grid;
     gap: 2rem;
-    align-items: center;
-    border-color: rgba(34, 211, 238, 0.25);
-    background:
-      radial-gradient(ellipse 65% 95% at 0% 0%, rgba(34, 211, 238, 0.1), transparent 60%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
   }
-  @media (min-width: 960px) {
-    .trust-box {
-      grid-template-columns: 1.35fr auto;
-      gap: 3.5rem;
-      padding: clamp(2rem, 4vw, 3.25rem);
-    }
+  .proof__side blockquote {
+    line-height: 1.5;
   }
-  .trust-box__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.4rem 0.85rem 0.4rem 0.6rem;
-    border-radius: 999px;
-    border: 1px solid rgba(52, 211, 153, 0.35);
-    background: rgba(52, 211, 153, 0.08);
-    color: #6ee7b7;
-    font-family: var(--f-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 1.25rem;
+  .proof__side figcaption {
+    margin-top: 0.75rem;
   }
-  .trust-box__shield {
-    display: inline-flex;
-    width: 1.1rem;
-    height: 1.1rem;
-    color: #34d399;
-  }
-  .trust-box__shield svg {
-    width: 100%;
-    height: 100%;
-  }
-  .trust-box__title {
-    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
-    margin-bottom: 0.9rem;
-  }
-  .trust-box__desc {
-    max-width: 48rem;
-  }
-  .trust-box__desc strong {
-    color: var(--b-fg);
-  }
-  .trust-box__chips {
-    margin-top: 1.4rem;
-  }
-  .trust-box__side {
-    display: grid;
-    gap: 0.85rem;
-    justify-items: start;
-  }
-  @media (min-width: 960px) {
-    .trust-box__side {
-      justify-items: end;
-      text-align: right;
-    }
-  }
-  .trust-box__note strong {
+  .proof__names {
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--b-line-2);
+    line-height: 1.6;
     color: var(--b-fg-2);
   }
+  .proof__names a {
+    text-decoration-color: var(--b-yellow);
+  }
+  @media (min-width: 960px) {
+    .proof__grid {
+      grid-template-columns: 1.35fr 1fr;
+      column-gap: 5rem;
+    }
+    .proof__names {
+      grid-column: 1 / -1;
+    }
+  }
 
-  /* Quick */
-  .quick {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1080px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .steps .b-h3 {
+    margin: 0.75rem 0 0.2rem;
+  }
+  .steps p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--b-fg-2);
+  }
+  .steps .steps__time {
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--b-accent);
+  }
+
+  .pair {
+    display: grid;
     gap: 1.25rem;
   }
-  .quick .b-h3 {
-    margin: 0;
+  @media (min-width: 960px) {
+    .pair {
+      grid-template-columns: 1fr 1.35fr;
+    }
   }
-  .quick__btns {
+  .pair article {
+    border-radius: var(--b-radius);
+    overflow: hidden;
+  }
+  .pair p {
+    max-width: 42ch;
+    margin: 1rem 0 1.5rem;
+    line-height: 1.5;
+  }
+  .pair__agri {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--b-green);
   }
-
-  @keyframes ping {
-    0% {
-      transform: scale(0.6);
-      opacity: 0.9;
-    }
-    100% {
-      transform: scale(1.6);
-      opacity: 0;
-    }
+  .pair__nfc {
+    display: grid;
+    background: var(--b-ink-3);
   }
-  @keyframes flowDot {
-    from {
-      top: -14px;
-    }
-    to {
-      top: 38px;
-    }
+  .pair__nfc > div {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    align-self: end;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__dot::after,
-    .flow__line i {
-      animation: none;
+  .pair__nfc img {
+    width: 100%;
+    height: 100%;
+    min-height: 14rem;
+    max-height: 26rem;
+    object-fit: cover;
+  }
+  @media (min-width: 640px) {
+    .pair__nfc {
+      grid-template-columns: 1fr 1.1fr;
     }
   }
 </style>
-
-<script>
-  // Passaparola: si consiglia lo Studio con un tocco (condivisione nativa o WhatsApp).
-  document.querySelectorAll<HTMLButtonElement>('[data-refer]').forEach(btn =>
-    btn.addEventListener('click', async () => {
-      const url = `${location.origin}/progetta/?utm_source=passaparola&utm_medium=referral`;
-      const text =
-        'Ti consiglio Bitora: con il loro Studio in un minuto vedi in 3D cosa serve alla tua attività. Gratis.';
-      try {
-        (window as unknown as { bitoraTrack?: (n: string, p: object) => void }).bitoraTrack?.(
-          'studio_share',
-          { kind: 'home_referral', location: 'home_passaparola' }
-        );
-      } catch {
-        /* analytics non bloccanti */
-      }
-      const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
-      if (nav.share) {
-        try {
-          await nav.share({ title: 'Bitora', text, url });
-          return;
-        } catch {
-          /* annullato: WhatsApp */
-        }
-      }
-      window.open(
-        `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`,
-        '_blank',
-        'noopener'
-      );
-    })
-  );
-</script>

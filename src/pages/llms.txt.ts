@@ -11,7 +11,7 @@ const abs = (href: string) => (href.startsWith('http') ? href : `${SITE}${href}`
 
 export const GET: APIRoute = () => {
   const work = getWork().filter(w => !w.isWip);
-  const quotes = testimonials.slice(0, 6);
+  const quotes = testimonials.slice(0, 5);
 
   const body = `# Bitora
 

@@ -115,18 +115,18 @@ const schema = isPreview
   {related.length > 0 && (
     <section class="b-section b-section--line">
       <div class="b-shell">
-        <div class="b-head b-head--split" data-reveal>
+        <div class="b-head b-head--split">
           <div>
             <p class="b-eyebrow">Continua a leggere</p>
             <h2 class="b-h2">Altre guide utili.</h2>
           </div>
           <a href="/blog/" class="b-link">
-            Tutte le guide →
+            Tutte le guide
           </a>
         </div>
         <div class="rel">
-          {related.map((a, i) => (
-            <div data-reveal data-reveal-delay={String(i + 1)}>
+          {related.map(a => (
+            <div>
               <PostCard article={a} />
             </div>
           ))}

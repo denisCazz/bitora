@@ -2,7 +2,7 @@
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import StudioSection from '../components/studio/StudioSection.astro';
-import VideoHero from '../components/VideoHero.astro';
+import PageHero from '../components/ui/PageHero.astro';
 import MediaShowcase from '../components/MediaShowcase.astro';
 import FAQ from '../components/FAQ.astro';
 import ServiceSchema from '../components/schema/Service.astro';
@@ -19,21 +19,26 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
   image="/editorial/nfc-restaurant.png"
 >
   <main class="bg-white dark:bg-black text-gray-900 dark:text-white overflow-x-hidden">
-    <VideoHero
+    <PageHero
       eyebrow="Shop NFC Bitora"
-      title="Biglietti e tessere NFC"
-      highlight="smart (1 tap)."
-      description="Recensioni Google, contatti, menu digitale e link utili. Ordina online su Shop NFC Bitora o richiedi una fornitura su misura con programmazione inclusa."
-      primaryCta={{ label: 'Vai a Shop NFC Bitora →', href: 'https://shopnfc.bitora.it/' }}
-      secondaryCta={{ label: 'Preventivo su misura', href: '/contattaci/?topic=nfc' }}
-      posterSrc="/editorial/nfc-restaurant.png"
-      videoLabel="Tessera NFC in uso"
-      images={[
-        { src: '/chanty.JPG', alt: 'Bar Chantilly Carmagnola' },
-        { src: '/mistral.jpg', alt: 'Mistral Impianti' },
-        { src: '/ilportico.png', alt: 'Il Portico' },
-      ]}
-    />
+      title="Biglietti e tessere NFC smart (1 tap)."
+      lede="Recensioni Google, contatti, menu digitale e link utili. Ordina online su Shop NFC Bitora o richiedi una fornitura su misura con programmazione inclusa."
+      primary={{
+        label: 'Vai a Shop NFC Bitora',
+        href: 'https://shopnfc.bitora.it/',
+        track: 'nfc_hero',
+      }}
+      secondary={{ label: 'Preventivo su misura', href: '/contattaci/?topic=nfc' }}
+    >
+      <img
+        class="nfc-hero__img"
+        src="/editorial/nfc-restaurant.png"
+        alt="Tessera NFC in uso al ristorante"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+    </PageHero>
 
     <AnswerFirst
       question="Come funzionano le tessere NFC per ristoranti e attività locali?"
@@ -48,9 +53,7 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
     >
       <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
         <div class="lg:col-span-5">
-          <p class="text-sm font-semibold tracking-widest uppercase text-slate-500 dark:text-slate-400 mb-3">
-            Come funziona
-          </p>
+          <p class="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-3">Come funziona</p>
           <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
             Cos’è una tessera NFC?
           </h2>
@@ -106,9 +109,9 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
     </section>
 
     <section class="py-16 px-6 md:px-12 lg:px-20 border-b border-gray-200 dark:border-white/5">
-      <div class="max-w-6xl mx-auto rounded-3xl border border-cyan-500/30 bg-cyan-500/[0.06] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div class="max-w-6xl mx-auto rounded-3xl border border-transparent bg-[var(--b-ink-3)] p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold tracking-widest uppercase text-cyan-400 mb-2">
+          <p class="text-xs font-semibold text-[var(--b-accent)] mb-2">
             Catalogo online · shopnfc.bitora.it
           </p>
           <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white">
@@ -126,14 +129,11 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
             rel="noopener"
             data-track="cta_click"
             data-track-location="nfc_page_banner"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cyan-400 text-slate-950 font-bold text-sm hover:bg-cyan-300 transition-colors"
+            class="btn-primary"
           >
-            Apri Shop NFC →
+            Apri Shop NFC
           </a>
-          <a
-            href="/contattaci/?topic=nfc"
-            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 text-white font-semibold text-sm hover:border-white/50 transition-colors"
-          >
+          <a href="/contattaci/?topic=nfc" class="btn-secondary">
             Richiedi fornitura B2B
           </a>
         </div>
@@ -285,3 +285,14 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
     { name: 'Tessere NFC', item: 'https://bitora.it/nfc-ecosystem/' },
   ]}
 />
+
+<style>
+  .nfc-hero__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    border-radius: var(--b-radius);
+    margin-top: 2.5rem;
+  }
+</style>

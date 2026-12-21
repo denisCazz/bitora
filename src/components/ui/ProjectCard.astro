@@ -85,10 +85,10 @@ const host =
   }
   .pc:hover .pc__media :global(.b-browser),
   .pc:hover .pc__media :global(.phone) {
-    border-color: rgba(34, 211, 238, 0.45);
+    border-color: rgb(var(--b-acc) / 0.45);
     box-shadow:
-      0 0 0 1px rgba(34, 211, 238, 0.15),
-      0 40px 90px -30px rgba(34, 211, 238, 0.25);
+      0 0 0 1px rgb(var(--b-acc) / 0.15),
+      0 40px 90px -30px rgb(var(--b-acc) / 0.25);
   }
   .pc__media img {
     transition: transform 1.2s var(--b-ease);
@@ -112,14 +112,14 @@ const host =
     margin-bottom: 0.75rem;
   }
   .pc__wip {
-    color: var(--b-cyan);
-    border-color: rgba(34, 211, 238, 0.35);
+    color: var(--b-accent);
+    border-color: rgb(var(--b-acc) / 0.35);
   }
   .pc .b-h3 {
     transition: color 0.25s;
   }
   .pc:hover .b-h3 {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .pc .b-small {
     margin-top: 0.35rem;

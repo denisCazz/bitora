@@ -66,12 +66,11 @@ const featureChips = [
 <!-- B2B CAPABILITIES & PORTAL PREVIEW -->
 <section class="b-section b-section--line b2b-sec" id="vendita-b2b">
   <div class="b-shell">
-    <div class="b-head b-head--split" data-reveal>
+    <div class="b-head b-head--split">
       <div>
         <p class="b-eyebrow">Soluzione dedicata · E-commerce B2B</p>
         <h2 class="b-h2">
-          Vendita online per aziende: <span class="b-grad">il tuo portale B2B</span> che raccoglie
-          ordini e lead H24.
+          Vendita online per aziende: il tuo portale B2B che raccoglie ordini e lead H24.
         </h2>
       </div>
       <p class="b-text">
@@ -84,7 +83,7 @@ const featureChips = [
     </div>
 
     <!-- Interactive B2B Portal Mockup -->
-    <div class="b2b-mock b-card" data-reveal aria-label="Anteprima portale E-commerce B2B Bitora">
+    <div class="b2b-mock b-card b-dark" aria-label="Anteprima portale E-commerce B2B Bitora">
       <div class="b2b-mock__topbar">
         <div class="b2b-mock__dots" aria-hidden="true">
           <i></i>
@@ -186,8 +185,8 @@ const featureChips = [
     </div>
 
     <div class="b2b-grid">
-      {b2bCapabilities.map((item, i) => (
-        <article class="b-card b-card--hover" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+      {b2bCapabilities.map(item => (
+        <article class="b-card b-card--hover">
           <span class="b-mono b2b-grid__tag">{item.tag}</span>
           <h3 class="b-h3 b2b-grid__title">{item.title}</h3>
           <p class="b-text">{item.desc}</p>
@@ -196,12 +195,9 @@ const featureChips = [
     </div>
 
     {showLandingLink && (
-      <div class="b2b-sec__more" data-reveal>
+      <div class="b2b-sec__more">
         <a href="/e-commerce-b2b/" class="b-btn b-btn--ghost">
-          Approfondisci nella pagina dedicata E-commerce B2B{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
+          Approfondisci nella pagina dedicata E-commerce B2B
         </a>
       </div>
     )}
@@ -212,11 +208,9 @@ const featureChips = [
 <section class="b-section b-section--alt b-section--line b2b-lead" id="preventivo-b2b">
   <div class="b-glow-orb b2b-lead__orb" aria-hidden="true"></div>
   <div class="b-shell b2b-lead__inner">
-    <div class="b2b-lead__intro" data-reveal>
+    <div class="b2b-lead__intro">
       <p class="b-eyebrow">Configura e richiedi fattibilità · Risposta in 24h</p>
-      <h2 class="b-h2">
-        Trasforma il tuo catalogo in una <span class="b-grad">macchina di ordini B2B</span>.
-      </h2>
+      <h2 class="b-h2">Trasforma il tuo catalogo in una macchina di ordini B2B.</h2>
       <p class="b-lede">
         Seleziona in 30 secondi come vendi oggi e cosa ti serve: ricevi entro 24 ore lavorative
         un’analisi concreta con architettura consigliata, tempi di rilascio e preventivo a prezzo
@@ -265,7 +259,7 @@ const featureChips = [
       </div>
     </div>
 
-    <div class="b-card b2b-lead__card" data-reveal data-reveal-delay="1">
+    <div class="b-card b2b-lead__card">
       <div id={`${formIdPrefix}-ok`} class="b2b-lead__ok" role="status" hidden>
         <span class="b2b-lead__ok-icon" aria-hidden="true">
           ✓
@@ -457,9 +451,6 @@ const featureChips = [
           <span id={`${formIdPrefix}-submit-label`}>
             Richiedi analisi e preventivo E-commerce B2B
           </span>
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
         </button>
         <p class="b-small b2b-form__fine">
           Gratuito e senza impegno · Risposta entro 24h lavorative da Denis Cazzulo
@@ -593,9 +584,8 @@ const featureChips = [
     padding: 0 !important;
     overflow: hidden;
     margin-bottom: 2.5rem;
-    border-color: rgba(34, 211, 238, 0.35);
-    background: #090c10;
-    box-shadow: 0 40px 100px -40px rgba(34, 211, 238, 0.22);
+    border-color: rgb(var(--b-acc) / 0.35);
+    background: var(--b-ink);
   }
   .b2b-mock__topbar {
     display: flex;
@@ -604,7 +594,7 @@ const featureChips = [
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.75rem 1.25rem;
-    background: #12171f;
+    background: var(--b-ink-2);
     border-bottom: 1px solid var(--b-line);
     font-size: 0.8rem;
   }
@@ -616,7 +606,7 @@ const featureChips = [
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgb(var(--b-on) / 0.2);
   }
   .b2b-mock__url {
     color: var(--b-fg-3);
@@ -630,7 +620,7 @@ const featureChips = [
     border-radius: 999px;
     background: rgba(16, 185, 129, 0.12);
     border: 1px solid rgba(52, 211, 153, 0.35);
-    color: #a7f3d0;
+    color: var(--b-ok);
     font-size: 0.76rem;
   }
   .b2b-mock__customer i {
@@ -664,7 +654,7 @@ const featureChips = [
     padding: 0.65rem 1rem;
     border-radius: 10px;
     border: 1px solid var(--b-line-2);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--b-on) / 0.03);
     color: var(--b-fg-3);
     font-size: 0.78rem;
   }
@@ -677,7 +667,7 @@ const featureChips = [
     gap: 0.75rem;
     padding: 0.85rem 1rem;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.025);
+    background: rgb(var(--b-on) / 0.025);
     border: 1px solid var(--b-line);
     align-items: center;
     font-size: 0.86rem;
@@ -692,8 +682,6 @@ const featureChips = [
     border: none;
     padding: 0 0.5rem 0.25rem;
     font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--b-fg-3);
   }
   @media (max-width: 719px) {
@@ -716,7 +704,7 @@ const featureChips = [
     align-items: center;
     font-size: 0.76rem;
     font-weight: 600;
-    color: #6ee7b7;
+    color: var(--b-ok);
   }
   .b2b-mock__old {
     color: var(--b-fg-3);
@@ -725,15 +713,14 @@ const featureChips = [
   }
   .b2b-mock__net {
     display: inline !important;
-    color: var(--b-cyan-2) !important;
+    color: var(--b-accent-2) !important;
     font-size: 0.98rem;
   }
   .b2b-mock__qty {
     padding: 0.35rem 0.7rem;
     border-radius: 8px;
-    border: 1px solid rgba(34, 211, 238, 0.35);
-    background: rgba(34, 211, 238, 0.08);
-    font-family: var(--f-mono);
+    border: 1px solid rgb(var(--b-acc) / 0.35);
+    background: rgb(var(--b-acc) / 0.08);
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--b-fg);
@@ -743,17 +730,15 @@ const featureChips = [
   .b2b-mock__summary {
     padding: 1.25rem;
     border-radius: 16px;
-    background: rgba(34, 211, 238, 0.05);
-    border: 1px solid rgba(34, 211, 238, 0.25);
+    background: rgb(var(--b-acc) / 0.05);
+    border: 1px solid rgb(var(--b-acc) / 0.25);
     display: grid;
     gap: 0.7rem;
   }
   .b2b-mock__sum-kicker {
     margin: 0;
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .b2b-mock__sum-line {
     display: flex;
@@ -762,7 +747,7 @@ const featureChips = [
     color: var(--b-fg-2);
   }
   .b2b-mock__sum-line.is-discount strong {
-    color: #6ee7b7;
+    color: var(--b-ok);
   }
   .b2b-mock__sum-line.is-total {
     padding-top: 0.65rem;
@@ -793,8 +778,8 @@ const featureChips = [
     font-weight: 600;
   }
   .b2b-mock__btn-primary {
-    background: var(--b-cyan);
-    color: #001318;
+    background: var(--b-accent);
+    color: var(--b-on-accent);
   }
   .b2b-mock__btn-ghost {
     border: 1px solid var(--b-line-2);
@@ -817,9 +802,7 @@ const featureChips = [
   }
   .b2b-grid__tag {
     font-size: 0.74rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .b2b-grid__title {
     margin: 1rem 0 0.55rem;
@@ -868,8 +851,8 @@ const featureChips = [
   }
   .b2b-lead__card {
     padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    border-color: rgba(34, 211, 238, 0.35);
-    background: linear-gradient(180deg, rgba(16, 20, 26, 0.95), rgba(10, 12, 16, 0.95));
+    border-color: rgb(var(--b-acc) / 0.35);
+    background: var(--b-ink);
   }
   .b2b-form {
     display: grid;
@@ -913,7 +896,7 @@ const featureChips = [
   .b2b-form__err {
     margin: 0;
     font-size: 0.8rem;
-    color: #fca5a5;
+    color: var(--b-err);
   }
   .b2b-form__privacy {
     display: flex;
@@ -927,7 +910,7 @@ const featureChips = [
     margin-top: 0.2rem;
     width: 1.05rem;
     height: 1.05rem;
-    accent-color: var(--b-cyan);
+    accent-color: var(--b-accent);
     flex-shrink: 0;
   }
   .b2b-form__privacy a {
@@ -938,7 +921,7 @@ const featureChips = [
     border-radius: 12px;
     border: 1px solid rgba(248, 113, 113, 0.4);
     background: rgba(248, 113, 113, 0.1);
-    color: #fecaca;
+    color: var(--b-err);
     font-size: 0.88rem;
   }
   .b2b-form__submit {
@@ -959,9 +942,9 @@ const featureChips = [
     height: 3.75rem;
     margin-bottom: 1.25rem;
     border-radius: 50%;
-    background: rgba(34, 211, 238, 0.14);
-    border: 1px solid rgba(34, 211, 238, 0.45);
-    color: var(--b-cyan);
+    background: rgb(var(--b-acc) / 0.14);
+    border: 1px solid rgb(var(--b-acc) / 0.45);
+    color: var(--b-accent);
     font-size: 1.5rem;
   }
   .b2b-lead__ok .b-cta-row {

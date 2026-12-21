@@ -13,7 +13,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
 {variant === 'access' ? (
   <AccessMock eager={eager} />
 ) : variant === 'dashboard' ? (
-  <div class="mock b-browser" aria-hidden="true">
+  <div class="mock b-browser b-dark" aria-hidden="true">
     <div class="b-browser__bar">
       <i />
       <i />
@@ -69,7 +69,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     </div>
   </div>
 ) : (
-  <div class="phone" aria-hidden="true">
+  <div class="phone b-dark" aria-hidden="true">
     <div class="phone__screen">
       <div class="phone__notch" />
       <p class="phone__title">Ingressi</p>
@@ -96,7 +96,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     grid-template-columns: 44px 1fr;
     aspect-ratio: 16 / 10;
     background:
-      radial-gradient(ellipse 70% 60% at 80% 0%, rgba(34, 211, 238, 0.12), transparent 60%), #0b0e12;
+      radial-gradient(ellipse 70% 60% at 80% 0%, rgb(var(--b-acc) / 0.12), transparent 60%), #0b0e12;
   }
   .mock__side {
     display: flex;
@@ -108,10 +108,10 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
   .mock__side span {
     height: 22px;
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--b-on) / 0.06);
   }
   .mock__side .is-on {
-    background: rgba(34, 211, 238, 0.35);
+    background: rgb(var(--b-acc) / 0.35);
   }
   .mock__main {
     display: grid;
@@ -128,7 +128,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
   .mock__kpis div {
     padding: 8px 10px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgb(var(--b-on) / 0.04);
     border: 1px solid var(--b-line);
   }
   .mock__kpis b {
@@ -147,14 +147,14 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     gap: 5px;
     padding: 10px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.025);
+    background: rgb(var(--b-on) / 0.025);
     border: 1px solid var(--b-line);
     min-height: 0;
   }
   .mock__chart span {
     flex: 1;
     border-radius: 3px 3px 0 0;
-    background: linear-gradient(180deg, var(--b-cyan), rgba(34, 211, 238, 0.15));
+    background: linear-gradient(180deg, var(--b-accent), rgb(var(--b-acc) / 0.15));
   }
   .mock__rows {
     display: grid;
@@ -166,7 +166,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     gap: 8px;
     padding: 5px 8px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgb(var(--b-on) / 0.03);
   }
   .mock__rows i {
     width: 7px;
@@ -177,13 +177,13 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     background: #34d399;
   }
   .mock__rows .run {
-    background: var(--b-cyan);
+    background: var(--b-accent);
   }
   .mock__rows span {
     flex: 1;
     height: 6px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--b-on) / 0.08);
   }
   .mock__rows em {
     font-style: normal;
@@ -197,7 +197,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     align-items: center;
     aspect-ratio: 16 / 10;
     background:
-      radial-gradient(circle at 50% 60%, rgba(34, 211, 238, 0.18), transparent 60%), #0b0e12;
+      radial-gradient(circle at 50% 60%, rgb(var(--b-acc) / 0.18), transparent 60%), #0b0e12;
     border-radius: 14px;
     border: 1px solid var(--b-line-2);
     overflow: hidden;
@@ -236,7 +236,7 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
   .phone__card {
     padding: 8% 9%;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--b-on) / 0.05);
     border: 1px solid var(--b-line);
   }
   .phone__card small {
@@ -250,15 +250,15 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
     color: var(--b-fg);
   }
   .phone__card.is-main {
-    background: rgba(34, 211, 238, 0.12);
-    border-color: rgba(34, 211, 238, 0.4);
+    background: rgb(var(--b-acc) / 0.12);
+    border-color: rgb(var(--b-acc) / 0.4);
   }
   .phone__btn {
     display: block;
     height: clamp(14px, 2.4vw, 26px);
     margin-top: 8%;
     border-radius: 99px;
-    background: var(--b-cyan);
+    background: var(--b-accent);
     box-shadow: 0 0 20px var(--b-glow);
   }
 </style>

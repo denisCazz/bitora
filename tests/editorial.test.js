@@ -1,11 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Radar editoriale', () => {
-  test('blog hub loads unique radar experience', async ({ page }) => {
+  test('blog hub loads with guides, RSS and navigation', async ({ page }) => {
     await page.goto('/blog/');
-    await expect(page.locator('h1')).toContainText(/segnale tech/i);
-    await expect(page.locator('.radar-scope')).toBeVisible();
-    await expect(page.locator('.radar-contacts')).toBeVisible();
+    await expect(page.locator('h1')).toContainText(/guide concrete/i);
     await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveCount(1);
     await expect(page.locator('#site-header a[href="/blog/"]').first()).toBeVisible();
   });

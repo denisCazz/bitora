@@ -90,24 +90,20 @@ const topic = item.kinds.includes('software')
   <section class="cs-hero">
     <div class="b-glow-orb cs-hero__orb" aria-hidden="true"></div>
     <div class="b-shell cs-hero__inner">
-      <a href="/lavori/" class="cs-back b-rise">
+      <a href="/lavori/" class="cs-back">
         ← Tutti i lavori
       </a>
-      <div class="b-chips b-rise" style="animation-delay:.05s">
+      <div class="b-chips">
         {item.kinds.map(k => (
           <span class="b-chip">{workKindLabels[k]}</span>
         ))}
         <span class="b-chip">{item.location}</span>
         {item.isWip && <span class="b-chip cs-wip">In corso</span>}
       </div>
-      <h1 class="b-display cs-title b-rise" style="animation-delay:.12s">
-        {item.title}
-      </h1>
-      <p class="b-lede b-rise" style="animation-delay:.2s">
-        {item.subtitle}
-      </p>
+      <h1 class="b-display cs-title">{item.title}</h1>
+      <p class="b-lede">{item.subtitle}</p>
       {hasSite && (
-        <div class="b-cta-row b-rise" style="animation-delay:.28s">
+        <div class="b-cta-row">
           <a href={item.siteUrl} target="_blank" rel="noopener" class="b-btn b-btn--light">
             Visita il sito{' '}
             <span class="b-arrow" aria-hidden="true">
@@ -116,7 +112,7 @@ const topic = item.kinds.includes('software')
           </a>
         </div>
       )}
-      <div class="cs-media b-rise" style="animation-delay:.36s">
+      <div class="cs-media">
         {item.shot ? (
           <div class="b-browser">
             <div class="b-browser__bar">
@@ -142,7 +138,7 @@ const topic = item.kinds.includes('software')
 
   <section class="b-section b-section--line">
     <div class="b-shell cs-body">
-      <aside class="cs-aside" data-reveal>
+      <aside class="cs-aside">
         <dl>
           <div>
             <dt>Cliente</dt>
@@ -168,11 +164,11 @@ const topic = item.kinds.includes('software')
         </div>
       </aside>
       <div class="cs-main">
-        <div data-reveal>
+        <div>
           <p class="b-eyebrow">Il cliente</p>
           <p class="cs-big">{item.clientDescription}</p>
         </div>
-        <div class="cs-problem" data-reveal>
+        <div class="cs-problem">
           <p class="b-eyebrow">La sfida</p>
           <p class="b-text cs-text">{item.problema}</p>
         </div>
@@ -182,13 +178,13 @@ const topic = item.kinds.includes('software')
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">La soluzione</p>
         <h2 class="b-h2">Cosa abbiamo costruito.</h2>
       </div>
       <div class="cs-sol">
         {item.soluzione.map((s, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+          <article class="b-card">
             <span class="b-step__n">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="b-h3 b-step__t">{s.titolo}</h3>
             <p class="b-text">{s.descrizione}</p>
@@ -200,11 +196,11 @@ const topic = item.kinds.includes('software')
 
   <section class="b-section b-section--line">
     <div class="b-shell cs-res">
-      <div data-reveal>
+      <div>
         <p class="b-eyebrow">Risultati</p>
         <h2 class="b-h2">Cosa è cambiato.</h2>
       </div>
-      <ul class="b-checks cs-res__list" data-reveal data-reveal-delay="1">
+      <ul class="b-checks cs-res__list">
         {item.risultati.map(r => (
           <li>{r}</li>
         ))}
@@ -214,7 +210,7 @@ const topic = item.kinds.includes('software')
 
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
-      <div class="b-card cs-cta" data-reveal>
+      <div class="b-card cs-cta">
         <div>
           <h2 class="b-h3">Ti serve qualcosa di simile?</h2>
           <p class="b-text">
@@ -242,10 +238,7 @@ const topic = item.kinds.includes('software')
             data-track="cta_click"
             data-track-location="case_study"
           >
-            Parliamone{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
+            Parliamone
           </a>
         </div>
       </div>
@@ -255,13 +248,13 @@ const topic = item.kinds.includes('software')
   {related.length > 0 && (
     <section class="b-section b-section--line">
       <div class="b-shell">
-        <div class="b-head" data-reveal>
+        <div class="b-head">
           <p class="b-eyebrow">Altri lavori</p>
           <h2 class="b-h2">Continua a guardare.</h2>
         </div>
         <div class="cs-rel">
-          {related.map((w, i) => (
-            <div data-reveal data-reveal-delay={String(i + 1)}>
+          {related.map(w => (
+            <div>
               <ProjectCard item={w} />
             </div>
           ))}
@@ -296,8 +289,8 @@ const topic = item.kinds.includes('software')
     opacity: 1;
   }
   .cs-wip {
-    color: var(--b-cyan);
-    border-color: rgba(34, 211, 238, 0.4);
+    color: var(--b-accent);
+    border-color: rgb(var(--b-acc) / 0.4);
   }
   .cs-title {
     margin-top: 1.5rem;
@@ -307,7 +300,7 @@ const topic = item.kinds.includes('software')
     margin: clamp(3rem, 6vw, 4.5rem) auto 0;
   }
   .cs-media :global(.b-browser) {
-    box-shadow: 0 60px 120px -40px rgba(34, 211, 238, 0.25);
+    box-shadow: 0 60px 120px -40px rgb(var(--b-acc) / 0.25);
   }
 
   .cs-body {
@@ -357,7 +350,7 @@ const topic = item.kinds.includes('software')
   .cs-problem {
     margin-top: 3rem;
     padding-left: 1.5rem;
-    border-left: 2px solid var(--b-cyan);
+    border-left: 2px solid var(--b-accent);
   }
   .cs-text {
     font-size: 1.1rem;
@@ -393,8 +386,8 @@ const topic = item.kinds.includes('software')
     justify-content: space-between;
     align-items: center;
     gap: 1.5rem;
-    border-color: rgba(34, 211, 238, 0.3);
-    background: linear-gradient(120deg, rgba(34, 211, 238, 0.08), rgba(255, 255, 255, 0.015));
+    border-color: rgb(var(--b-acc) / 0.3);
+    background: var(--b-ink-2);
   }
   .cs-cta .b-text {
     margin-top: 0.4rem;

@@ -21,12 +21,10 @@ const points = [
 
 <section class:list={['b-section b-section--line', { 'b-section--alt': alt }]}>
   <div class="b-shell">
-    <div class="b-card agp" data-reveal>
+    <div class="b-card b-dark agp">
       <div class="agp__copy">
-        <p class="b-eyebrow">Nuovo · Gestionale agricolo</p>
-        <h2 class="b-h2 agp__title">
-          Hai un’azienda agricola? <span class="b-grad">Il gestionale fatto per i campi.</span>
-        </h2>
+        <p class="b-eyebrow">Gestionale agricolo</p>
+        <h2 class="b-h2 agp__title">Hai un’azienda agricola? Il gestionale fatto per i campi.</h2>
         <p class="b-text">
           Campi, trattamenti, magazzino, lotti, squadre e ordini in un unico strumento specializzato
           per l’agricoltura, configurato sulla tua azienda.
@@ -38,10 +36,7 @@ const points = [
             data-track="cta_click"
             data-track-location={track}
           >
-            Scopri il gestionale agricolo{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
+            Scopri il gestionale agricolo
           </a>
           <a
             href="/contattaci/?topic=agricole#contact-form"
@@ -67,10 +62,8 @@ const points = [
     display: grid;
     gap: 2rem;
     align-items: center;
-    border-color: rgba(52, 211, 153, 0.35);
-    background:
-      radial-gradient(ellipse 60% 90% at 100% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+    border: 0;
+    background: var(--b-green);
   }
   @media (min-width: 980px) {
     .agp {

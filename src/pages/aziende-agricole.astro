@@ -282,7 +282,7 @@ const faqItems = [
 
   <PageHero
     eyebrow="Gestionale agricolo · Agritech per aziende agricole"
-    title='Il gestionale agricolo che <span class="b-grad">lavora in campo con te.</span>'
+    title="Il gestionale agricolo che lavora in campo con te."
     lede="Quaderno di campagna, trattamenti, magazzino, lotti, squadre e ordini in un unico gestionale specializzato per l’agricoltura. Si usa dal telefono anche senza segnale, lo configuriamo sulla tua azienda e non paghi canoni per ogni utente."
     chips={[
       'Quaderno di campagna digitale',
@@ -305,7 +305,7 @@ const faqItems = [
 
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
-      <div class="b-kpis" data-reveal>
+      <div class="b-kpis">
         {kpis.map(k => (
           <div class="b-kpi">
             <div class="b-kpi__v">{k.v}</div>
@@ -318,15 +318,13 @@ const faqItems = [
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Ti riconosci?</p>
-        <h2 class="b-h2">
-          Quanto tempo perde oggi <span class="b-accent">la tua azienda agricola</span>?
-        </h2>
+        <h2 class="b-h2">Quanto tempo perde oggi la tua azienda agricola?</h2>
       </div>
       <div class="ag-grid ag-grid--3">
-        {pains.map((p, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+        {pains.map(p => (
+          <article class="b-card">
             <span class="ag-x" aria-hidden="true">
               ✕
             </span>
@@ -340,12 +338,10 @@ const faqItems = [
 
   <section class="b-section b-section--line" id="funzioni">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Cosa fa il gestionale agricolo</p>
-          <h2 class="b-h2">
-            Tutta l’azienda agricola <span class="b-accent">in un unico posto</span>.
-          </h2>
+          <h2 class="b-h2">Tutta l’azienda agricola in un unico posto.</h2>
         </div>
         <p class="b-text">
           Moduli pensati per chi lavora la terra. Scegli quelli che ti servono oggi e aggiungi gli
@@ -353,25 +349,22 @@ const faqItems = [
         </p>
       </div>
       <div class="ag-grid ag-grid--4">
-        {modules.map((m, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 4) + 1)}>
+        {modules.map(m => (
+          <article class="b-card">
             <span class="b-mono ag-n">{m.n}</span>
             <h3 class="b-h3 ag-card-t">{m.t}</h3>
             <p class="b-text">{m.d}</p>
           </article>
         ))}
       </div>
-      <div class="b-cta-row ag-mid-cta" data-reveal>
+      <div class="b-cta-row ag-mid-cta">
         <a
           href={CALL_HREF}
           class="b-btn b-btn--primary"
           data-track="cta_click"
           data-track-location="agricole_modules_call"
         >
-          Prenota la call gratuita di 30 minuti{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
+          Prenota la call gratuita di 30 minuti
         </a>
         <a
           href={WA_HREF}
@@ -389,13 +382,11 @@ const faqItems = [
 
   <section class="b-section b-section--alt b-section--line" id="confronto">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Confronto</p>
-        <h2 class="b-h2">
-          Quaderno, gestionale generico o <span class="b-accent">gestionale agricolo</span>?
-        </h2>
+        <h2 class="b-h2">Quaderno, gestionale generico o gestionale agricolo?</h2>
       </div>
-      <div class="ag-table-wrap" data-reveal>
+      <div class="ag-table-wrap">
         <table class="ag-table">
           <thead>
             <tr>
@@ -424,7 +415,7 @@ const faqItems = [
           </tbody>
         </table>
       </div>
-      <p class="b-small ag-note" data-reveal>
+      <p class="b-small ag-note">
         I gestionali generici cambiano molto tra loro: “In parte” indica funzioni spesso assenti o
         da adattare.
       </p>
@@ -433,18 +424,16 @@ const faqItems = [
 
   <section class="b-section b-section--line" id="quaderno-di-campagna">
     <div class="b-shell ag-feature">
-      <div data-reveal>
+      <div>
         <p class="b-eyebrow">Quaderno di campagna digitale</p>
-        <h2 class="b-h2">
-          Trattamenti registrati <span class="b-accent">dove li fai</span>, non la sera a casa.
-        </h2>
+        <h2 class="b-h2">Trattamenti registrati dove li fai, non la sera a casa.</h2>
         <p class="b-lede">
           L’operatore apre l’app, sceglie l’appezzamento e registra il trattamento in pochi tocchi:
           prodotto, dose, mezzo e orario. Il magazzino si aggiorna da solo e lo storico per campo è
           sempre pronto da consultare ed esportare.
         </p>
       </div>
-      <ul class="b-checks ag-checks" data-reveal data-reveal-delay="1">
+      <ul class="b-checks ag-checks">
         <li>Registro di lavorazioni e trattamenti per appezzamento e per coltura</li>
         <li>Prodotti e dosi scelti dal tuo magazzino, giacenze scaricate in automatico</li>
         <li>Operatore, mezzo, data e ora salvati a ogni registrazione</li>
@@ -456,12 +445,10 @@ const faqItems = [
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Per chi è</p>
-          <h2 class="b-h2">
-            Configurato sulla <span class="b-accent">tua produzione</span>.
-          </h2>
+          <h2 class="b-h2">Configurato sulla tua produzione.</h2>
         </div>
         <p class="b-text">
           Lo stesso gestionale, adattato a colture, ritmi di stagione e modo di vendere della tua
@@ -469,8 +456,8 @@ const faqItems = [
         </p>
       </div>
       <div class="ag-grid ag-grid--4">
-        {sectors.map((s, i) => (
-          <article class="b-card" data-reveal data-reveal-delay={String((i % 4) + 1)}>
+        {sectors.map(s => (
+          <article class="b-card">
             <h3 class="b-h3 ag-sol-t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
           </article>
@@ -483,14 +470,14 @@ const faqItems = [
 
   <section class="b-section b-section--line" id="come-scegliere">
     <div class="b-shell ag-guide">
-      <div class="ag-guide__head" data-reveal>
+      <div class="ag-guide__head">
         <p class="b-eyebrow">Guida</p>
         <h2 class="b-h2">Come scegliere un gestionale agricolo</h2>
         <p class="b-text">
           Cinque domande da fare prima di firmare, che tu scelga noi o un altro fornitore.
         </p>
       </div>
-      <ol class="ag-guide__list" data-reveal data-reveal-delay="1">
+      <ol class="ag-guide__list">
         {criteria.map((c, i) => (
           <li>
             <span class="b-mono ag-n">{String(i + 1).padStart(2, '0')}</span>
@@ -506,12 +493,10 @@ const faqItems = [
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Si collega a</p>
-          <h2 class="b-h2">
-            Il gestionale al centro, <span class="b-accent">il resto intorno</span>.
-          </h2>
+          <h2 class="b-h2">Il gestionale al centro, il resto intorno.</h2>
         </div>
         <p class="b-text">
           Quando ti servono, aggiungiamo gli strumenti che portano dati e ordini direttamente nel
@@ -519,18 +504,11 @@ const faqItems = [
         </p>
       </div>
       <div class="ag-grid ag-grid--4">
-        {extensions.map((s, i) => (
-          <a
-            href={s.href}
-            class="b-card b-card--hover ag-sol"
-            data-reveal
-            data-reveal-delay={String((i % 4) + 1)}
-          >
+        {extensions.map(s => (
+          <a href={s.href} class="b-card b-card--hover ag-sol">
             <h3 class="b-h3 ag-sol-t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
-            <span class="b-link ag-more">
-              Scopri di più <span aria-hidden="true">→</span>
-            </span>
+            <span class="b-link ag-more">Scopri di più</span>
           </a>
         ))}
       </div>
@@ -539,14 +517,12 @@ const faqItems = [
 
   <section class="b-section b-section--line" id="sbarre-varchi">
     <div class="b-shell ag-feature">
-      <div data-reveal>
+      <div>
         <AccessMock />
       </div>
-      <div data-reveal data-reveal-delay="1">
+      <div>
         <p class="b-eyebrow">Modulo · App Sbarre &amp; Varchi</p>
-        <h2 class="b-h2">
-          Cancelli e sbarre <span class="b-accent">dal telefono</span>, per chi deve entrare.
-        </h2>
+        <h2 class="b-h2">Cancelli e sbarre dal telefono, per chi deve entrare.</h2>
         <p class="b-lede">
           In un’azienda agricola entrano ogni giorno dipendenti, stagionali, mezzi, trasportatori e
           fornitori. Con l’App aziendale decidi tu chi apre, quale varco e in che orari.
@@ -563,10 +539,7 @@ const faqItems = [
             data-track="cta_click"
             data-track-location="agricole_sbarre"
           >
-            Chiedi un sopralluogo{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
+            Chiedi un sopralluogo
           </a>
           <a href="/app-mobile/#sbarre-varchi" class="b-btn b-btn--ghost">
             Come funziona l’App
@@ -578,15 +551,13 @@ const faqItems = [
 
   <section class="b-section b-section--alt b-section--line" id="metodo">
     <div class="b-shell">
-      <div class="b-head" data-reveal>
+      <div class="b-head">
         <p class="b-eyebrow">Come si parte</p>
-        <h2 class="b-h2">
-          Dalla prima chiamata <span class="b-accent">al gestionale in uso</span>.
-        </h2>
+        <h2 class="b-h2">Dalla prima chiamata al gestionale in uso.</h2>
       </div>
       <ol class="b-steps ag-steps">
-        {steps.map((s, i) => (
-          <li class="b-card" data-reveal data-reveal-delay={String(i + 1)}>
+        {steps.map(s => (
+          <li class="b-card">
             <span class="b-step__n">{s.n}</span>
             <h3 class="b-h3 b-step__t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
@@ -598,20 +569,18 @@ const faqItems = [
 
   <section class="b-section b-section--line">
     <div class="b-shell">
-      <div class="b-head b-head--split" data-reveal>
+      <div class="b-head b-head--split">
         <div>
           <p class="b-eyebrow">Lavori reali</p>
-          <h2 class="b-h2">
-            Gestionali Bitora <span class="b-accent">già in uso ogni giorno</span>.
-          </h2>
+          <h2 class="b-h2">Gestionali Bitora già in uso ogni giorno.</h2>
         </div>
         <a href="/lavori/" class="b-link">
-          Vedi tutti i lavori →
+          Vedi tutti i lavori
         </a>
       </div>
       <div class="ag-grid ag-grid--3">
-        {projects.map((w, i) => (
-          <div data-reveal data-reveal-delay={String(i + 1)}>
+        {projects.map(w => (
+          <div>
             <ProjectCard item={w} />
           </div>
         ))}
@@ -623,7 +592,7 @@ const faqItems = [
 
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
-      <div class="b-card ag-cta" data-reveal>
+      <div class="b-card ag-cta">
         <div>
           <h2 class="b-h3">Vediamo il gestionale agricolo sulla tua azienda</h2>
           <p class="b-text">
@@ -638,10 +607,7 @@ const faqItems = [
             data-track="cta_click"
             data-track-location="agricole_footer_call"
           >
-            Prenota la call gratuita di 30 minuti{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
+            Prenota la call gratuita di 30 minuti
           </a>
           <a
             href={WA_HREF}
@@ -686,7 +652,7 @@ const faqItems = [
     height: 1.9rem;
     border-radius: 50%;
     background: rgba(248, 113, 113, 0.12);
-    color: #fca5a5;
+    color: var(--b-err);
     font-size: 0.75rem;
   }
   .ag-card-t {
@@ -694,7 +660,7 @@ const faqItems = [
   }
   .ag-n {
     font-size: 0.78rem;
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ag-sol {
     display: flex;
@@ -754,20 +720,20 @@ const faqItems = [
     color: var(--b-fg-2);
   }
   .ag-table .is-us {
-    background: rgba(34, 211, 238, 0.07);
+    background: rgb(var(--b-acc) / 0.07);
   }
   .ag-table thead .is-us {
-    color: var(--b-cyan);
+    color: var(--b-accent);
   }
   .ag-table td {
     font-size: 1.05rem;
     font-weight: 700;
   }
   .ag-table .is-yes {
-    color: #34d399;
+    color: var(--b-ok);
   }
   .ag-table .is-no {
-    color: #f87171;
+    color: var(--b-err);
   }
   .ag-table .is-part {
     color: #fbbf24;
@@ -836,8 +802,8 @@ const faqItems = [
     justify-content: space-between;
     align-items: center;
     gap: 1.5rem;
-    border-color: rgba(34, 211, 238, 0.3);
-    background: linear-gradient(120deg, rgba(34, 211, 238, 0.08), rgba(255, 255, 255, 0.015));
+    border-color: rgb(var(--b-acc) / 0.3);
+    background: var(--b-ink-2);
   }
   .ag-cta .b-text {
     margin-top: 0.4rem;
