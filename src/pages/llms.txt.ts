@@ -42,7 +42,7 @@ ${Object.values(prices)
   .join('\n')}
 - Assistenza mensile con hosting, backup e aggiornamenti: ${care.map(c => `${c.name} da ${euro(c.from)}`).join(', ')}
 
-Il prezzo esatto è fisso, per fase, e viene comunicato per iscritto prima di iniziare. Dettagli: ${SITE}/prezzi/
+Per siti ed e-commerce, dopo la call gratuita di 30 minuti Bitora prepara una bozza gratuita e senza impegno della home page. Il prezzo esatto è fisso, per fase, e viene comunicato per iscritto prima di iniziare. Dettagli: ${SITE}/prezzi/
 
 ## Per settore
 

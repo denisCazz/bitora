@@ -3,7 +3,7 @@ import { prices, euro } from './pricing';
 export const homeFaq = [
   {
     question: 'Quanto costa un progetto con Bitora?',
-    answer: `Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}, IVA esclusa. Dopo una call gratuita di 30 minuti ricevi il prezzo esatto, fisso e diviso in fasi: decidi tu se e quando proseguire.`,
+    answer: `Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}, IVA esclusa. Dopo una call gratuita di 30 minuti ricevi il prezzo esatto, fisso e diviso in fasi, e per siti ed e-commerce anche una bozza gratuita della tua home: decidi tu se e quando proseguire.`,
   },
   {
     question: 'In quanto tempo è pronto?',

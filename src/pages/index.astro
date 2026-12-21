@@ -61,9 +61,9 @@ const steps = [
     d: 'Al telefono, in video o da te se sei in zona. Se non ti serviamo, te lo diciamo.',
   },
   {
-    t: 'Ricevi il prezzo',
+    t: 'Ricevi prezzo e bozza',
     time: 'Entro 48 ore dalla call',
-    d: 'Cosa facciamo, in che ordine e quanto costa. Prezzo fisso per ogni fase.',
+    d: 'Quanto costa, fase per fase, a prezzo fisso. Per siti ed e-commerce vedi anche una bozza gratuita della tua home. Poi decidi.',
   },
   {
     t: 'Lo vedi crescere',
@@ -90,11 +90,8 @@ const steps = [
       <div class="hero__side">
         <p>
           Li progettiamo a Carmagnola per negozi, locali e aziende di Torino, Cuneo e di tutto il
-          Piemonte. Siti da {euro(prices.sito.from)} + IVA, a{' '}
-          <a href="/prezzi/" class="hero__price">
-            prezzo fisso
-          </a>
-          . Ti segue una persona sola.
+          Piemonte. Siti da {euro(prices.sito.from)} + IVA, a prezzo fisso. Vedi gratis la bozza
+          della tua home, poi decidi.
         </p>
         <div class="b-cta-row">
           <a
@@ -256,11 +253,6 @@ const steps = [
 </Layout>
 
 <style>
-  .hero__price {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
   .hero {
     display: block;
     min-height: 0;

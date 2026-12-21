@@ -38,6 +38,10 @@ const ask = [
     a: 'Sì, in ogni sito vetrina. Spesso sono le voci che mancano nel preventivo più basso.',
   },
   {
+    q: 'Vedo qualcosa prima di firmare?',
+    a: 'Sì. Per siti ed e-commerce, dopo la chiamata ti prepariamo una bozza della tua home, gratis. Se non ti convince, non ci devi niente.',
+  },
+  {
     q: 'Dominio, codice e dati sono miei?',
     a: 'Sì. Se un giorno cambi fornitore ti consegniamo tutto.',
   },
@@ -49,16 +53,17 @@ const ask = [
     q: 'Posso vedere siti che avete già fatto?',
     a: 'Sì, sono online, con il nome del cliente.',
   },
-  {
-    q: 'E se non mi serve?',
-    a: 'Te lo diciamo. Se un programma già pronto ti basta, ti conviene quello.',
-  },
 ];
 
 const faq = [
   {
     question: 'Quanto costa un sito web per una piccola attività?',
     answer: `Con Bitora una landing page parte da ${euro(prices.landing.from)} e un sito vetrina fino a 8 pagine da ${euro(prices.sito.from)}, IVA esclusa. Sono compresi testi, SEO locale e scheda Google. Il prezzo esatto lo ricevi per iscritto dopo una call gratuita di 30 minuti.`,
+  },
+  {
+    question: 'La bozza gratuita mi impegna?',
+    answer:
+      'No. Dopo la call gratuita di 30 minuti prepariamo una bozza della tua home page, per siti ed e-commerce. La guardi con il prezzo davanti e decidi: se non ti convince, non ci devi niente.',
   },
   {
     question: 'Quanto costa un e-commerce?',
@@ -112,7 +117,7 @@ const schema = [
   <PageHero
     eyebrow="Prezzi"
     title='Quanto costa un sito, un <span style="white-space:nowrap">e-commerce</span> o un gestionale'
-    lede={`Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}. Il prezzo esatto lo sai prima di cominciare, ed è fisso.`}
+    lede={`Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}. Il prezzo esatto è fisso e lo sai prima di cominciare. Per siti ed e-commerce vedi gratis anche la bozza della tua home.`}
     crumbs={[{ name: 'Prezzi', href: '/prezzi/' }]}
     primary={{ label: 'Chiedi il tuo prezzo', href: '#preventivo', track: 'prezzi_hero' }}
     secondary={{ label: 'Guarda il listino', href: '#listino' }}
