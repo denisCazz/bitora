@@ -18,11 +18,6 @@ interface WorkMeta {
 }
 
 const meta: Record<string, WorkMeta> = {
-  'accessi-aziendali-franchina': {
-    mock: 'access',
-    og: '/og/accessi-aziendali-franchina.jpg',
-    kinds: ['app', 'software'],
-  },
   shopnfc: {
     shot: '/work/shopnfc.webp',
     og: '/og/shopnfc.jpg',
@@ -62,7 +57,6 @@ export function getWorkBySlugs(slugs: string[]): WorkItem[] {
 }
 
 export const showcaseShots = [
-  { src: '/work/franchina-varco.webp', name: 'Sbarre Franchina' },
   { src: '/work/shopnfc.webp', name: 'Shop NFC Bitora' },
   { src: '/work/ricambixstufe.webp', name: 'RicambiXStufe' },
   { src: '/work/garavella-7.webp', name: 'Garavella 7' },

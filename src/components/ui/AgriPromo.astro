@@ -1,0 +1,87 @@
+---
+/**
+ * Banner del gestionale agricolo: lo stesso blocco in home e nelle pagine
+ * vicine (gestionali, lavori, servizi) per portare traffico su /aziende-agricole/.
+ */
+export interface Props {
+  /** Etichetta per il tracciamento dei clic (data-track-location). */
+  track: string;
+  /** Sezione con sfondo alternato. */
+  alt?: boolean;
+}
+const { track, alt = false } = Astro.props;
+
+const points = [
+  'Quaderno di campagna e trattamenti dal telefono',
+  'Magazzino, lotti e tracciabilità collegati',
+  'Squadre, stagionali, mezzi e ordini',
+  'Funziona anche senza segnale, nessun canone per utente',
+];
+---
+
+<section class:list={['b-section b-section--line', { 'b-section--alt': alt }]}>
+  <div class="b-shell">
+    <div class="b-card agp" data-reveal>
+      <div class="agp__copy">
+        <p class="b-eyebrow">Nuovo · Gestionale agricolo</p>
+        <h2 class="b-h2 agp__title">
+          Hai un’azienda agricola? <span class="b-grad">Il gestionale fatto per i campi.</span>
+        </h2>
+        <p class="b-text">
+          Campi, trattamenti, magazzino, lotti, squadre e ordini in un unico strumento specializzato
+          per l’agricoltura, configurato sulla tua azienda.
+        </p>
+        <div class="b-cta-row agp__ctas">
+          <a
+            href="/aziende-agricole/"
+            class="b-btn b-btn--primary"
+            data-track="cta_click"
+            data-track-location={track}
+          >
+            Scopri il gestionale agricolo{' '}
+            <span class="b-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a
+            href="/contattaci/?topic=agricole#contact-form"
+            class="b-btn b-btn--ghost"
+            data-track="cta_click"
+            data-track-location={`${track}_call`}
+          >
+            Prenota la call gratuita
+          </a>
+        </div>
+      </div>
+      <ul class="b-checks agp__list">
+        {points.map(p => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agp {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    border-color: rgba(52, 211, 153, 0.35);
+    background:
+      radial-gradient(ellipse 60% 90% at 100% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  }
+  @media (min-width: 980px) {
+    .agp {
+      grid-template-columns: 1.3fr 1fr;
+      gap: 3rem;
+    }
+  }
+  .agp__title {
+    margin: 0.75rem 0 1rem;
+  }
+  .agp__ctas {
+    margin-top: 1.75rem;
+  }
+</style>

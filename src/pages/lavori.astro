@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import AccessMock from '../components/ui/AccessMock.astro';
+import AgriPromo from '../components/ui/AgriPromo.astro';
 import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 import { getWork, workKindLabels, type WorkKind } from '../data/work';
 
@@ -25,7 +26,7 @@ const listSchema = {
   })),
 };
 
-const franchinaHighlights = [
+const accessHighlights = [
   '1. Partiamo dalle sbarre e dai cancelli che l’azienda ha già (FAAC e altri marchi)',
   '2. Installiamo un modulo sicuro nella centralina senza cambiare motori o fotocellule',
   '3. Consegniamo l’App aziendale su iPhone e Android per aprire con un tocco',
@@ -52,20 +53,22 @@ const franchinaHighlights = [
     lede="Dall’app per comandare e automatizzare le sbarre aziendali senza abbonamenti agli e-commerce B2B, dai gestionali con AI ai siti per aziende e locali del territorio: ecco gli ultimi lavori realizzati."
     crumbs={[{ name: 'Lavori', href: '/lavori/' }]}
     primary={{
-      label: 'Caso Sbarre Franchina',
-      href: '/progetti/accessi-aziendali-franchina/',
-      track: 'lavori_hero_franchina',
+      label: 'App Sbarre & Varchi',
+      href: '/app-mobile/#sbarre-varchi',
+      track: 'lavori_hero_sbarre',
     }}
     secondary={{ label: 'E-commerce B2B', href: '/e-commerce-b2b/' }}
   />
 
-  <!-- FEATURED SPOTLIGHT: SBARRE FRANCHINA -->
+  <!-- FEATURED SPOTLIGHT: APP SBARRE & VARCHI -->
   <section class="b-section b-section--alt b-section--line wk-spot">
     <div class="b-shell">
       <div class="b-card wk-spot__card" data-reveal>
         <div class="wk-spot__copy">
           <div class="b-chips wk-spot__badges">
-            <span class="b-chip wk-spot__badge-main">Caso in primo piano · Sbarre Franchina</span>
+            <span class="b-chip wk-spot__badge-main">
+              Piattaforma in primo piano · App Sbarre &amp; Varchi
+            </span>
             <span class="b-chip">Zero token</span>
             <span class="b-chip">Zero abbonamenti</span>
           </div>
@@ -73,26 +76,24 @@ const franchinaHighlights = [
             La tua applicazione aziendale per comandare e automatizzare le sbarre.
           </h2>
           <p class="b-text wk-spot__desc">
-            Per <strong>Società Agricola Franchina</strong> (Carmagnola) abbiamo trasformato i
-            varchi carrabili FAAC in un sistema gestito interamente da smartphone e pannello
-            centrale. Abbiamo spiegato <strong>passo dopo passo</strong> cosa abbiamo fatto per far
-            capire a ogni azienda che può avere la propria app per aprire e automatizzare sbarre e
-            cancelli —{' '}
+            Trasformiamo i varchi carrabili che l’azienda ha già (FAAC e altri marchi) in un sistema
+            gestito interamente da smartphone e pannello centrale. Ogni azienda può avere la propria
+            app per aprire e automatizzare sbarre e cancelli —{' '}
             <strong>senza dover comprare token a consumo né pagare canoni mensili</strong>.
           </p>
           <ul class="b-checks wk-spot__checks">
-            {franchinaHighlights.map(h => (
+            {accessHighlights.map(h => (
               <li>{h}</li>
             ))}
           </ul>
           <div class="b-cta-row">
             <a
-              href="/progetti/accessi-aziendali-franchina/"
+              href="/app-mobile/#sbarre-varchi"
               class="b-btn b-btn--primary"
               data-track="cta_click"
-              data-track-location="lavori_spotlight_franchina"
+              data-track-location="lavori_spotlight_sbarre"
             >
-              Leggi passo passo cosa abbiamo fatto{' '}
+              Scopri come funziona{' '}
               <span class="b-arrow" aria-hidden="true">
                 →
               </span>
@@ -113,6 +114,8 @@ const franchinaHighlights = [
       </div>
     </div>
   </section>
+
+  <AgriPromo track="lavori_agri_promo" />
 
   <section class="b-section b-section--line wk">
     <div class="b-shell">

@@ -1,12 +1,12 @@
 ---
+// Mockup generico della piattaforma App Sbarre & Varchi: nessun dato di clienti reali.
 export interface Props {
+  /** Mantenuto per compatibilità con UiMock: il mockup non carica immagini. */
   eager?: boolean;
 }
-const { eager = false } = Astro.props;
-const loading = eager ? 'eager' : 'lazy';
 
 const gates = [
-  { name: 'Ingresso principale', site: 'Via Oselle', state: 'on', label: 'In linea' },
+  { name: 'Ingresso principale', site: 'Cancello su strada', state: 'on', label: 'In linea' },
   { name: 'Carraio nord', site: 'Piazzale mezzi', state: 'on', label: 'In linea' },
   { name: 'Magazzino', site: 'Area carico', state: 'off', label: 'Fuori fascia' },
 ];
@@ -20,32 +20,22 @@ const logs = [
 <div
   class="am"
   role="img"
-  aria-label="Centrale accessi e app di apertura varchi realizzate da Bitora per Società Agricola Franchina"
+  aria-label="Centrale accessi e app di apertura varchi realizzate da Bitora: App Sbarre &amp; Varchi"
 >
-  <img
-    class="am__bg"
-    src="/work/franchina-varco.webp"
-    alt=""
-    width="1200"
-    height="686"
-    loading={loading}
-    decoding="async"
-  />
+  <div class="am__bg" aria-hidden="true"></div>
   <div class="am__shade"></div>
 
   <div class="am__console">
     <div class="am__head">
-      <img
-        src="/work/franchina-logo.webp"
-        alt=""
-        width="256"
-        height="250"
-        loading={loading}
-        decoding="async"
-      />
+      <span class="am__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 21V9l9-6 9 6v12" />
+          <path d="M7 21v-6h10v6" />
+        </svg>
+      </span>
       <div>
         <b>Centrale accessi</b>
-        <small>Società Agricola Franchina</small>
+        <small>La tua azienda</small>
       </div>
       <span class="am__live">
         <i></i>Live
@@ -90,14 +80,9 @@ const logs = [
         <span class="am__role">Gestore</span>
       </div>
       <div class="am__card">
-        <img
-          src="/work/franchina-varco.webp"
-          alt=""
-          width="1200"
-          height="686"
-          loading={loading}
-          decoding="async"
-        />
+        <div class="am__card-art" aria-hidden="true">
+          <i></i>
+        </div>
         <div class="am__glass">
           <b>Ingresso principale</b>
           <small>Puoi aprirla adesso</small>
@@ -134,10 +119,10 @@ const logs = [
   .am__bg {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 70% 40%;
+    background:
+      radial-gradient(ellipse 60% 70% at 78% 30%, rgba(16, 185, 129, 0.22), transparent 65%),
+      radial-gradient(ellipse 55% 60% at 15% 85%, rgba(34, 211, 238, 0.14), transparent 60%),
+      linear-gradient(160deg, #0b1324 0%, #050816 70%);
   }
   .am__shade {
     position: absolute;
@@ -174,10 +159,20 @@ const logs = [
     align-items: center;
     gap: 1.4cqw;
   }
-  .am__head img {
+  .am__mark {
+    display: grid;
+    place-items: center;
     width: 5.2cqw;
-    height: auto;
+    height: 5.2cqw;
     flex: none;
+    border-radius: 1.2cqw;
+    color: var(--g2);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  .am__mark svg {
+    width: 60%;
+    height: 60%;
   }
   .am__head div {
     flex: 1;
@@ -352,13 +347,24 @@ const logs = [
     border-radius: 2.2cqw;
     overflow: hidden;
   }
-  .am__card img {
+  .am__card-art {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 75% 50%;
+    background:
+      linear-gradient(180deg, transparent 62%, rgba(15, 23, 42, 0.9) 62%),
+      linear-gradient(160deg, #1e3a5f 0%, #0f766e 100%);
+  }
+  .am__card-art i {
+    position: absolute;
+    left: 14%;
+    bottom: 38%;
+    width: 66%;
+    height: 1.4cqw;
+    border-radius: 0.7cqw;
+    background: repeating-linear-gradient(90deg, #f8fafc 0 3cqw, #ef4444 3cqw 6cqw);
+    transform-origin: left center;
+    transform: rotate(-14deg);
+    box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35);
   }
   .am__glass {
     position: absolute;

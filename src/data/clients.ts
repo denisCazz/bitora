@@ -10,12 +10,6 @@ export interface ClientLogo {
 
 export const clientLogos: ClientLogo[] = [
   {
-    name: 'Società Agricola Franchina',
-    logo: '/work/franchina-logo.webp',
-    tier: 'premium',
-    location: 'Carmagnola',
-  },
-  {
     name: 'Garavella 7',
     logo: '/logo_garavella.png',
     tier: 'premium',
