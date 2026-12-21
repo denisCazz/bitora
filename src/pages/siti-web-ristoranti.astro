@@ -1,0 +1,105 @@
+---
+export const prerender = true;
+import SectorPage from '../components/ui/SectorPage.astro';
+import { from, prices, euro } from '../data/pricing';
+---
+
+<SectorPage
+  path="/siti-web-ristoranti/"
+  name="Siti web per ristoranti e bar"
+  seo={{
+    title: 'Siti web per ristoranti, pizzerie e bar | Bitora',
+    description:
+      'Siti per ristoranti, pizzerie e bar con menu digitale, prenotazioni e recensioni. Guarda quattro locali veri tra Carmagnola e il Roero. Prezzi chiari.',
+  }}
+  hero={{
+    title: 'Il sito del tuo locale, con il menu sempre giusto',
+    lede: 'Chi ha fame cerca dal telefono e decide in fretta: menu, orari, strada e un tasto per chiamare o prenotare. Lo abbiamo fatto per quattro locali della zona, eccoli.',
+  }}
+  casesTitle="Quattro locali che lo usano già"
+  cases={[
+    {
+      slug: 'garavella-7',
+      need: 'Un bar in piazza che voleva mostrare online quello che c’è davvero al banco, senza toccare il sito a mano.',
+      done: [
+        'Menu e promozioni si aggiornano dal gestionale del locale',
+        'Se un ingrediente finisce, i piatti che lo usano spariscono dal menu',
+        'Sito in italiano e inglese, con WhatsApp, telefono e mappa',
+      ],
+    },
+    {
+      slug: 'dalina',
+      need: 'Un ristorante pizzeria che voleva farsi trovare nel Roero e far prenotare un tavolo senza giri.',
+      done: [
+        'Carta di pizza e cucina online, con prezzi e descrizioni',
+        'Prenotazione diretta per telefono o WhatsApp',
+        'Pagine pensate per chi cerca a Sommariva del Bosco e dintorni',
+      ],
+    },
+    {
+      slug: 'speedy-pizza',
+      need: 'Una pizzeria con asporto e consegna che voleva un menu chiaro e un modo rapido per chiedere recensioni.',
+      done: [
+        'Menu completo da consultare prima di ordinare',
+        'Tessere NFC: un tocco col telefono e si apre la pagina delle recensioni',
+      ],
+    },
+    {
+      slug: 'bar-chantilly',
+      need: 'Un bar tabacchi aperto dal 1988, senza un sito che mettesse insieme menu e servizi.',
+      done: [
+        'Menu digitale di colazioni, aperitivi e snack',
+        'Tutti i servizi in un posto solo, dal Sisal al ritiro pacchi',
+        'Tessere NFC per le recensioni sui tavoli',
+      ],
+    },
+  ]}
+  voice={{ company: 'Speedy Pizza', startsWith: 'Sito consegnato' }}
+  needsTitle="Cosa serve a un locale, e da quanto parte"
+  needs={[
+    {
+      t: 'Una pagina sola',
+      d: 'Orari, menu, mappa e tasto per chiamare. Per chi apre adesso o vuole partire leggero.',
+      price: from('landing'),
+      href: '/siti-web-professionali/',
+    },
+    {
+      t: 'Il sito completo',
+      d: 'Menu digitale, foto, storia del locale, scheda Google sistemata e SEO per la tua zona.',
+      price: from('sito'),
+      href: '/siti-web-professionali/',
+    },
+    {
+      t: 'Menu, magazzino e turni insieme',
+      d: 'Il gestionale come quello di Garavella 7: il menu online segue quello che hai in cucina.',
+      price: from('gestionale'),
+      href: '/progetti/garavella-7-gestionale/',
+    },
+  ]}
+  faq={[
+    {
+      question: 'Quanto costa un sito per un ristorante?',
+      answer: `Una pagina con menu, orari e contatti parte da ${euro(prices.landing.from)}. Un sito completo con menu digitale, SEO locale e scheda Google parte da ${euro(prices.sito.from)}, IVA esclusa. Il prezzo esatto lo ricevi per iscritto prima di cominciare.`,
+    },
+    {
+      question: 'Posso cambiare il menu da solo?',
+      answer:
+        'Sì. Prepariamo uno strumento semplice per piatti, prezzi e orari e ti mostriamo come usarlo. Se preferisci, ce lo mandi e lo aggiorniamo noi.',
+    },
+    {
+      question: 'Mi basta la pagina Facebook o la scheda Google?',
+      answer:
+        'La scheda Google è la prima cosa da sistemare, e per qualche locale può bastare all’inizio. Il sito serve quando vuoi un menu leggibile, prenotazioni dirette e pagine che si trovano anche per le ricerche in zona.',
+    },
+    {
+      question: 'I clienti possono prenotare o ordinare dal sito?',
+      answer:
+        'Sì. Si parte da telefono e WhatsApp con un tocco. Se ti serve un vero modulo di prenotazione o di ordine lo aggiungiamo, e te lo quotiamo a parte.',
+    },
+    {
+      question: 'Come funzionano le tessere NFC per le recensioni?',
+      answer:
+        'Il cliente appoggia il telefono alla tessera e si apre la pagina dove lasciare la recensione, senza app. Le trovi già programmate sullo Shop NFC Bitora.',
+    },
+  ]}
+/>

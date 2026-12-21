@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import { prices, euro, from } from '../data/pricing';
 ---
 
 <ServiceLanding
@@ -99,6 +100,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
     items: [
       {
         t: 'Landing page',
+        price: from('landing'),
         time: '1–2 settimane',
         d: 'Una pagina potente per una campagna, un servizio o un’attività che parte ora.',
         bullets: [
@@ -109,6 +111,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
       },
       {
         t: 'Sito vetrina',
+        price: from('sito'),
         time: '2–4 settimane',
         d: 'Il sito completo per attività e professionisti che vogliono farsi trovare e contattare.',
         bullets: [
@@ -120,6 +123,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
       },
       {
         t: 'Sito evoluto',
+        price: from('sitoEvoluto'),
         time: '4–8 settimane',
         d: 'Per aziende con più servizi, lingue o integrazioni con gestionali e prenotazioni.',
         bullets: [
@@ -144,8 +148,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
   faq={[
     {
       question: 'Quanto costa un sito professionale?',
-      answer:
-        'Dipende da pagine, contenuti e integrazioni. Dopo una call gratuita ricevi un preventivo a prezzo fisso, diviso per fasi. Nessun costo nascosto.',
+      answer: `Una landing page parte da ${euro(prices.landing.from)}, un sito vetrina fino a 8 pagine da ${euro(prices.sito.from)}, un sito evoluto da ${euro(prices.sitoEvoluto.from)}, IVA esclusa. Dopo una call gratuita ricevi il prezzo esatto, fisso e diviso per fasi.`,
     },
     {
       question: 'Quanto tempo serve?',

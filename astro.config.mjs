@@ -62,7 +62,7 @@ export default defineConfig({
         const priority =
           path === '/'
             ? 1
-            : /^\/(siti-web-professionali|e-commerce|e-commerce-b2b|sistemi-aziendali|app-mobile|intelligenza-artificiale|nfc-ecosystem|servizi|contattaci|aziende-agricole)\/$/.test(
+            : /^\/(siti-web-professionali|e-commerce|e-commerce-b2b|sistemi-aziendali|app-mobile|intelligenza-artificiale|nfc-ecosystem|servizi|contattaci|aziende-agricole|prezzi|siti-web-ristoranti|software-installatori)\/$/.test(
                   path
                 )
               ? 0.9
@@ -97,10 +97,9 @@ export default defineConfig({
     '/siti-web-torino/': '/siti-web-professionali/',
     '/carmagnola/': '/siti-web-professionali/',
     '/grafica-digitale-social-media/': '/servizi/',
-    '/prezzi/': '/servizi/',
     '/progetto-fuoco/': '/chi-siamo/',
     '/settori/': '/contattaci/',
-    '/settori/ristoranti/': '/nfc-ecosystem/',
+    '/settori/ristoranti/': '/siti-web-ristoranti/',
     '/settori/turismo/': '/contattaci/',
     '/settori/professionisti/': '/contattaci/',
     '/tessere-nfc-torino/': '/nfc-ecosystem/',

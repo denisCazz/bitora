@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import { euro, prices } from '../data/pricing';
 import Layout from '../layouts/Layout.astro';
 import Corso from '../components/home/Corso.astro';
 import FaqList from '../components/ui/FaqList.astro';
@@ -89,7 +90,11 @@ const steps = [
       <div class="hero__side">
         <p>
           Li progettiamo a Carmagnola per negozi, locali e aziende di Torino, Cuneo e di tutto il
-          Piemonte. Ti segue una persona sola, dal preventivo in poi.
+          Piemonte. Siti da {euro(prices.sito.from)} + IVA, a{' '}
+          <a href="/prezzi/" class="hero__price">
+            prezzo fisso
+          </a>
+          . Ti segue una persona sola.
         </p>
         <div class="b-cta-row">
           <a
@@ -251,6 +256,11 @@ const steps = [
 </Layout>
 
 <style>
+  .hero__price {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .hero {
     display: block;
     min-height: 0;

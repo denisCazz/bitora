@@ -2,6 +2,7 @@
 // Interattiva: legge i parametri del progetto condiviso (?s=&n=&c=&m=) lato browser.
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
+import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 import AiStudio from '../components/studio/AiStudio.astro';
 
 const how = [
@@ -18,7 +19,7 @@ const how = [
   {
     n: '03',
     t: 'Ti risponde una persona',
-    d: 'Mandi il progetto a Denis e ricevi il preventivo entro 24 ore. Gratis e senza impegno.',
+    d: 'Mandi il progetto a Denis e ricevi il preventivo entro 24 ore lavorative. Gratis e senza impegno.',
   },
 ];
 ---
@@ -27,6 +28,12 @@ const how = [
   title="Sito, e-commerce o gestionale: scopri cosa ti serve | Bitora"
   description="Dicci che attività hai: in un minuto ti diciamo se ti servono sito, e-commerce, gestionale o app. Gratis, senza registrazione. Bitora, Carmagnola (TO)."
 >
+  <BreadcrumbListSchema
+    crumbs={[
+      { name: 'Home', item: 'https://bitora.it/' },
+      { name: 'Scopri cosa ti serve', item: 'https://bitora.it/progetta/' },
+    ]}
+  />
   <section class="pg">
     <div class="pg__bg" aria-hidden="true"></div>
     <div class="b-shell pg__inner">

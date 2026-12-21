@@ -30,7 +30,10 @@ export interface Props {
   ctaLabel?: string;
   signals: { title: string; items: Item[] };
   deliverables: { title: string; lede?: string; items: Item[] };
-  formats?: { title: string; items: { t: string; time: string; d: string; bullets: string[] }[] };
+  formats?: {
+    title: string;
+    items: { t: string; time: string; price?: string; d: string; bullets: string[] }[];
+  };
   /**
    * Caso o piattaforma in evidenza: con `slug` mostra la card del progetto e il link
    * al caso; senza, mostra il mockup della piattaforma e il link `href` (se presente).
@@ -86,7 +89,13 @@ const {
 } = Astro.props;
 
 const current = pillars.find(p => p.id === pillar)!;
-const others = pillars.filter(p => p.id !== pillar);
+const SECTOR_PAGES: Record<string, { title: string; kicker: string; href: string }[]> = {
+  siti: [
+    { title: 'Ristoranti e bar', kicker: 'Quattro locali veri', href: '/siti-web-ristoranti/' },
+  ],
+  software: [{ title: 'Installatori', kicker: 'Il caso Mistral', href: '/software-installatori/' }],
+};
+const others = [...(SECTOR_PAGES[pillar] ?? []), ...pillars.filter(p => p.id !== pillar)];
 const work = getWorkBySlugs(projects);
 const featureWork = feature?.slug ? getWorkBySlugs([feature.slug])[0] : undefined;
 const featureHref = featureWork ? `/progetti/${featureWork.slug}/` : feature?.href;
@@ -208,8 +217,8 @@ const pageUrl = `https://bitora.it${current.href}`;
         <div class:list={['sl-grid', formats.items.length === 2 ? 'sl-grid--2' : 'sl-grid--3']}>
           {formats.items.map((f, i) => (
             <article class:list={['b-card', 'sl-format', { 'is-pop': i === 1 }]}>
-              {i === 1 && <span class="sl-pop">Il più richiesto</span>}
               <h3 class="b-h3">{f.t}</h3>
+              {f.price && <p class="sl-price">{f.price}</p>}
               <p class="b-mono sl-time">{f.time}</p>
               <p class="b-text">{f.d}</p>
               <ul class="b-checks sl-format-list">
@@ -229,8 +238,10 @@ const pageUrl = `https://bitora.it${current.href}`;
           ))}
         </div>
         <p class="b-small sl-format-note">
-          Ogni progetto è quotato su misura dopo la call gratuita: prezzo fisso per fase, nessun
-          costo nascosto.
+          Prezzi di partenza, IVA esclusa. Quello esatto è fisso e lo ricevi dopo la call gratuita.{' '}
+          <a href="/prezzi/" class="b-link">
+            Tutti i prezzi
+          </a>
         </p>
       </div>
     </section>
@@ -351,16 +362,11 @@ const pageUrl = `https://bitora.it${current.href}`;
   .sl-format.is-pop {
     border: 2px solid var(--b-fg);
   }
-  .sl-pop {
-    position: absolute;
-    top: -0.7rem;
-    right: 1.5rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: #10291c;
-    background: var(--b-ink-2);
-    border-radius: 5px;
-    padding: 0.3rem 0.7rem;
+  .sl-price {
+    margin: 0.6rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--b-fg);
   }
   .sl-time {
     margin: 0.5rem 0 1rem;
@@ -427,7 +433,7 @@ const pageUrl = `https://bitora.it${current.href}`;
   }
   @media (min-width: 900px) {
     .sl-others {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
     }
   }
   .sl-other {

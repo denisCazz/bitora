@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import { prices, euro } from '../data/pricing';
 import Layout from '../layouts/Layout.astro';
 import StudioSection from '../components/studio/StudioSection.astro';
 import PageHero from '../components/ui/PageHero.astro';
@@ -80,8 +81,7 @@ const faqItems = [
   },
   {
     question: 'Quanto costa realizzare un e-commerce B2B?',
-    answer:
-      'Ogni progetto viene quotato a prezzo fisso dopo una call e un’analisi gratuita del tuo catalogo. Lavoriamo per fasi: puoi partire con il portale B2B essenziale in 4–6 settimane e aggiungere integrazioni avanzate quando il canale sta già lavorando.',
+    answer: `Un portale B2B parte da ${euro(prices.b2b.from)}, IVA esclusa. Il prezzo esatto è fisso e lo ricevi dopo una call e un’analisi gratuita del tuo catalogo. Lavoriamo per fasi: puoi partire con il portale B2B essenziale in 4–6 settimane e aggiungere integrazioni avanzate quando il canale sta già lavorando.`,
   },
   {
     question: 'Ci sono commissioni sulle vendite o canoni per numero di clienti B2B?',

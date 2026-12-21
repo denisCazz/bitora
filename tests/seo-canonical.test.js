@@ -15,6 +15,9 @@ const samplePages = [
   '/e-commerce/',
   '/e-commerce-b2b/',
   '/lavori/',
+  '/prezzi/',
+  '/siti-web-ristoranti/',
+  '/software-installatori/',
 ];
 
 test.describe('Canonical apex and robots', () => {
@@ -83,6 +86,7 @@ const priorityLegacyRedirects = [
   ['/e-commerce-piemonte/', '/e-commerce/'],
   ['/siti-web-torino/', '/siti-web-professionali/'],
   ['/tessere-nfc-torino/', '/nfc-ecosystem/'],
+  ['/settori/ristoranti/', '/siti-web-ristoranti/'],
 ];
 
 test.describe('Priority legacy redirects', () => {

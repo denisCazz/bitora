@@ -1,0 +1,223 @@
+---
+/**
+ * Pagina di settore: si regge su clienti veri di quel mestiere. Senza almeno un
+ * paio di casi reali da mostrare, la pagina non va creata.
+ */
+import Layout from '../../layouts/Layout.astro';
+import PageHero from './PageHero.astro';
+import FaqList from './FaqList.astro';
+import UiMock from './UiMock.astro';
+import ServiceSchema from '../schema/Service.astro';
+import BreadcrumbListSchema from '../schema/BreadcrumbList.astro';
+import { getWorkBySlugs } from '../../data/work';
+import { testimonials } from '../../data/testimonials';
+
+export interface Props {
+  path: string;
+  name: string;
+  seo: { title: string; description: string };
+  hero: { title: string; lede: string };
+  casesTitle: string;
+  cases: { slug: string; need: string; done: string[] }[];
+  /** Inizio della frase del cliente da citare, preso da data/testimonials. Senza, basta quella accanto al modulo. */
+  voice?: { company: string; startsWith: string };
+  needsTitle: string;
+  needs: { t: string; d: string; price: string; href: string }[];
+  faq: { question: string; answer: string }[];
+}
+const { path, name, seo, hero, casesTitle, cases, voice, needsTitle, needs, faq } = Astro.props;
+const url = `https://bitora.it${path}`;
+const work = getWorkBySlugs(cases.map(c => c.slug));
+const quote =
+  voice &&
+  testimonials.find(t => t.company === voice.company && t.quote.startsWith(voice.startsWith));
+---
+
+<Layout title={seo.title} description={seo.description} image={work[0].og}>
+  <ServiceSchema
+    name={name}
+    description={seo.description}
+    serviceType={name}
+    url={url}
+    offerings={needs.map(n => n.t)}
+  />
+  <BreadcrumbListSchema
+    crumbs={[
+      { name: 'Home', item: 'https://bitora.it/' },
+      { name, item: url },
+    ]}
+  />
+  <PageHero
+    eyebrow={name}
+    title={hero.title}
+    lede={hero.lede}
+    crumbs={[{ name, href: path }]}
+    primary={{ label: 'Chiedi il tuo prezzo', href: '#preventivo', track: 'settore_hero' }}
+    secondary={{ label: 'Guarda i lavori', href: '#lavori' }}
+  />
+
+  <section class="b-section" id="lavori">
+    <div class="b-shell">
+      <h2 class="b-h2 sp__title">{casesTitle}</h2>
+      <div class="sp__cases">
+        {cases.map(c => {
+          const w = work.find(x => x.slug === c.slug)!;
+          return (
+            <article>
+              <a href={`/progetti/${w.slug}/`} class="sp__shot" tabindex="-1" aria-hidden="true">
+                {w.shot ? (
+                  <img src={w.shot} alt="" width="1200" height="750" loading="lazy" />
+                ) : (
+                  <UiMock variant={w.mock ?? 'dashboard'} />
+                )}
+              </a>
+              <div>
+                <h3 class="b-h3">{w.title}</h3>
+                <p class="sp__place">{w.location}</p>
+                <p>{c.need}</p>
+                <ul class="b-checks">
+                  {c.done.map(d => (
+                    <li>{d}</li>
+                  ))}
+                </ul>
+                <a href={`/progetti/${w.slug}/`} class="b-link">
+                  Leggi il lavoro per {w.client ?? w.title}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {quote && (
+    <section class="b-section b-dark sp__voice">
+      <figure class="b-shell">
+        <blockquote>{quote.quote}</blockquote>
+        <figcaption>
+          <strong>{quote.author}</strong>, {quote.company}
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <section class="b-section">
+    <div class="b-shell">
+      <div class="b-head">
+        <h2 class="b-h2">{needsTitle}</h2>
+        <p class="b-text">Prezzi di partenza, IVA esclusa. Quello esatto lo ricevi per iscritto.</p>
+      </div>
+      <ul class="sp__needs">
+        {needs.map(n => (
+          <li>
+            <div>
+              <h3 class="b-h3">
+                <a href={n.href}>{n.t}</a>
+              </h3>
+              <p>{n.d}</p>
+            </div>
+            <strong>{n.price}</strong>
+          </li>
+        ))}
+      </ul>
+      <a href="/prezzi/" class="b-link">
+        Tutti i prezzi e cosa comprendono
+      </a>
+    </div>
+  </section>
+
+  <FaqList items={faq} />
+</Layout>
+
+<style>
+  .b-head .b-text {
+    margin-top: 1rem;
+  }
+  .sp__title {
+    max-width: 22ch;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+  .sp__cases {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .sp__cases article {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .sp__cases article {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4rem;
+    }
+  }
+  .sp__shot {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--b-line);
+    border-radius: 10px;
+  }
+  .sp__shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sp__place {
+    margin: 0.3rem 0 1rem;
+    color: var(--b-fg-2);
+  }
+  .sp__cases .b-checks {
+    margin: 1.25rem 0 1.5rem;
+  }
+
+  .sp__voice {
+    background: #0f3d28;
+  }
+  .sp__voice figure {
+    margin-block: 0;
+  }
+  .sp__voice blockquote {
+    max-width: 30ch;
+    margin: 0 0 1.25rem;
+    font-family: var(--f-display);
+    font-size: clamp(1.6rem, 3.4vw, 2.7rem);
+    font-weight: 700;
+    font-stretch: 86%;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .sp__needs {
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--b-fg);
+  }
+  .sp__needs li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--b-line);
+  }
+  .sp__needs li > div {
+    flex: 1 1 20rem;
+  }
+  .sp__needs h3 a {
+    color: var(--b-fg);
+  }
+  .sp__needs p {
+    max-width: 38rem;
+    margin: 0.35rem 0 0;
+    color: var(--b-fg-2);
+  }
+  .sp__needs strong {
+    font-size: 1.3rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+</style>
