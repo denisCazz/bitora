@@ -9,9 +9,13 @@ import FaqList from '../components/ui/FaqList.astro';
 import ServiceSchema from '../components/schema/Service.astro';
 import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 import { getWorkBySlugs } from '../data/work';
+import { whatsappLink } from '../data/services';
 
 const PAGE_URL = 'https://bitora.it/aziende-agricole/';
 const CALL_HREF = '/contattaci/?topic=agricole#contact-form';
+const WA_HREF = whatsappLink(
+  'Ciao Bitora, ho un’azienda agricola e vorrei vedere il vostro gestionale agricolo.'
+);
 
 const projects = getWorkBySlugs([
   'garavella-7-gestionale',
@@ -19,18 +23,25 @@ const projects = getWorkBySlugs([
   'agriturismo-la-natura',
 ]);
 
+const kpis = [
+  { v: '0 €', l: 'Canoni per utente: aggiungi stagionali senza costi in più' },
+  { v: 'Offline', l: 'Registri in campo anche senza segnale' },
+  { v: '30 min', l: 'Call gratuita per capire cosa ti serve' },
+  { v: '100%', l: 'Dati della tua azienda, esportabili quando vuoi' },
+];
+
 const pains = [
   {
-    t: 'Registri e trattamenti su carta',
-    d: 'Lavorazioni, trattamenti e raccolti scritti sul quaderno o in file Excel diversi: quando arriva un controllo o un cliente chiede un dato, ritrovarlo è una caccia al tesoro.',
+    t: 'Quaderno di campagna su carta',
+    d: 'Lavorazioni e trattamenti scritti a mano o in Excel diversi: quando arriva un controllo o un cliente chiede un dato, ritrovarlo è una caccia al tesoro.',
   },
   {
     t: 'Magazzino che non torna mai',
     d: 'Fitofarmaci, concimi e sementi entrano ed escono senza che nessuno aggiorni le giacenze. Ti accorgi che manca qualcosa quando serve in campo.',
   },
   {
-    t: 'Squadre e stagionali da coordinare a voce',
-    d: 'Chi va dove, cosa deve fare, quante ore ha lavorato: tutto passa da telefonate, messaggi e foglietti da ricopiare a fine mese.',
+    t: 'Squadre e stagionali coordinati a voce',
+    d: 'Chi va dove, cosa deve fare, quante ore ha lavorato: telefonate, messaggi e foglietti da ricopiare a fine mese.',
   },
   {
     t: 'Lotti e tracciabilità ricostruiti a mano',
@@ -38,11 +49,11 @@ const pains = [
   },
   {
     t: 'Ordini dei clienti sparsi ovunque',
-    d: 'Ristoranti, negozi e grossisti ordinano tra WhatsApp, email e telefono. Ricopiare tutto porta via tempo e crea errori su quantità e consegne.',
+    d: 'Ristoranti, negozi e grossisti ordinano tra WhatsApp, email e telefono. Ricopiare tutto porta via tempo e crea errori.',
   },
   {
     t: 'Software generici pensati per altri',
-    d: 'Programmi da ufficio con canoni per utente, funzioni che non usi e quelle che ti servono davvero che mancano, spesso inutilizzabili in mezzo ai campi.',
+    d: 'Programmi da ufficio con canoni per utente, funzioni che non usi e quelle che ti servono che mancano, spesso inutilizzabili in mezzo ai campi.',
   },
 ];
 
@@ -54,8 +65,8 @@ const modules = [
   },
   {
     n: '02',
-    t: 'Lavorazioni e trattamenti',
-    d: 'Registri lavorazioni e trattamenti dal telefono, direttamente in campo: prodotto, dose, appezzamento, operatore e mezzo. Lo storico è sempre pronto da consultare ed esportare.',
+    t: 'Quaderno di campagna digitale',
+    d: 'Lavorazioni e trattamenti registrati dal telefono, in campo: prodotto, dose, appezzamento, operatore e mezzo. Lo storico è sempre pronto da consultare ed esportare.',
   },
   {
     n: '03',
@@ -89,30 +100,57 @@ const modules = [
   },
 ];
 
-const reasons = [
+const compareCols = ['Quaderno ed Excel', 'Gestionale generico', 'Gestionale agricolo Bitora'];
+const compareRows: { t: string; v: ('yes' | 'no' | 'part')[] }[] = [
+  { t: 'Trattamenti e lavorazioni registrati dal telefono in campo', v: ['no', 'part', 'yes'] },
+  { t: 'Giacenze aggiornate da sole a ogni lavorazione', v: ['no', 'part', 'yes'] },
+  { t: 'Lotti collegati a campi e trattamenti', v: ['no', 'no', 'yes'] },
+  { t: 'Funziona anche senza segnale', v: ['yes', 'no', 'yes'] },
+  { t: 'Utenti aggiunti senza canone per persona', v: ['yes', 'no', 'yes'] },
+  { t: 'Configurato su colture, nomi e modo di lavorare', v: ['part', 'no', 'yes'] },
+  { t: 'Avvio e formazione in azienda', v: ['no', 'part', 'yes'] },
+];
+const compareLabel = { yes: 'Sì', no: 'No', part: 'In parte' };
+
+const sectors = [
   {
-    t: 'Specializzato sull’agricoltura',
-    d: 'Parla la lingua dell’azienda agricola: campi, colture, trattamenti, lotti e stagioni, non fatture e magazzino da negozio.',
+    t: 'Viticoltura e cantine',
+    d: 'Vigneti, trattamenti, vendemmia, conferimenti e lotti di vino collegati alle uve.',
   },
   {
-    t: 'Configurato sulla tua azienda',
-    d: 'Partiamo dai moduli che ti servono e li adattiamo alle tue colture, ai tuoi nomi e al tuo modo di lavorare.',
+    t: 'Frutta e orticoltura',
+    d: 'Raccolte scalari, squadre di stagionali, lotti per cliente e consegne alla GDO o ai mercati.',
   },
   {
-    t: 'Funziona in campo',
-    d: 'App per telefono e tablet che lavora anche senza segnale e sincronizza i dati appena torna la connessione.',
+    t: 'Seminativi e cereali',
+    d: 'Appezzamenti, rotazioni, concimazioni, mezzi e rese per campo, stagione dopo stagione.',
   },
   {
-    t: 'Nessun canone per utente',
-    d: 'Aggiungi stagionali e collaboratori senza pagare una licenza in più per ognuno.',
+    t: 'Vendita diretta e agriturismo',
+    d: 'Spaccio, ordini dei clienti, cassette e prenotazioni collegati a ciò che produci.',
+  },
+];
+
+const criteria = [
+  {
+    t: 'Deve funzionare dove lavori',
+    d: 'Se si usa solo in ufficio, i dati arrivano in ritardo o non arrivano. Cerca un’app per telefono che registri anche senza segnale.',
   },
   {
-    t: 'Dati tuoi',
-    d: 'I dati dell’azienda restano tuoi e li puoi esportare quando vuoi.',
+    t: 'Deve parlare la lingua dell’azienda agricola',
+    d: 'Campi, colture, trattamenti, lotti e stagioni. Un gestionale nato per negozi o officine ti costringe a forzare tutto.',
   },
   {
-    t: 'Assistenza vicina',
-    d: 'Siamo a Carmagnola (TO): veniamo in azienda per l’avvio e la formazione di chi lo userà.',
+    t: 'Deve collegare i dati tra loro',
+    d: 'Un trattamento scarica il magazzino, una raccolta crea un lotto, un ordine scala le giacenze: niente da ricopiare due volte.',
+  },
+  {
+    t: 'Deve costare in modo prevedibile',
+    d: 'Con stagionali e collaboratori che cambiano ogni anno, i canoni per utente crescono in fretta. Meglio un costo che non dipende da quante persone lo usano.',
+  },
+  {
+    t: 'I dati devono restare tuoi',
+    d: 'Verifica di poter esportare tutto quando vuoi, senza restare legato a un fornitore.',
   },
 ];
 
@@ -172,17 +210,27 @@ const steps = [
 
 const faqItems = [
   {
-    question: 'Cos’è il gestionale agricolo di Bitora?',
+    question: 'Cos’è un gestionale agricolo?',
     answer:
-      'È un gestionale specializzato per aziende agricole: appezzamenti, lavorazioni e trattamenti, magazzino, raccolti e lotti, personale, mezzi e ordini dei clienti in un unico strumento, usabile da PC, tablet e telefono anche in campo. Lo configuriamo sulla tua azienda partendo dai moduli che ti servono.',
+      'È un software che raccoglie in un unico posto i dati di un’azienda agricola: appezzamenti e colture, lavorazioni e trattamenti, magazzino di fitofarmaci, concimi e sementi, raccolti e lotti, personale, mezzi e ordini dei clienti. Il gestionale agricolo di Bitora si usa da PC, tablet e telefono, anche in campo senza segnale, e lo configuriamo sulla tua azienda.',
+  },
+  {
+    question: 'Il gestionale tiene il quaderno di campagna?',
+    answer:
+      'Sì: lavorazioni e trattamenti si registrano dal telefono con prodotto, dose, appezzamento, operatore e mezzo, e lo storico si consulta ed esporta quando serve. In fase di avvio verifichiamo con te, o con il tuo consulente, i campi e il formato che ti servono.',
+  },
+  {
+    question: 'Che differenza c’è con un gestionale generico?',
+    answer:
+      'Un gestionale generico ragiona per articoli, fatture e clienti. Un gestionale agricolo ragiona per campi, colture, trattamenti, lotti e stagioni, e collega tra loro questi dati: un trattamento scarica il magazzino, una raccolta crea un lotto tracciabile.',
   },
   {
     question: 'È adatto anche a un’azienda agricola piccola?',
     answer:
-      'Sì. Si può partire da pochi moduli, per esempio lavorazioni, trattamenti e magazzino, e aggiungere gli altri solo quando servono. Nella call gratuita capiamo insieme da dove conviene iniziare.',
+      'Sì. Si può partire da pochi moduli, per esempio quaderno di campagna e magazzino, e aggiungere gli altri solo quando servono. Nella call gratuita capiamo insieme da dove conviene iniziare.',
   },
   {
-    question: 'Quanto costa?',
+    question: 'Quanto costa il gestionale agricolo?',
     answer:
       'Dipende dai moduli e da quante personalizzazioni servono. Dopo la call gratuita di 30 minuti ricevi entro 48 ore una proposta scritta, divisa in fasi, con tempi e costi chiari. Non ci sono canoni per utente: puoi aggiungere stagionali e collaboratori senza costi in più.',
   },
@@ -197,25 +245,25 @@ const faqItems = [
       'Sì: in fase di avvio importiamo appezzamenti, prodotti, clienti e anagrafiche dai tuoi file, così non devi ricominciare da zero.',
   },
   {
-    question: 'Si collega a sbarre e cancelli, e-commerce e sito?',
+    question: 'Lavorate solo in Piemonte?',
     answer:
-      'Sì. Il gestionale può lavorare insieme all’App Sbarre & Varchi per gli accessi, a un e-commerce B2B per gli ordini dei clienti e al sito aziendale, così i dati restano in un unico posto.',
+      'Siamo a Carmagnola (TO) e seguiamo soprattutto aziende agricole tra Torino e Cuneo, dove veniamo di persona per l’avvio e la formazione. Lavoriamo anche con aziende di tutta Italia da remoto.',
   },
 ];
 ---
 
 <Layout
-  title="Gestionale agricolo su misura per aziende agricole | Bitora"
-  description="Gestionale agritech per aziende agricole: campi, trattamenti, magazzino, lotti e tracciabilità, personale e ordini, anche offline in campo. Call gratuita di 30 minuti."
+  title="Gestionale agricolo per aziende agricole | Bitora"
+  description="Gestionale agricolo specializzato: quaderno di campagna digitale, trattamenti, magazzino, lotti e tracciabilità, squadre e ordini. Funziona offline. Call gratuita."
 >
   <ServiceSchema
-    name="Gestionale agricolo specializzato per aziende agricole"
-    description="Gestionale agritech configurato sull’azienda agricola: appezzamenti e colture, lavorazioni e trattamenti, magazzino, raccolti, lotti e tracciabilità, personale, mezzi e ordini dei clienti, con app utilizzabile anche offline in campo."
-    serviceType={['Gestionale agricolo', 'Software agritech per aziende agricole']}
+    name="Gestionale agricolo per aziende agricole"
+    description="Gestionale agricolo specializzato e configurato sull’azienda: appezzamenti e colture, quaderno di campagna digitale con lavorazioni e trattamenti, magazzino, raccolti, lotti e tracciabilità, personale e stagionali, mezzi e ordini dei clienti, con app utilizzabile anche offline in campo."
+    serviceType={['Gestionale agricolo', 'Software per aziende agricole', 'Agritech']}
     url={PAGE_URL}
     offerings={[
       'Gestione appezzamenti e colture',
-      'Registro lavorazioni e trattamenti da smartphone',
+      'Quaderno di campagna digitale: lavorazioni e trattamenti da smartphone',
       'Magazzino fitofarmaci, concimi e sementi',
       'Raccolti, lotti e tracciabilità',
       'Personale, stagionali e ore lavorate',
@@ -228,16 +276,16 @@ const faqItems = [
     crumbs={[
       { name: 'Home', item: 'https://bitora.it/' },
       { name: 'Servizi', item: 'https://bitora.it/servizi/' },
-      { name: 'Aziende agricole', item: PAGE_URL },
+      { name: 'Gestionale agricolo', item: PAGE_URL },
     ]}
   />
 
   <PageHero
     eyebrow="Gestionale agricolo · Agritech per aziende agricole"
-    title='Il gestionale agricolo <span class="b-grad">che lavora in campo con te.</span>'
-    lede="Campi, trattamenti, magazzino, lotti, squadre e ordini in un unico gestionale specializzato per l’agricoltura. Si usa dal telefono anche senza segnale e lo configuriamo sulla tua azienda, senza canoni per utente."
+    title='Il gestionale agricolo che <span class="b-grad">lavora in campo con te.</span>'
+    lede="Quaderno di campagna, trattamenti, magazzino, lotti, squadre e ordini in un unico gestionale specializzato per l’agricoltura. Si usa dal telefono anche senza segnale, lo configuriamo sulla tua azienda e non paghi canoni per ogni utente."
     chips={[
-      'Registro trattamenti da smartphone',
+      'Quaderno di campagna digitale',
       'Lotti e tracciabilità',
       'Magazzino e scorte',
       'Funziona offline',
@@ -245,7 +293,7 @@ const faqItems = [
     ]}
     crumbs={[
       { name: 'Servizi', href: '/servizi/' },
-      { name: 'Aziende agricole', href: '/aziende-agricole/' },
+      { name: 'Gestionale agricolo', href: '/aziende-agricole/' },
     ]}
     primary={{
       label: 'Prenota la call gratuita di 30 minuti',
@@ -255,14 +303,25 @@ const faqItems = [
     secondary={{ label: 'Guarda cosa fa', href: '#funzioni' }}
   />
 
-  <StudioSection preset={['gestionale', 'app']} />
+  <section class="b-section b-section--tight b-section--line">
+    <div class="b-shell">
+      <div class="b-kpis" data-reveal>
+        {kpis.map(k => (
+          <div class="b-kpi">
+            <div class="b-kpi__v">{k.v}</div>
+            <div class="b-kpi__l">{k.l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
       <div class="b-head" data-reveal>
         <p class="b-eyebrow">Ti riconosci?</p>
         <h2 class="b-h2">
-          Dove perde tempo oggi <span class="b-accent">un’azienda agricola</span>.
+          Quanto tempo perde oggi <span class="b-accent">la tua azienda agricola</span>?
         </h2>
       </div>
       <div class="ag-grid ag-grid--3">
@@ -283,7 +342,7 @@ const faqItems = [
     <div class="b-shell">
       <div class="b-head b-head--split" data-reveal>
         <div>
-          <p class="b-eyebrow">Cosa fa il gestionale</p>
+          <p class="b-eyebrow">Cosa fa il gestionale agricolo</p>
           <h2 class="b-h2">
             Tutta l’azienda agricola <span class="b-accent">in un unico posto</span>.
           </h2>
@@ -302,42 +361,150 @@ const faqItems = [
           </article>
         ))}
       </div>
+      <div class="b-cta-row ag-mid-cta" data-reveal>
+        <a
+          href={CALL_HREF}
+          class="b-btn b-btn--primary"
+          data-track="cta_click"
+          data-track-location="agricole_modules_call"
+        >
+          Prenota la call gratuita di 30 minuti{' '}
+          <span class="b-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+        <a
+          href={WA_HREF}
+          class="b-btn b-btn--wa"
+          target="_blank"
+          rel="noopener"
+          data-track="whatsapp_click"
+          data-track-location="agricole_modules"
+        >
+          Scrivici su WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-section b-section--alt b-section--line" id="confronto">
+    <div class="b-shell">
+      <div class="b-head" data-reveal>
+        <p class="b-eyebrow">Confronto</p>
+        <h2 class="b-h2">
+          Quaderno, gestionale generico o <span class="b-accent">gestionale agricolo</span>?
+        </h2>
+      </div>
+      <div class="ag-table-wrap" data-reveal>
+        <table class="ag-table">
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="ag-sr">Funzione</span>
+              </th>
+              {compareCols.map((c, i) => (
+                <th scope="col" class:list={{ 'is-us': i === 2 }}>
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {compareRows.map(r => (
+              <tr>
+                <th scope="row">{r.t}</th>
+                {r.v.map((v, i) => (
+                  <td class:list={[`is-${v}`, { 'is-us': i === 2 }]}>
+                    <span aria-hidden="true">{v === 'yes' ? '✓' : v === 'no' ? '✕' : '~'}</span>
+                    <span class="ag-sr">{compareLabel[v]}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="b-small ag-note" data-reveal>
+        I gestionali generici cambiano molto tra loro: “In parte” indica funzioni spesso assenti o
+        da adattare.
+      </p>
+    </div>
+  </section>
+
+  <section class="b-section b-section--line" id="quaderno-di-campagna">
+    <div class="b-shell ag-feature">
+      <div data-reveal>
+        <p class="b-eyebrow">Quaderno di campagna digitale</p>
+        <h2 class="b-h2">
+          Trattamenti registrati <span class="b-accent">dove li fai</span>, non la sera a casa.
+        </h2>
+        <p class="b-lede">
+          L’operatore apre l’app, sceglie l’appezzamento e registra il trattamento in pochi tocchi:
+          prodotto, dose, mezzo e orario. Il magazzino si aggiorna da solo e lo storico per campo è
+          sempre pronto da consultare ed esportare.
+        </p>
+      </div>
+      <ul class="b-checks ag-checks" data-reveal data-reveal-delay="1">
+        <li>Registro di lavorazioni e trattamenti per appezzamento e per coltura</li>
+        <li>Prodotti e dosi scelti dal tuo magazzino, giacenze scaricate in automatico</li>
+        <li>Operatore, mezzo, data e ora salvati a ogni registrazione</li>
+        <li>Storico per campo e per stagione, esportabile quando serve</li>
+        <li>Campi e formato verificati con te o con il tuo consulente in fase di avvio</li>
+      </ul>
     </div>
   </section>
 
   <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
-      <div data-reveal>
-        <p class="b-eyebrow">Perché un gestionale specializzato</p>
-        <h2 class="b-h2">
-          Non un programma da ufficio <span class="b-accent">adattato ai campi</span>.
-        </h2>
-        <div class="ag-reasons">
-          {reasons.map(r => (
-            <div>
-              <h3 class="b-h3 ag-reason-t">{r.t}</h3>
-              <p class="b-text">{r.d}</p>
-            </div>
-          ))}
+      <div class="b-head b-head--split" data-reveal>
+        <div>
+          <p class="b-eyebrow">Per chi è</p>
+          <h2 class="b-h2">
+            Configurato sulla <span class="b-accent">tua produzione</span>.
+          </h2>
         </div>
-        <div class="b-cta-row">
-          <a
-            href={CALL_HREF}
-            class="b-btn b-btn--primary"
-            data-track="cta_click"
-            data-track-location="agricole_reasons_call"
-          >
-            Prenota la call gratuita di 30 minuti{' '}
-            <span class="b-arrow" aria-hidden="true">
-              →
-            </span>
-          </a>
-        </div>
+        <p class="b-text">
+          Lo stesso gestionale, adattato a colture, ritmi di stagione e modo di vendere della tua
+          azienda.
+        </p>
+      </div>
+      <div class="ag-grid ag-grid--4">
+        {sectors.map((s, i) => (
+          <article class="b-card" data-reveal data-reveal-delay={String((i % 4) + 1)}>
+            <h3 class="b-h3 ag-sol-t">{s.t}</h3>
+            <p class="b-text">{s.d}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="b-section b-section--line">
+  <StudioSection preset={['gestionale', 'app']} />
+
+  <section class="b-section b-section--line" id="come-scegliere">
+    <div class="b-shell ag-guide">
+      <div class="ag-guide__head" data-reveal>
+        <p class="b-eyebrow">Guida</p>
+        <h2 class="b-h2">Come scegliere un gestionale agricolo</h2>
+        <p class="b-text">
+          Cinque domande da fare prima di firmare, che tu scelga noi o un altro fornitore.
+        </p>
+      </div>
+      <ol class="ag-guide__list" data-reveal data-reveal-delay="1">
+        {criteria.map((c, i) => (
+          <li>
+            <span class="b-mono ag-n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="b-h3 ag-reason-t">{c.t}</h3>
+              <p class="b-text">{c.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="b-section b-section--alt b-section--line">
     <div class="b-shell">
       <div class="b-head b-head--split" data-reveal>
         <div>
@@ -370,7 +537,7 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="b-section b-section--alt b-section--line" id="sbarre-varchi">
+  <section class="b-section b-section--line" id="sbarre-varchi">
     <div class="b-shell ag-feature">
       <div data-reveal>
         <AccessMock />
@@ -409,7 +576,7 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="b-section b-section--line" id="metodo">
+  <section class="b-section b-section--alt b-section--line" id="metodo">
     <div class="b-shell">
       <div class="b-head" data-reveal>
         <p class="b-eyebrow">Come si parte</p>
@@ -429,7 +596,7 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="b-section b-section--alt b-section--line">
+  <section class="b-section b-section--line">
     <div class="b-shell">
       <div class="b-head b-head--split" data-reveal>
         <div>
@@ -452,29 +619,41 @@ const faqItems = [
     </div>
   </section>
 
-  <FaqList items={faqItems} />
+  <FaqList items={faqItems} title="Domande sul gestionale agricolo" />
 
   <section class="b-section b-section--tight b-section--line">
     <div class="b-shell">
       <div class="b-card ag-cta" data-reveal>
         <div>
-          <h2 class="b-h3">Vediamo il gestionale sulla tua azienda</h2>
+          <h2 class="b-h3">Vediamo il gestionale agricolo sulla tua azienda</h2>
           <p class="b-text">
             30 minuti, gratis e senza impegno: ci racconti come lavori e ti mostriamo quali moduli
-            ti servono.
+            ti servono. Rispondiamo entro 24 ore.
           </p>
         </div>
-        <a
-          href={CALL_HREF}
-          class="b-btn b-btn--primary"
-          data-track="cta_click"
-          data-track-location="agricole_footer_call"
-        >
-          Prenota la call gratuita di 30 minuti{' '}
-          <span class="b-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
+        <div class="b-cta-row">
+          <a
+            href={CALL_HREF}
+            class="b-btn b-btn--primary"
+            data-track="cta_click"
+            data-track-location="agricole_footer_call"
+          >
+            Prenota la call gratuita di 30 minuti{' '}
+            <span class="b-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a
+            href={WA_HREF}
+            class="b-btn b-btn--wa"
+            target="_blank"
+            rel="noopener"
+            data-track="whatsapp_click"
+            data-track-location="agricole_footer"
+          >
+            WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -530,6 +709,73 @@ const faqItems = [
     margin-top: auto;
     padding-top: 1.25rem;
   }
+  .ag-mid-cta {
+    margin-top: 2.5rem;
+    justify-content: center;
+  }
+
+  .ag-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ag-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--b-line);
+    border-radius: 16px;
+  }
+  .ag-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  .ag-table th,
+  .ag-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--b-line);
+    text-align: center;
+  }
+  .ag-table tbody tr:last-child th,
+  .ag-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .ag-table thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--b-fg-2);
+  }
+  .ag-table tbody th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--b-fg-2);
+  }
+  .ag-table .is-us {
+    background: rgba(34, 211, 238, 0.07);
+  }
+  .ag-table thead .is-us {
+    color: var(--b-cyan);
+  }
+  .ag-table td {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .ag-table .is-yes {
+    color: #34d399;
+  }
+  .ag-table .is-no {
+    color: #f87171;
+  }
+  .ag-table .is-part {
+    color: #fbbf24;
+  }
+  .ag-note {
+    margin-top: 1rem;
+    color: var(--b-fg-3);
+  }
 
   .ag-feature {
     display: grid;
@@ -545,21 +791,33 @@ const faqItems = [
   .ag-checks {
     margin: 1.5rem 0 2rem;
   }
-  .ag-reasons {
+
+  .ag-guide {
     display: grid;
-    gap: 1.25rem;
-    margin: 1.75rem 0 2rem;
+    gap: 2rem;
   }
-  @media (min-width: 600px) {
-    .ag-reasons {
-      grid-template-columns: repeat(2, 1fr);
+  @media (min-width: 980px) {
+    .ag-guide {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3.5rem;
+      align-items: start;
     }
   }
-  @media (min-width: 1100px) {
-    .ag-reasons {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem 2.5rem;
-    }
+  .ag-guide__head .b-text {
+    margin-top: 1rem;
+  }
+  .ag-guide__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--b-line);
+  }
+  .ag-guide__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--b-line);
   }
   .ag-reason-t {
     font-size: 1.05rem;

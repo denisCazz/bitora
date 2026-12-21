@@ -36,6 +36,7 @@ ${pillars.map(p => `- [${p.title}](${abs(p.href)}): ${p.short} (${p.bullets.join
 
 ## Piattaforme pronte
 
+- [Gestionale agricolo](${SITE}/aziende-agricole/): gestionale specializzato per aziende agricole con quaderno di campagna digitale, trattamenti, magazzino, raccolti, lotti e tracciabilità, personale, mezzi e ordini, utilizzabile offline in campo e senza canoni per utente
 - [E-commerce B2B su misura](${SITE}/e-commerce-b2b/): portali e-commerce B2B con listini per cliente, cataloghi riservati P.IVA, riordino rapido e integrazione gestionale
 - [Automazione Sbarre e Varchi Aziendali da App](${SITE}/app-mobile/#sbarre-varchi): applicazione aziendale su misura per aprire e automatizzare sbarre e cancelli esistenti senza token e senza abbonamenti
 - [Gestione interventi](${SITE}/gestione-interventi/): piattaforma per assistenza tecnica e manutenzioni

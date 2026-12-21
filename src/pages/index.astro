@@ -5,6 +5,7 @@ import ProjectCard from '../components/ui/ProjectCard.astro';
 import ShotMarquee from '../components/ui/ShotMarquee.astro';
 import FaqList from '../components/ui/FaqList.astro';
 import AiStudio from '../components/studio/AiStudio.astro';
+import AgriPromo from '../components/ui/AgriPromo.astro';
 import { pillars, whatsappLink } from '../data/services';
 import { getWork, getWorkBySlugs } from '../data/work';
 import { testimonials } from '../data/testimonials';
@@ -132,6 +133,9 @@ const steps = [
       ))}
     </div>
   </section>
+
+  <!-- GESTIONALE AGRICOLO -->
+  <AgriPromo track="home_agri_promo" />
 
   <!-- PASSAPAROLA -->
   <section class="b-section b-section--alt b-section--line" id="passaparola">

@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import AgriPromo from '../components/ui/AgriPromo.astro';
 ---
 
 <ServiceLanding
@@ -160,4 +161,6 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
         'Accessi per ruolo, backup giornalieri e hosting in Europa. Dati e codice sono di tua proprietà.',
     },
   ]}
-/>
+>
+  <AgriPromo track="sistemi_agri_promo" alt />
+</ServiceLanding>

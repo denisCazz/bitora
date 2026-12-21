@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
 import AccessMock from '../components/ui/AccessMock.astro';
+import AgriPromo from '../components/ui/AgriPromo.astro';
 import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 import { getWork, workKindLabels, type WorkKind } from '../data/work';
 
@@ -113,6 +114,8 @@ const accessHighlights = [
       </div>
     </div>
   </section>
+
+  <AgriPromo track="lavori_agri_promo" />
 
   <section class="b-section b-section--line wk">
     <div class="b-shell">

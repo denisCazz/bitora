@@ -247,10 +247,10 @@ const config = {
         <ul data-st-proof-list></ul>
       </div>
 
-      <p class="st__sector-link" data-st-sector-link="ospitalita" hidden>
-        Hai un agriturismo o un’azienda agricola?{' '}
+      <p class="st__sector-link" data-st-agri-link hidden>
+        Hai un’azienda agricola o un agriturismo?{' '}
         <a href="/aziende-agricole/" data-track="cta_click" data-track-location="studio_agricole">
-          Guarda cosa facciamo per le aziende agricole →
+          Guarda il nostro gestionale agricolo →
         </a>
       </p>
 
@@ -992,6 +992,9 @@ const config = {
     preset: ModuleId[];
   }
 
+  const AGRI_RE =
+    /agricol|agritur|agrari|vign|vitic|cantin|frutt|ortofrutt|orticol|\borto\b|serr[ae]|cascin|campi\b|seminativ|cereal|nocciol|allevament|stalla|zootecn|apicolt|oliv|trattor/i;
+
   function track(name: string, props: Record<string, unknown> = {}) {
     try {
       (
@@ -1335,9 +1338,10 @@ const config = {
         list.appendChild(li);
       });
       proofBox.hidden = !proof.length;
-      root.querySelectorAll<HTMLElement>('[data-st-sector-link]').forEach(el => {
-        el.hidden = el.dataset.stSectorLink !== p.sector;
-      });
+      // Gestionale agricolo: per l'ospitalità e per chi descrive un'attività agricola.
+      $('[data-st-agri-link]').hidden = !(
+        p.sector === 'ospitalita' || AGRI_RE.test(`${request} ${business} ${p.business}`)
+      );
       show('result');
       setProgress(80);
       hintText.textContent = 'Tocca i pezzi per aggiungerli o toglierli · trascina per ruotare';

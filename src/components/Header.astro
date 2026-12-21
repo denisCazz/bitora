@@ -18,7 +18,7 @@ const navLinks = [
 ];
 
 // Pagine per settore, nel menu Soluzioni sopra le piattaforme.
-const sectorLinks = [{ name: 'Aziende agricole', url: '/aziende-agricole/' }];
+const sectorLinks = [{ name: 'Aziende agricole', url: '/aziende-agricole/', badge: 'Nuovo' }];
 
 const platformLinks = [
   { name: 'E-commerce B2B', url: '/e-commerce-b2b/' },
@@ -119,7 +119,13 @@ const solutionsActive =
               <ul>
                 {sectorLinks.map(l => (
                   <li>
-                    <a href={l.url}>{l.name}</a>
+                    <a
+                      href={l.url}
+                      data-track="cta_click"
+                      data-track-location="header_mega_agricole"
+                    >
+                      {l.name} {l.badge && <em>{l.badge}</em>}
+                    </a>
                   </li>
                 ))}
               </ul>
