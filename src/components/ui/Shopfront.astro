@@ -1,0 +1,121 @@
+---
+/**
+ * Una bottega della via, per le testate interne. Con `slug` mostra il sito di
+ * un cliente vero; senza, il negozio libero con quello che gli si mette dentro.
+ */
+import { shopLooks } from '../../data/shopfronts';
+import { getWorkBySlugs } from '../../data/work';
+
+export interface Props {
+  slug?: string;
+}
+const { slug } = Astro.props;
+const work = slug ? getWorkBySlugs([slug])[0] : undefined;
+const look = slug ? shopLooks[slug] : undefined;
+const vars = look
+  ? `--wall:${look.wall};--ink:${look.text};--awning:${look.awning}`
+  : '--wall:#fff;--ink:#10291c;--awning:#cc2d18';
+const custom = Astro.slots.has('default');
+const Tag = work ? 'a' : 'div';
+---
+
+<Tag class="sf" style={vars} href={work && `/progetti/${work.slug}/`}>
+  <span class="sf__roof" aria-hidden="true"></span>
+  <span class:list={['sf__sign', { 'sf__sign--free': !look }]}>
+    <strong>{look?.sign ?? 'Il tuo nome qui'}</strong>
+    {work && <span>{work.location.split('·')[0].trim()}</span>}
+  </span>
+  <span class="sf__awning" aria-hidden="true"></span>
+  <span class="sf__window">
+    {custom ? (
+      <slot />
+    ) : (
+      work?.shot && (
+        <img src={work.shot} alt={`Il sito di ${look!.sign}`} width="1200" height="750" />
+      )
+    )}
+  </span>
+</Tag>
+
+<style>
+  .sf {
+    display: block;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    background: var(--wall);
+    color: var(--ink);
+    text-decoration: none;
+    border-inline: 1px solid rgb(16 41 28 / 0.12);
+  }
+  .sf:hover {
+    opacity: 1;
+  }
+  .sf__roof {
+    display: block;
+    height: 0.9rem;
+    margin-inline: -0.7rem;
+    background: #a8412a;
+    border-bottom: 0.4rem solid #ded8c8;
+  }
+  .sf__sign {
+    display: block;
+    padding: 1.5rem 1.4rem 1rem;
+  }
+  .sf__sign strong {
+    display: block;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    font-weight: 850;
+    font-stretch: 78%;
+    line-height: 1;
+  }
+  .sf__sign > span {
+    display: block;
+    margin-top: 0.35rem;
+  }
+  .sf__sign--free strong {
+    padding: 0.7rem;
+    border: 4px solid #10291c;
+    background: var(--b-yellow);
+    text-align: center;
+  }
+  .sf__awning {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 2.6rem;
+    margin: 0 0.6rem -1.3rem;
+    background: repeating-linear-gradient(90deg, var(--awning) 0 2rem, #fff 2rem 4rem);
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - 1rem) no-repeat,
+      radial-gradient(circle at 50% 0, #000 0.98rem, transparent 1rem) 0 100% / 2rem 1rem repeat-x;
+    filter: drop-shadow(0 3px 0 rgb(16 41 28 / 0.22));
+    transform-origin: top;
+    transition: transform 0.35s var(--b-ease);
+  }
+  a.sf:hover .sf__awning,
+  a.sf:focus-visible .sf__awning {
+    transform: scaleY(0.45);
+  }
+  .sf__window {
+    display: block;
+    margin: 0 1.1rem;
+    border: 5px solid #10291c;
+    border-bottom: 0;
+    background: #10291c;
+    overflow: hidden;
+  }
+  .sf__window > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sf__awning {
+      transition: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import Shopfront from '../components/ui/Shopfront.astro';
 import { prices, euro } from '../data/pricing';
 import Layout from '../layouts/Layout.astro';
 import StudioSection from '../components/studio/StudioSection.astro';
@@ -145,7 +146,9 @@ const faqItems = [
       track: 'ecommerce_b2b_hero_form',
     }}
     secondary={{ label: 'Vedi l’anteprima portale B2B', href: '#vendita-b2b' }}
-  />
+  >
+    <Shopfront slot="media" slug="ricambixstufe" />
+  </PageHero>
 
   <StudioSection preset={['ecommerce', 'gestionale']} sector="b2b" />
 

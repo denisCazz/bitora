@@ -20,22 +20,18 @@ const toggles = [
 
 <div id="cookie-banner" class="ck" role="region" aria-label="Consenso cookie" hidden>
   <div class="ck__box">
-    <div class="ck__text">
-      <p class="ck__title">Cookie, in breve.</p>
-      <p>
-        Usiamo cookie tecnici per far funzionare il sito e, solo se accetti, cookie di analisi e
-        marketing (Google Analytics, Google Ads, Meta Pixel).{' '}
-        <a href="/cookie-policy/">Cookie policy</a> · <a href="/privacy-policy/">Privacy</a>
-      </p>
-    </div>
-    <div class="ck__actions">
+    <p class="ck__text">
+      Cookie di analisi e marketing (Google e Meta) solo se accetti.{' '}
+      <a href="/cookie-policy/">Cookie policy</a>
       <button type="button" id="cookie-settings-btn" class="ck__link">
-        Personalizza
+        Scegli quali
       </button>
+    </p>
+    <div class="ck__actions">
       <button type="button" id="cookie-reject" class="b-btn b-btn--ghost b-btn--sm">
         Rifiuta
       </button>
-      <button type="button" id="cookie-accept" class="b-btn b-btn--primary b-btn--sm">
+      <button type="button" id="cookie-accept" class="b-btn b-btn--ghost b-btn--sm">
         Accetta
       </button>
     </div>
@@ -235,7 +231,7 @@ const toggles = [
     left: 50%;
     bottom: max(1rem, env(safe-area-inset-bottom));
     z-index: 90;
-    width: min(980px, calc(100% - 1.5rem));
+    width: min(760px, calc(100% - 1.5rem));
     transform: translate(-50%, calc(100% + 2rem));
     opacity: 0;
     transition:
@@ -248,68 +244,50 @@ const toggles = [
   }
   .ck__box {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.75rem;
-    padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.7rem 0.8rem 0.7rem 1.1rem;
     border-radius: var(--b-radius);
     border: 1px solid var(--b-line-2);
     background: var(--b-ink);
-    box-shadow: 0 18px 50px -16px rgb(16 41 28 / 0.45);
+    box-shadow: 0 10px 30px -12px rgb(16 41 28 / 0.45);
   }
   .ck__text {
-    flex: 1 1 420px;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: var(--b-fg-2);
-  }
-  .ck__text p {
     margin: 0;
-  }
-  .ck__title {
-    margin-bottom: 0.25rem !important;
-    font-family: var(--f-display);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.45;
     color: var(--b-fg);
   }
-  .ck__text a {
-    color: var(--b-fg);
-    text-decoration: underline;
-    text-decoration-color: var(--b-line-2);
-    text-underline-offset: 3px;
-  }
-  .ck__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
+  .ck__text a,
   .ck__link {
-    padding: 0.5rem 0.75rem;
+    padding: 0;
     border: 0;
     background: none;
     font: inherit;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--b-fg-2);
+    white-space: nowrap;
+    color: var(--b-fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
   }
-  .ck__link:hover {
-    color: var(--b-accent);
+  .ck__link {
+    margin-left: 0.6rem;
+  }
+  .ck__actions {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
   }
   @media (max-width: 640px) {
-    .ck__actions {
-      width: 100%;
+    .ck__box {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0.75rem;
     }
     .ck__actions .b-btn {
       flex: 1;
       justify-content: center;
-    }
-    .ck__link {
-      order: 3;
-      width: 100%;
-      text-align: center;
     }
   }
 

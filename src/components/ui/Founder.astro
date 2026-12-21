@@ -1,0 +1,44 @@
+---
+/** Chi risponde davvero: foto e nome accanto ai moduli. */
+---
+
+<div class="fd">
+  <img
+    src="/denis-cazzulo.webp"
+    alt="Denis Cazzulo nello studio di Bitora"
+    width="480"
+    height="480"
+    loading="lazy"
+    decoding="async"
+  />
+  <p>
+    <strong>Denis Cazzulo</strong>
+    Ti rispondo io, e poi il progetto lo seguo io.
+  </p>
+</div>
+
+<style>
+  .fd {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+  }
+  .fd img {
+    flex: none;
+    width: clamp(6rem, 11vw, 8.5rem);
+    height: auto;
+    border-radius: var(--b-radius);
+  }
+  .fd p {
+    max-width: 17rem;
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: var(--b-fg);
+  }
+  .fd strong {
+    display: block;
+    font-size: 1.2rem;
+  }
+</style>

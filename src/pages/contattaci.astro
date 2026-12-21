@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import Founder from '../components/ui/Founder.astro';
 import Layout from '../layouts/Layout.astro';
 import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
 import QuoteForm from '../components/lead/QuoteForm.astro';
@@ -29,9 +30,11 @@ const quote = testimonials.find(t => t.company === 'Mistral Impianti');
       <div class="ct__intro">
         <h1 class="b-h1">Raccontaci il progetto. Ti rispondiamo in 24 ore.</h1>
         <p class="b-lede">
-          Ti risponde Denis, con qualche domanda mirata o già con una prima proposta. Il preventivo
-          è gratuito e non ti impegna a nulla.
+          Con qualche domanda mirata o già con una prima proposta. Il preventivo è gratuito e non ti
+          impegna a nulla.
         </p>
+
+        <Founder />
 
         <div class="ct__direct">
           <a

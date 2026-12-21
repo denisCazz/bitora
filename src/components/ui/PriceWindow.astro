@@ -1,0 +1,38 @@
+---
+/** Cartellini prezzo nella vetrina del negozio libero. */
+export interface Props {
+  items: { name: string; price: string }[];
+}
+const { items } = Astro.props;
+---
+
+<span class="pw">
+  {items.map(i => (
+    <span>
+      <span>{i.name}</span>
+      <strong>{i.price}</strong>
+    </span>
+  ))}
+</span>
+
+<style>
+  .pw {
+    display: grid;
+    gap: 0.6rem;
+    padding: 2.4rem 1rem 1.1rem;
+  }
+  .pw > span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.95rem;
+    background: #fff;
+    color: #10291c;
+  }
+  .pw strong {
+    font-size: 1.3rem;
+    font-weight: 850;
+    white-space: nowrap;
+  }
+</style>

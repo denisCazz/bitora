@@ -136,6 +136,7 @@ export function founderNode() {
     jobTitle: 'Fondatore e sviluppatore',
     worksFor: { '@id': ORG_ID },
     url: `${SITE}/chi-siamo/`,
+    image: `${SITE}/denis-cazzulo.jpg`,
     homeLocation: { '@type': 'Place', name: 'Carmagnola, Piemonte, Italia' },
   };
 }

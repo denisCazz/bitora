@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import Van from '../components/ui/Van.astro';
 import SectorPage from '../components/ui/SectorPage.astro';
 import { from, prices, euro } from '../data/pricing';
 ---
@@ -92,4 +93,6 @@ import { from, prices, euro } from '../data/pricing';
         'Abbiamo sede a Carmagnola (TO) e possiamo venire in azienda nelle province di Torino e Cuneo. Con le altre lavoriamo da remoto in tutta Italia.',
     },
   ]}
-/>
+>
+  <Van slot="media" />
+</SectorPage>

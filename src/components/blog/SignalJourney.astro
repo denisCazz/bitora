@@ -47,7 +47,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
       <h1 class="b-h1 ar-title">{article.title}</h1>
       <p class="b-lede ar-lede">{article.abstract || article.excerpt}</p>
       <div class="ar-byline">
-        <img src="/bitora-mark.png" alt="" width="294" height="135" />
+        <img src="/denis-cazzulo.webp" alt="" width="480" height="480" />
         <div>
           <p>
             <a href="/chi-siamo/" rel="author">
@@ -530,8 +530,7 @@ const showUpdated = updated.getTime() - published.getTime() > 86_400_000;
   .ar-byline img {
     width: 42px;
     height: 42px;
-    padding: 9px 5px;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 50%;
     background: var(--b-ink-3);
     border: 1px solid var(--b-line-2);

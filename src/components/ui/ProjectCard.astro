@@ -37,6 +37,7 @@ const host =
       </div>
     ) : item.mock ? (
       <UiMock
+        modules={item.modules}
         variant={item.mock}
         label={item.mock === 'dashboard' ? `${item.slug.split('-')[0]}.app` : undefined}
       />

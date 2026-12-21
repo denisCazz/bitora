@@ -1,5 +1,6 @@
 ---
 export const prerender = true;
+import Shopfront from '../components/ui/Shopfront.astro';
 import SectorPage from '../components/ui/SectorPage.astro';
 import { from, prices, euro } from '../data/pricing';
 ---
@@ -102,4 +103,6 @@ import { from, prices, euro } from '../data/pricing';
         'Il cliente appoggia il telefono alla tessera e si apre la pagina dove lasciare la recensione, senza app. Le trovi già programmate sullo Shop NFC Bitora.',
     },
   ]}
-/>
+>
+  <Shopfront slot="media" slug="dalina" />
+</SectorPage>

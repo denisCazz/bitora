@@ -1,5 +1,6 @@
 ﻿---
 export const prerender = true;
+import Shopfront from '../components/ui/Shopfront.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import ProjectCard from '../components/ui/ProjectCard.astro';
@@ -53,7 +54,9 @@ const accessHighlights = [
     lede="Siti per locali, artigiani e professionisti, e-commerce B2B, gestionali e app. Apri un progetto per vedere da quale problema siamo partiti e che cosa abbiamo costruito."
     crumbs={[{ name: 'Lavori', href: '/lavori/' }]}
     primary={{ label: 'Preventivo gratuito', href: '/contattaci/', track: 'lavori_hero' }}
-  />
+  >
+    <Shopfront slot="media" slug="speedy-pizza" />
+  </PageHero>
 
   <section class="b-section b-section--line wk">
     <div class="b-shell">

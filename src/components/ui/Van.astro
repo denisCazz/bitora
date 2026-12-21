@@ -1,0 +1,106 @@
+---
+/** Il furgone di chi lavora fuori, con il rapportino pronto sul telefono. */
+---
+
+<svg
+  class="van"
+  viewBox="0 0 640 400"
+  role="img"
+  aria-label="Furgone con il nome della tua azienda e un rapportino firmato sul telefono"
+>
+  <g>
+    <path d="M36 90h340q14 0 14 14v216H22V104q0-14 14-14z" fill="#fff"></path>
+    <path d="M390 128h92q22 0 34 19l46 74q38 6 46 22 8 16 8 77H390z" fill="#fff"></path>
+    <path d="M22 262h594q2 26 0 58H22z" fill="#17633d"></path>
+    <path d="M414 150h64q12 0 19 11l37 61H414z" fill="#10291c"></path>
+    <path d="M430 150h26l-30 72h-12v-32z" fill="#fff" opacity=".14"></path>
+    <path
+      d="M22 262h594M390 100v220"
+      stroke="#10291c"
+      stroke-width="3"
+      opacity=".25"
+      fill="none"
+    ></path>
+    <rect x="404" y="244" width="30" height="7" rx="3.5" fill="#10291c"></rect>
+    <path d="M592 246h20q5 12 4 28h-24z" fill="#ffc61a"></path>
+    <rect x="16" y="246" width="14" height="34" rx="3" fill="#cc2d18"></rect>
+    <rect
+      x="42"
+      y="126"
+      width="232"
+      height="92"
+      fill="#ffc61a"
+      stroke="#10291c"
+      stroke-width="5"
+    ></rect>
+    <text x="158" y="183" text-anchor="middle" class="van__t">
+      Il tuo nome qui
+    </text>
+    <path
+      d="M70 90V72h240v18M110 72v18M190 72v18M270 72v18"
+      stroke="#10291c"
+      stroke-width="7"
+      fill="none"
+    ></path>
+    <path d="M56 66h270" stroke="#e39a00" stroke-width="9"></path>
+  </g>
+  {[128, 510].map(x => (
+    <g>
+      <circle cx={x} cy="322" r="56" fill="#0a2a1b"></circle>
+      <circle cx={x} cy="332" r="46" fill="#10291c"></circle>
+      <circle cx={x} cy="332" r="22" fill="#dfe6e0"></circle>
+      <circle cx={x} cy="332" r="7" fill="#10291c"></circle>
+    </g>
+  ))}
+  <g transform="translate(286 168)">
+    <rect width="132" height="212" rx="18" fill="#10291c"></rect>
+    <rect x="8" y="10" width="116" height="192" rx="10" fill="#fff"></rect>
+    <text x="20" y="38" class="van__s van__b">
+      Rapportino
+    </text>
+    <path
+      d="M20 56h88M20 70h70M20 84h80"
+      stroke="#c9d3cb"
+      stroke-width="6"
+      stroke-linecap="round"
+    ></path>
+    <rect x="20" y="98" width="42" height="32" rx="4" fill="#dfe6e0"></rect>
+    <rect x="68" y="98" width="42" height="32" rx="4" fill="#dfe6e0"></rect>
+    <path
+      d="M24 160c10-18 16-16 14-2s8 4 14-6 8 10 16 4 12-10 22-4"
+      stroke="#17633d"
+      stroke-width="3"
+      fill="none"
+      stroke-linecap="round"
+    ></path>
+    <path d="M20 170h90" stroke="#10291c" stroke-width="1.5"></path>
+    <text x="20" y="189" class="van__s">
+      Firmato
+    </text>
+  </g>
+</svg>
+
+<style>
+  .van {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .van__t {
+    font-family: var(--f-display);
+    font-size: 32px;
+    font-weight: 850;
+    font-stretch: 78%;
+    fill: #10291c;
+  }
+  .van__s {
+    font-family: var(--f-display);
+    font-size: 15px;
+    fill: #10291c;
+  }
+  .van__b {
+    font-weight: 750;
+  }
+</style>

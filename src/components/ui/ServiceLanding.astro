@@ -3,6 +3,10 @@ import type { ModuleId, SectorId } from '../../lib/studio/catalog';
 import Layout from '../../layouts/Layout.astro';
 import StudioSection from '../studio/StudioSection.astro';
 import PageHero from './PageHero.astro';
+import Shopfront from './Shopfront.astro';
+import Van from './Van.astro';
+import QuoteDraft from './QuoteDraft.astro';
+import UiMock from './UiMock.astro';
 import ProjectCard from './ProjectCard.astro';
 import AccessMock from './AccessMock.astro';
 import FaqList from './FaqList.astro';
@@ -141,23 +145,32 @@ const pageUrl = `https://bitora.it${current.href}`;
     ]}
     primary={{ label: ctaLabel, href: ctaHref, track: `${pillar}_hero` }}
     secondary={hero.secondary ?? { label: 'Provalo sulla tua attività', href: '#progetta' }}
-  />
+  >
+    <Fragment slot="media">
+      {pillar === 'siti' && <Shopfront slug="sartoria-kristina" />}
+      {pillar === 'ecommerce' && <Shopfront slug="ricambixstufe" />}
+      {pillar === 'software' && (
+        <Shopfront slug="mistral-impianti">
+          <UiMock bare />
+        </Shopfront>
+      )}
+      {pillar === 'app' && <Van />}
+      {pillar === 'ai' && <QuoteDraft />}
+    </Fragment>
+  </PageHero>
 
   <!-- Signals -->
   <section class="b-section b-section--line">
-    <div class="b-shell">
-      <div class="b-head">
-        <p class="b-eyebrow">Ti riconosci?</p>
-        <h2 class="b-h2" set:html={signals.title} />
-      </div>
-      <div class="sl-grid sl-grid--3">
+    <div class="b-shell sl-signals">
+      <h2 class="b-h2" set:html={signals.title} />
+      <dl>
         {signals.items.map(s => (
-          <article class="b-card">
-            <h3 class="b-h3 sl-card-t">{s.t}</h3>
-            <p class="b-text">{s.d}</p>
-          </article>
+          <div>
+            <dt class="b-h3">{s.t}</dt>
+            <dd>{s.d}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -173,7 +186,7 @@ const pageUrl = `https://bitora.it${current.href}`;
       </div>
       <div class="sl-grid sl-grid--3">
         {deliverables.items.map(s => (
-          <article class="b-card b-card--hover">
+          <article class="sl-get">
             <h3 class="b-h3 sl-card-t">{s.t}</h3>
             <p class="b-text">{s.d}</p>
           </article>
@@ -321,6 +334,37 @@ const pageUrl = `https://bitora.it${current.href}`;
 </Layout>
 
 <style>
+  .sl-signals {
+    display: grid;
+    gap: 2rem;
+  }
+  .sl-signals dl {
+    margin: 0;
+  }
+  .sl-signals dl div {
+    padding: 1.3rem 0;
+    border-top: 1px solid var(--b-line);
+  }
+  .sl-signals dd {
+    max-width: 38rem;
+    margin: 0.35rem 0 0;
+    color: var(--b-fg-2);
+  }
+  @media (min-width: 960px) {
+    .sl-signals {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .sl-signals h2 {
+      position: sticky;
+      top: calc(var(--b-hdr) + 2rem);
+    }
+  }
+  .sl-get {
+    padding: 1.4rem 1rem 1.4rem 0;
+    border-top: 3px solid var(--b-accent);
+  }
   .sl-grid {
     display: grid;
     gap: 1rem;
