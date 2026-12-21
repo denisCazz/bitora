@@ -65,12 +65,22 @@ const stack = [
     crumbs={[{ name: 'Chi siamo', href: '/chi-siamo/' }]}
     primary={{ label: 'Conosciamoci', href: '/contattaci/', track: 'about_hero' }}
     secondary={{ label: 'Guarda i lavori', href: '/lavori/' }}
-  />
+  >
+    <img
+      slot="media"
+      class="ph__photo"
+      src="/denis-cazzulo-studio.webp"
+      alt="Denis Cazzulo nello studio di Bitora"
+      width="1200"
+      height="1000"
+      fetchpriority="high"
+    />
+  </PageHero>
 
   <section class="b-section b-section--line">
     <div class="b-shell ab">
       <div class="ab__card b-card">
-        <img src="/bitora-mark.png" alt="" width="140" height="64" loading="lazy" />
+        <p class="ab__name">Bitora</p>
         <dl>
           <div>
             <dt>Fondatore</dt>
@@ -199,6 +209,15 @@ const stack = [
     width: 140px;
     height: auto;
     margin-bottom: 2rem;
+  }
+  .ab__name {
+    margin: 0 0 1.25rem;
+    font-size: 1.9rem;
+    font-weight: 900;
+    font-stretch: 82%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--b-fg);
   }
   .ab__card dl {
     margin: 0;

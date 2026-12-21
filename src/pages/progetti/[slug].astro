@@ -129,7 +129,7 @@ const topic = item.kinds.includes('software')
             />
           </div>
         ) : (
-          <UiMock variant={item.mock ?? 'dashboard'} eager />
+          <UiMock modules={item.modules} variant={item.mock ?? 'dashboard'} eager />
         )}
       </div>
     </div>

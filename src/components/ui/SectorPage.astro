@@ -54,7 +54,9 @@ const quote =
     crumbs={[{ name, href: path }]}
     primary={{ label: 'Chiedi il tuo prezzo', href: '#preventivo', track: 'settore_hero' }}
     secondary={{ label: 'Guarda i lavori', href: '#lavori' }}
-  />
+  >
+    <slot name="media" slot="media" />
+  </PageHero>
 
   <section class="b-section" id="lavori">
     <div class="b-shell">
@@ -68,7 +70,7 @@ const quote =
                 {w.shot ? (
                   <img src={w.shot} alt="" width="1200" height="750" loading="lazy" />
                 ) : (
-                  <UiMock variant={w.mock ?? 'dashboard'} />
+                  <UiMock variant={w.mock ?? 'dashboard'} modules={w.modules} />
                 )}
               </a>
               <div>

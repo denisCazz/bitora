@@ -31,7 +31,8 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
       secondary={{ label: 'Preventivo su misura', href: '/contattaci/?topic=nfc' }}
     >
       <img
-        class="nfc-hero__img"
+        slot="media"
+        class="ph__photo"
         src="/editorial/nfc-restaurant.png"
         alt="Tessera NFC in uso al ristorante"
         width="1600"
@@ -286,13 +287,4 @@ import ServiceRelatedLinks from '../components/ServiceRelatedLinks.astro';
   ]}
 />
 
-<style>
-  .nfc-hero__img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 8;
-    object-fit: cover;
-    border-radius: var(--b-radius);
-    margin-top: 2.5rem;
-  }
-</style>
+<style></style>

@@ -17,6 +17,8 @@ interface WorkMeta {
   kinds: WorkKind[];
   /** Cosa abbiamo fatto e per chi, in una riga: è il titolo del caso. */
   headline?: string;
+  /** Voci di menu del gestionale, per l'illustrazione. */
+  modules?: string[];
 }
 
 const meta: Record<string, WorkMeta> = {
@@ -33,6 +35,7 @@ const meta: Record<string, WorkMeta> = {
   },
   'garavella-7-gestionale': {
     mock: 'dashboard',
+    modules: ['Magazzino', 'Menu', 'Promozioni', 'Cassa', 'Presenze'],
     kinds: ['software'],
     headline: 'Magazzino, menu, cassa e presenze di un bar in un solo gestionale',
   },

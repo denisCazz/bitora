@@ -5,66 +5,47 @@ export interface Props {
   variant?: 'dashboard' | 'phone' | 'access';
   label?: string;
   eager?: boolean;
+  /** Voci di menu del gestionale mostrato. */
+  modules?: string[];
+  /** Senza la barra del browser, per stare in una vetrina. */
+  bare?: boolean;
 }
-const { variant = 'dashboard', label = 'app.bitora.it', eager = false } = Astro.props;
-const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
+const {
+  variant = 'dashboard',
+  label = 'app.bitora.it',
+  eager = false,
+  bare = false,
+  modules = ['Preventivi', 'Documenti', 'Scadenze', 'Magazzino', 'Rapportini'],
+} = Astro.props;
+const states = ['Da controllare', 'Fatto', 'In corso', 'Fatto'];
 ---
 
 {variant === 'access' ? (
   <AccessMock eager={eager} />
 ) : variant === 'dashboard' ? (
-  <div class="mock b-browser b-dark" aria-hidden="true">
-    <div class="b-browser__bar">
-      <i />
-      <i />
-      <i />
-      <span class="b-browser__url">{label}</span>
-    </div>
+  <div class:list={['mock', { 'b-browser': !bare }]} aria-hidden="true">
+    {!bare && (
+      <div class="b-browser__bar">
+        <i />
+        <i />
+        <i />
+        <span class="b-browser__url">{label}</span>
+      </div>
+    )}
     <div class="mock__body">
-      <aside class="mock__side">
-        <span class="is-on" />
-        <span />
-        <span />
-        <span />
-        <span />
-      </aside>
+      <div class="mock__side">
+        {modules.map((m, i) => (
+          <span class:list={{ 'is-on': i === 0 }}>{m}</span>
+        ))}
+      </div>
       <div class="mock__main">
-        <div class="mock__kpis">
+        <b>{modules[0]}</b>
+        {states.map((t, i) => (
           <div>
-            <b>128</b>
-            <small>Interventi</small>
+            <i style={`width:${[46, 34, 52, 40][i]}%`} />
+            <em class:list={{ ok: t === 'Fatto' }}>{t}</em>
           </div>
-          <div>
-            <b>94%</b>
-            <small>Chiusi in SLA</small>
-          </div>
-          <div>
-            <b>12</b>
-            <small>Preventivi AI</small>
-          </div>
-        </div>
-        <div class="mock__chart">
-          {bars.map(h => (
-            <span style={`height:${h}%`} />
-          ))}
-        </div>
-        <div class="mock__rows">
-          <div>
-            <i class="ok" />
-            <span />
-            <em>Chiuso</em>
-          </div>
-          <div>
-            <i class="run" />
-            <span />
-            <em>In corso</em>
-          </div>
-          <div>
-            <i class="ok" />
-            <span />
-            <em>Firmato</em>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   </div>
@@ -91,104 +72,64 @@ const bars = [38, 62, 45, 80, 56, 92, 70, 84, 60, 98, 76, 88];
 )}
 
 <style>
+  .mock {
+    container-type: inline-size;
+  }
   .mock__body {
     display: grid;
-    grid-template-columns: 44px 1fr;
+    grid-template-columns: 30% 1fr;
     aspect-ratio: 16 / 10;
-    background:
-      radial-gradient(ellipse 70% 60% at 80% 0%, rgb(var(--b-acc) / 0.12), transparent 60%), #0b0e12;
+    background: #fff;
+    color: #10291c;
+    font-size: 3.3cqw;
+    line-height: 1.2;
   }
   .mock__side {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 14px 10px;
-    border-right: 1px solid var(--b-line);
+    gap: 0.35em;
+    padding: 1.6em 0.8em;
+    background: #0f3d28;
+    color: #fff;
   }
   .mock__side span {
-    height: 22px;
-    border-radius: 7px;
-    background: rgb(var(--b-on) / 0.06);
+    padding: 0.5em 0.7em;
+    border-radius: 0.4em;
   }
   .mock__side .is-on {
-    background: rgb(var(--b-acc) / 0.35);
+    background: #ffc61a;
+    color: #10291c;
+    font-weight: 700;
   }
   .mock__main {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 10px;
-    padding: 14px;
-    min-width: 0;
-  }
-  .mock__kpis {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .mock__kpis div {
-    padding: 8px 10px;
-    border-radius: 10px;
-    background: rgb(var(--b-on) / 0.04);
-    border: 1px solid var(--b-line);
-  }
-  .mock__kpis b {
-    display: block;
-    font-family: var(--f-display);
-    font-size: clamp(0.8rem, 1.6vw, 1.1rem);
-    color: var(--b-fg);
-  }
-  .mock__kpis small {
-    font-size: 9px;
-    color: var(--b-fg-3);
-  }
-  .mock__chart {
     display: flex;
-    align-items: flex-end;
-    gap: 5px;
-    padding: 10px;
-    border-radius: 10px;
-    background: rgb(var(--b-on) / 0.025);
-    border: 1px solid var(--b-line);
-    min-height: 0;
+    flex-direction: column;
+    padding: 1.7em 1.5em;
   }
-  .mock__chart span {
+  .mock__main b {
+    margin-bottom: 0.7em;
+    font-size: 1.5em;
+    font-weight: 850;
+    font-stretch: 82%;
+  }
+  .mock__main div {
+    display: flex;
     flex: 1;
-    border-radius: 3px 3px 0 0;
-    background: linear-gradient(180deg, var(--b-accent), rgb(var(--b-acc) / 0.15));
-  }
-  .mock__rows {
-    display: grid;
-    gap: 5px;
-  }
-  .mock__rows div {
-    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 5px 8px;
-    border-radius: 8px;
-    background: rgb(var(--b-on) / 0.03);
+    justify-content: space-between;
+    border-top: 1px solid #d3dbd5;
   }
-  .mock__rows i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
+  .mock__main i {
+    height: 0.7em;
+    border-radius: 0.2em;
+    background: #c9d3cb;
   }
-  .mock__rows .ok {
-    background: #34d399;
-  }
-  .mock__rows .run {
-    background: var(--b-accent);
-  }
-  .mock__rows span {
-    flex: 1;
-    height: 6px;
-    border-radius: 3px;
-    background: rgb(var(--b-on) / 0.08);
-  }
-  .mock__rows em {
+  .mock__main em {
     font-style: normal;
-    font-size: 9px;
-    color: var(--b-fg-3);
+  }
+  .mock__main .ok {
+    color: #17633d;
+    font-weight: 700;
   }
 
   .phone {

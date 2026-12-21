@@ -1,5 +1,7 @@
 ---
 export const prerender = true;
+import Shopfront from '../components/ui/Shopfront.astro';
+import PriceWindow from '../components/ui/PriceWindow.astro';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import FaqList from '../components/ui/FaqList.astro';
@@ -121,7 +123,17 @@ const schema = [
     crumbs={[{ name: 'Prezzi', href: '/prezzi/' }]}
     primary={{ label: 'Chiedi il tuo prezzo', href: '#preventivo', track: 'prezzi_hero' }}
     secondary={{ label: 'Guarda il listino', href: '#listino' }}
-  />
+  >
+    <Shopfront slot="media">
+      <PriceWindow
+        items={[
+          { name: 'Landing page', price: from('landing') },
+          { name: 'Sito vetrina', price: from('sito') },
+          { name: 'E-commerce', price: from('shop') },
+        ]}
+      />
+    </Shopfront>
+  </PageHero>
 
   <section class="b-section" id="listino">
     <div class="b-shell">

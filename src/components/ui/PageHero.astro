@@ -9,51 +9,62 @@ export interface Props {
   crumbs?: { name: string; href: string }[];
 }
 const { eyebrow, title, lede, primary, secondary, chips = [], crumbs = [] } = Astro.props;
+const media = Astro.slots.has('media');
+/** "e-commerce" non deve spezzarsi a fine riga. */
+const keep = (t: string) =>
+  t.replace(/(?<!nowrap">)e-commerce/gi, m => `<span style="white-space:nowrap">${m}</span>`);
 ---
 
-<section class="ph">
+<section class:list={['ph', { 'ph--media': media }]}>
   <div class="b-shell ph__inner">
-    {crumbs.length > 0 && (
-      <nav class="ph__crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        {crumbs.map(c => (
-          <>
-            <span aria-hidden="true">/</span>
-            <a href={c.href}>{c.name}</a>
-          </>
-        ))}
-      </nav>
-    )}
-    <p class="b-eyebrow">{eyebrow}</p>
-    <h1 class="b-h1" set:html={title} />
-    {lede && <p class="b-lede">{lede}</p>}
-    {(primary || secondary) && (
-      <div class="b-cta-row">
-        {primary && (
-          <a
-            href={primary.href}
-            class="b-btn b-btn--primary b-btn--lg"
-            data-track="cta_click"
-            data-track-location={primary.track ?? 'page_hero'}
-          >
-            {primary.label}
-          </a>
-        )}
-        {secondary && (
-          <a href={secondary.href} class="b-btn b-btn--ghost b-btn--lg">
-            {secondary.label}
-          </a>
-        )}
+    <div class="ph__copy">
+      {crumbs.length > 0 && (
+        <nav class="ph__crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          {crumbs.map(c => (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={c.href}>{c.name}</a>
+            </>
+          ))}
+        </nav>
+      )}
+      <p class="b-eyebrow">{eyebrow}</p>
+      <h1 class="b-h1" set:html={keep(title)} />
+      {lede && <p class="b-lede" set:html={keep(lede)} />}
+      {(primary || secondary) && (
+        <div class="b-cta-row">
+          {primary && (
+            <a
+              href={primary.href}
+              class="b-btn b-btn--primary b-btn--lg"
+              data-track="cta_click"
+              data-track-location={primary.track ?? 'page_hero'}
+            >
+              {primary.label}
+            </a>
+          )}
+          {secondary && (
+            <a href={secondary.href} class="b-btn b-btn--ghost b-btn--lg">
+              {secondary.label}
+            </a>
+          )}
+        </div>
+      )}
+      {chips.length > 0 && (
+        <div class="b-chips ph__chips">
+          {chips.map(c => (
+            <span class="b-chip">{c}</span>
+          ))}
+        </div>
+      )}
+      <slot />
+    </div>
+    {media && (
+      <div class="ph__media">
+        <slot name="media" />
       </div>
     )}
-    {chips.length > 0 && (
-      <div class="b-chips ph__chips">
-        {chips.map(c => (
-          <span class="b-chip">{c}</span>
-        ))}
-      </div>
-    )}
-    <slot />
   </div>
 </section>
 
@@ -64,6 +75,39 @@ const { eyebrow, title, lede, primary, secondary, chips = [], crumbs = [] } = As
   }
   .ph .b-h1 {
     max-width: 20ch;
+  }
+  /* Con l'illustrazione la testata finisce sul marciapiede, come in home. */
+  .ph--media {
+    padding-bottom: 0;
+    border-bottom: 14px solid var(--b-green);
+    overflow: hidden;
+  }
+  .ph--media .ph__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .ph__media :global(.ph__photo) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--b-radius) var(--b-radius) 0 0;
+  }
+  .ph__copy {
+    min-width: 0;
+  }
+  @media (min-width: 1000px) {
+    .ph--media .ph__inner {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .ph--media .ph__copy {
+      align-self: center;
+      padding-bottom: clamp(2.5rem, 4vw, 4rem);
+    }
+    .ph--media .b-h1 {
+      font-size: clamp(2.8rem, 4.7vw, 4.4rem);
+    }
   }
   .ph .b-eyebrow,
   .ph .b-lede {

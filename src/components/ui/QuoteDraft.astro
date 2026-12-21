@@ -1,0 +1,86 @@
+---
+/** Il lavoro che l'AI prepara e una persona controlla. */
+---
+
+<div
+  class="qd"
+  role="img"
+  aria-label="Esempio: bozza di preventivo preparata dall’AI, da controllare prima dell’invio"
+>
+  <div class="qd__sheet qd__sheet--back"></div>
+  <div class="qd__sheet">
+    <p class="qd__t">Preventivo</p>
+    <p class="qd__s">Bozza preparata dall’AI</p>
+    <ul>
+      {['Sopralluogo', 'Materiali', 'Manodopera', 'Collaudo'].map((r, i) => (
+        <li>
+          <span>{r}</span>
+          <i style={`width:${[3, 4.2, 3.6, 2.8][i]}rem`} />
+        </li>
+      ))}
+    </ul>
+    <p class="qd__ok">Controlla e invia</p>
+  </div>
+</div>
+
+<style>
+  .qd {
+    position: relative;
+    width: min(88%, 23rem);
+    margin: 1.5rem auto 0;
+    color: #10291c;
+  }
+  .qd__sheet {
+    position: relative;
+    padding: 1.75rem 1.75rem 2rem;
+    background: #fff;
+    border: 2px solid #10291c;
+    border-bottom: 0;
+  }
+  .qd__sheet--back {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    background: var(--b-yellow);
+    transform: rotate(-4deg);
+    transform-origin: bottom left;
+  }
+  .qd p {
+    margin: 0;
+  }
+  .qd .qd__t {
+    font-size: 1.9rem;
+    font-weight: 850;
+    font-stretch: 78%;
+    line-height: 1;
+  }
+  .qd .qd__s {
+    margin-top: 0.35rem;
+    color: #3e5749;
+  }
+  .qd ul {
+    margin: 1.4rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .qd li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #d3dbd5;
+  }
+  .qd i {
+    height: 0.6rem;
+    border-radius: 3px;
+    background: #c9d3cb;
+  }
+  .qd .qd__ok {
+    padding: 0.8rem;
+    border-radius: 8px;
+    background: #17633d;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+  }
+</style>

@@ -2,6 +2,7 @@
 import { pillars, whatsappLink, phoneDisplay, phoneHref, email } from '../data/services';
 import { normalizePath, topicFor, TOPIC_VALUE } from '../data/cta';
 import { testimonials } from '../data/testimonials';
+import Founder from './ui/Founder.astro';
 import QuoteForm from './lead/QuoteForm.astro';
 
 const year = new Date().getFullYear();
@@ -29,10 +30,11 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
           Dicci cosa ti serve. Ti diciamo quanto costa.
         </h2>
         <p class="fcta__lede">
-          Entro 24 ore lavorative ti risponde Denis, che poi il progetto lo segue davvero. Per siti
-          ed e-commerce, dopo la chiamata vedi gratis una bozza della tua home e poi decidi. Se
-          preferisci parlarne subito, chiama o scrivi.
+          Rispondiamo entro 24 ore lavorative. Per siti ed{' '}
+          <span style="white-space:nowrap">e-commerce</span>, dopo la chiamata vedi gratis una bozza
+          della tua home e poi decidi.
         </p>
+        <Founder />
         <div class="b-cta-row">
           <a
             href={whatsappLink('Ciao Bitora, vorrei parlarvi di un progetto.')}
@@ -74,7 +76,7 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
     <div class="ftr__grid">
       <div class="ftr__brand">
         <a href="/" class="ftr__logo" aria-label="Bitora, home">
-          <img src="/bitora-mark.png" alt="" width="122" height="56" loading="lazy" />
+          Bitora
         </a>
         <p class="b-small">
           Siti, e-commerce, gestionali e app per aziende del Piemonte e di tutta Italia.
@@ -290,10 +292,11 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
   .ftr__logo {
     display: inline-block;
     margin-bottom: 1rem;
-  }
-  .ftr__logo img {
-    width: 122px;
-    height: auto;
+    font-size: 1.9rem;
+    font-weight: 900;
+    font-stretch: 82%;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
   .ftr__brand .b-small {
     max-width: 21rem;
