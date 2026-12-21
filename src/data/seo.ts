@@ -133,7 +133,10 @@ export function founderNode() {
     '@type': 'Person',
     '@id': FOUNDER_ID,
     name: 'Denis Cazzulo',
-    jobTitle: 'Fondatore e sviluppatore',
+    jobTitle: 'Titolare e sviluppatore',
+    description:
+      'Titolare e referente di Bitora. Laurea in Informatica (105/110) e master in intelligenza artificiale al Politecnico.',
+    knowsAbout: ['Sviluppo web', 'E-commerce', 'Software gestionali', 'Intelligenza artificiale'],
     worksFor: { '@id': ORG_ID },
     url: `${SITE}/chi-siamo/`,
     image: `${SITE}/denis-cazzulo.jpg`,
