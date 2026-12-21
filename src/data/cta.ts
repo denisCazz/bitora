@@ -19,6 +19,8 @@ const TOPIC_BY_PATH: Record<string, string> = {
   '/rapportini': 'interventi',
   '/ticketing': 'interventi',
   '/bitora-crm': 'crm',
+  '/siti-web-ristoranti': 'sito',
+  '/software-installatori': 'sistemi',
 };
 
 /** Da `?topic=` al valore del campo "argomento" salvato con la richiesta. */

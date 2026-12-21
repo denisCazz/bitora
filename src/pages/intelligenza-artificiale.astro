@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import { from } from '../data/pricing';
 ---
 
 <ServiceLanding
@@ -105,6 +106,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
       },
       {
         t: 'Primo automatismo',
+        price: from('ai'),
         time: '2–4 settimane',
         d: 'Mettiamo in produzione il caso con più impatto e misuriamo il tempo risparmiato.',
         bullets: [

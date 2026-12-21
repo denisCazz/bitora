@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import { prices, euro, from } from '../data/pricing';
 import AgriPromo from '../components/ui/AgriPromo.astro';
 ---
 
@@ -110,6 +111,7 @@ import AgriPromo from '../components/ui/AgriPromo.astro';
       },
       {
         t: 'Su misura',
+        price: from('gestionale'),
         time: 'primo modulo in 3–6 settimane',
         d: 'Il gestionale disegnato attorno ai tuoi processi, con i moduli che servono a te.',
         bullets: [
@@ -137,8 +139,7 @@ import AgriPromo from '../components/ui/AgriPromo.astro';
     },
     {
       question: 'Quanto costa un gestionale su misura?',
-      answer:
-        'Dipende da moduli e integrazioni. Con l’analisi gratuita definiamo una roadmap a fasi: parti dal modulo con più impatto e investi nel resto solo se vedi risultati.',
+      answer: `Il primo modulo parte da ${euro(prices.gestionale.from)}, IVA esclusa, e si usa da solo. Con l’analisi gratuita definiamo le fasi: parti dal modulo con più impatto e investi nel resto solo se vedi risultati.`,
     },
     {
       question: 'Quanto tempo serve per partire?',

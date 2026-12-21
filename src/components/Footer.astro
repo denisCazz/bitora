@@ -14,7 +14,7 @@ const topic = topicFor(path);
 const SOFTWARE = ['sistemi', 'interventi', 'crm', 'app', 'ai', 'agricole'];
 const voice = SOFTWARE.includes(topic ?? '')
   ? 'Mistral Impianti'
-  : path === '/'
+  : ['/', '/siti-web-ristoranti'].includes(path)
     ? 'Bar Chantilly Carmagnola'
     : 'Sartoria Kristina';
 const quote = testimonials.find(t => t.company === voice);
@@ -29,7 +29,8 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
           Dicci cosa ti serve. Ti diciamo quanto costa.
         </h2>
         <p class="fcta__lede">
-          Entro 24 ore lavorative ti risponde Denis, che poi il progetto lo segue davvero. Se
+          Entro 24 ore lavorative ti risponde Denis, che poi il progetto lo segue davvero. Per siti
+          ed e-commerce, dopo la chiamata vedi gratis una bozza della tua home e poi decidi. Se
           preferisci parlarne subito, chiama o scrivi.
         </p>
         <div class="b-cta-row">
@@ -110,6 +111,12 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
             <a href="/app-mobile/#sbarre-varchi">App Sbarre & Varchi</a>
           </li>
           <li>
+            <a href="/siti-web-ristoranti/">Ristoranti e bar</a>
+          </li>
+          <li>
+            <a href="/software-installatori/">Installatori</a>
+          </li>
+          <li>
             <a href="/aziende-agricole/">Aziende agricole</a>
           </li>
           <li>
@@ -152,6 +159,9 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
         <ul>
           <li>
             <a href="/lavori/">Lavori</a>
+          </li>
+          <li>
+            <a href="/prezzi/">Prezzi</a>
           </li>
           <li>
             <a href="/progetta/">Scopri cosa ti serve</a>

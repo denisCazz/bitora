@@ -37,7 +37,7 @@ const projectSchema = {
   '@type': 'CreativeWork',
   '@id': `${pageUrl}#project`,
   name: item.title,
-  headline: `${item.title}: ${item.subtitle}`,
+  headline: item.headline ?? `${item.title}: ${item.subtitle}`,
   description: item.problema,
   url: pageUrl,
   inLanguage: 'it-IT',
@@ -88,10 +88,9 @@ const topic = item.kinds.includes('software')
   />
 
   <section class="cs-hero">
-    <div class="b-glow-orb cs-hero__orb" aria-hidden="true"></div>
     <div class="b-shell cs-hero__inner">
       <a href="/lavori/" class="cs-back">
-        ← Tutti i lavori
+        Tutti i lavori
       </a>
       <div class="b-chips">
         {item.kinds.map(k => (
@@ -100,8 +99,8 @@ const topic = item.kinds.includes('software')
         <span class="b-chip">{item.location}</span>
         {item.isWip && <span class="b-chip cs-wip">In corso</span>}
       </div>
-      <h1 class="b-display cs-title">{item.title}</h1>
-      <p class="b-lede">{item.subtitle}</p>
+      <p class="cs-name">{item.title}</p>
+      <h1 class="b-h1 cs-title">{item.headline ?? `${item.title}: ${item.subtitle}`}</h1>
       {hasSite && (
         <div class="b-cta-row">
           <a href={item.siteUrl} target="_blank" rel="noopener" class="b-btn b-btn--light">
@@ -213,9 +212,7 @@ const topic = item.kinds.includes('software')
       <div class="b-card cs-cta">
         <div>
           <h2 class="b-h3">Ti serve qualcosa di simile?</h2>
-          <p class="b-text">
-            Raccontaci il tuo caso: ti rispondiamo entro 24 ore con un’idea concreta.
-          </p>
+          <p class="b-text">Raccontaci il tuo caso: ti rispondiamo entro 24 ore lavorative.</p>
         </div>
         <div class="b-cta-row">
           {item.kinds.includes('nfc') && (
@@ -238,7 +235,7 @@ const topic = item.kinds.includes('software')
             data-track="cta_click"
             data-track-location="case_study"
           >
-            Parliamone
+            Chiedi il tuo prezzo
           </a>
         </div>
       </div>
@@ -270,10 +267,6 @@ const topic = item.kinds.includes('software')
     overflow: hidden;
     padding: calc(72px + clamp(2.5rem, 6vw, 5rem)) 0 clamp(3rem, 6vw, 5rem);
   }
-  .cs-hero__orb {
-    top: -20rem;
-    right: -15rem;
-  }
   .cs-hero__inner {
     position: relative;
   }
@@ -292,8 +285,15 @@ const topic = item.kinds.includes('software')
     color: var(--b-accent);
     border-color: rgb(var(--b-acc) / 0.4);
   }
+  .cs-name {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--b-accent);
+  }
   .cs-title {
-    margin-top: 1.5rem;
+    max-width: 22ch;
+    margin-bottom: 2rem;
   }
   .cs-media {
     max-width: 1080px;

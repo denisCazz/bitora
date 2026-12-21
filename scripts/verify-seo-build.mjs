@@ -61,7 +61,6 @@ const bannedPaths = [
   '/siti-web-torino/',
   '/carmagnola/',
   '/grafica-digitale-social-media/',
-  '/prezzi/',
   '/progetto-fuoco/',
   '/settori/',
   '/settori/ristoranti/',

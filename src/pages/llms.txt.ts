@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { pillars } from '../data/services';
 import { getWork } from '../data/work';
 import { homeFaq } from '../data/faq';
+import { prices, care, euro } from '../data/pricing';
 import { testimonials } from '../data/testimonials';
 
 const SITE = 'https://bitora.it';
@@ -33,6 +34,21 @@ export const GET: APIRoute = () => {
 ## Servizi
 
 ${pillars.map(p => `- [${p.title}](${abs(p.href)}): ${p.short} (${p.bullets.join(', ')})`).join('\n')}
+
+## Prezzi di partenza (IVA esclusa)
+
+${Object.values(prices)
+  .map(p => `- ${p.name}: da ${euro(p.from)}, ${p.time}. ${p.includes}.`)
+  .join('\n')}
+- Assistenza mensile con hosting, backup e aggiornamenti: ${care.map(c => `${c.name} da ${euro(c.from)}`).join(', ')}
+
+Per siti ed e-commerce, dopo la call gratuita di 30 minuti Bitora prepara una bozza gratuita e senza impegno della home page. Il prezzo esatto è fisso, per fase, e viene comunicato per iscritto prima di iniziare. Dettagli: ${SITE}/prezzi/
+
+## Per settore
+
+- [Siti web per ristoranti, pizzerie e bar](${SITE}/siti-web-ristoranti/): menu digitale, prenotazioni, recensioni NFC; casi Garavella 7, D'Alina, Speedy Pizza, Bar Chantilly
+- [Software e siti per installatori e impiantisti](${SITE}/software-installatori/): preventivi con AI, rapportini, scadenze, magazzino; caso Mistral Impianti
+- [Gestionale per aziende agricole](${SITE}/aziende-agricole/)
 
 ## Piattaforme pronte
 

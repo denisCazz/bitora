@@ -110,6 +110,11 @@ function publishedSeedArticles(): PublicArticle[] {
   return SEED_ARTICLES.filter(article => article.status === 'PUBLISHED').map(mapSeedArticle);
 }
 
+/** Gli articoli che citano il listino seguono data/pricing.ts, non la copia nel database. */
+const pinnedArticles = new Map(
+  SEED_ARTICLES.filter(a => a.pinned).map(a => [a.slug, mapSeedArticle(a)])
+);
+
 export async function listPublishedArticles(): Promise<PublicArticle[]> {
   if (!isDatabaseConfigured()) return publishedSeedArticles();
   try {
@@ -120,7 +125,7 @@ export async function listPublishedArticles(): Promise<PublicArticle[]> {
     });
     const mapped = rows.flatMap(row => {
       try {
-        return [mapArticle(row)];
+        return [pinnedArticles.get(row.slug) ?? mapArticle(row)];
       } catch {
         return [];
       }
@@ -146,6 +151,8 @@ export async function getArticleBySlug(
   slug: string,
   options: { preview?: boolean; allowStatuses?: ArticleStatus[] } = {}
 ): Promise<PublicArticle | null> {
+  const pinned = pinnedArticles.get(slug);
+  if (pinned) return pinned;
   if (isDatabaseConfigured()) {
     try {
       const article = await getPrisma().article.findUnique({

@@ -1,3 +1,4 @@
+import { care, euro, prices } from '../../data/pricing';
 import type { ArticleContent, CtaVariant, EditorialTopic } from './types';
 
 export type SeedArticle = {
@@ -19,6 +20,8 @@ export type SeedArticle = {
   visualHints: string[];
   publishedAt?: string;
   generatedByAi?: boolean;
+  /** Il testo cita il listino: vale questa versione anche se nel database ce n'è un'altra. */
+  pinned?: boolean;
   sources: Array<{ title: string; url: string }>;
   content: ArticleContent;
 };
@@ -177,18 +180,16 @@ export const SEED_ARTICLES: SeedArticle[] = [
   },
   {
     slug: 'quanto-costa-sito-web-pmi',
+    pinned: true,
     title: 'Quanto costa un sito web per PMI nel 2026',
-    excerpt:
-      'Guida prezzi siti web PMI: fasce da €20/mese, tempi di consegna, cosa include un sito professionale e errori da evitare.',
+    excerpt: `Quanto costa un sito web nel 2026: landing da ${euro(prices.landing.from)}, sito vetrina da ${euro(prices.sito.from)}, e-commerce da ${euro(prices.shop.from)}. Tempi, cosa è compreso e su cosa non risparmiare.`,
     category: 'Siti Web',
     topic: 'web',
     status: 'PUBLISHED',
     angle: 'Il sito costa poco se deve esistere, di più se deve portare richieste.',
-    abstract:
-      'Un sito professionale per PMI parte da circa €20/mese. Business e su misura salgono quando servono catalogo, CRM e SEO locale vera. Ecco fasce, tempi e cosa non tagliare.',
+    abstract: `Un sito vetrina fatto da noi parte da ${euro(prices.sito.from)}, una landing page da ${euro(prices.landing.from)}. Si sale quando servono più lingue, prenotazioni o un catalogo. Ecco fasce, tempi e cosa non tagliare.`,
     seoTitle: 'Quanto costa un sito web per PMI nel 2026 | Bitora',
-    seoDescription:
-      'Prezzi siti web PMI 2026: fasce da €20/mese, tempi di consegna, inclusioni e errori da evitare. Preventivo Bitora Piemonte.',
+    seoDescription: `Prezzi dei siti web per PMI nel 2026: landing da ${euro(prices.landing.from)}, sito vetrina da ${euro(prices.sito.from)}. Tempi di consegna, cosa è compreso ed errori da evitare.`,
     coverImage: '/editorial/web-offer.png',
     coverAlt: 'Sito professionale mostrato su computer e smartphone',
     readTime: '6 min',
@@ -197,6 +198,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
     visualHints: ['responsive', 'seo-locale'],
     publishedAt: '2026-06-13T09:00:00.000Z',
     sources: [
+      { title: 'Prezzi Bitora', url: 'https://bitora.it/prezzi/' },
       { title: 'Siti web professionali Bitora', url: 'https://bitora.it/siti-web-professionali/' },
     ],
     content: {
@@ -204,7 +206,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
       blocks: [
         {
           type: 'signal',
-          heading: '€20/mese non è un sito: è il piano minimo per esserci',
+          heading: 'Un sito che costa poco e non porta richieste è caro',
           body: 'Landing in due settimane o vetrina con SEO locale: il prezzo segue l’obiettivo, non il numero di pagine decorative.',
           seconds: 60,
           stageId: 'signal',
@@ -227,9 +229,11 @@ export const SEED_ARTICLES: SeedArticle[] = [
         {
           type: 'list',
           items: [
-            'Essenziale: da €20/mese — fino a 5 pagine, hosting, SSL, SEO base.',
-            'Business: da €49/mese — pagine illimitate, blog, e-commerce, CRM.',
-            'Premium su misura: preventivo per design e funzioni custom.',
+            `Landing page: da ${euro(prices.landing.from)}. ${prices.landing.includes}.`,
+            `Sito vetrina: da ${euro(prices.sito.from)}. ${prices.sito.includes}.`,
+            `Sito evoluto: da ${euro(prices.sitoEvoluto.from)}. ${prices.sitoEvoluto.includes}.`,
+            `E-commerce: da ${euro(prices.shop.from)}. ${prices.shop.includes}.`,
+            `Assistenza con hosting e backup: da ${euro(care[0].from)} al mese. Tutti i prezzi sono di partenza, IVA esclusa.`,
           ],
           stageId: 'deep',
         },
@@ -241,7 +245,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
         },
         {
           type: 'paragraph',
-          html: 'Landing page: 7–14 giorni. Sito vetrina: 2–4 settimane. E-commerce o integrazioni: 3–6 settimane. I tempi dipendono da testi, foto e feedback.',
+          html: 'Landing page: 7–14 giorni. Sito vetrina: 2–4 settimane. E-commerce: 3–8 settimane. I tempi dipendono da testi, foto e feedback.',
           stageId: 'deep',
         },
         {
@@ -266,7 +270,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
         },
         {
           type: 'paragraph',
-          html: 'Per il territorio piemontese valuta la <a href="/siti-web-professionali/">SEO locale</a> e la guida <a href="/blog/web-design-carmagnola-2025/">web design Carmagnola</a>.',
+          html: 'Per il territorio piemontese guarda il <a href="/prezzi/">listino completo</a>, la <a href="/siti-web-professionali/">SEO locale</a> e la guida <a href="/blog/web-design-carmagnola-2025/">web design Carmagnola</a>.',
           stageId: 'act',
         },
         {
@@ -290,13 +294,12 @@ export const SEED_ARTICLES: SeedArticle[] = [
           items: [
             {
               question: 'Quanto costa un sito web professionale per una PMI nel 2026?',
-              answer:
-                'Da circa €20/mese per l’essenziale fino a €49+/mese per business. Su misura ha preventivo dedicato.',
+              answer: `Con Bitora una landing page parte da ${euro(prices.landing.from)}, un sito vetrina fino a 8 pagine da ${euro(prices.sito.from)} e un sito evoluto da ${euro(prices.sitoEvoluto.from)}, IVA esclusa.`,
             },
             {
               question: 'Quanto tempo serve per realizzare un sito web?',
               answer:
-                'Landing 7–14 giorni. Sito completo 2–6 settimane, in base a contenuti e revisioni.',
+                'Landing 7–14 giorni. Sito vetrina 2–4 settimane, in base a contenuti e revisioni.',
             },
           ],
         },

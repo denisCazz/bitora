@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import { prices, euro, from } from '../data/pricing';
 import B2bEcommerceLeadSection from '../components/ui/B2bEcommerceLeadSection.astro';
 ---
 
@@ -96,12 +97,14 @@ import B2bEcommerceLeadSection from '../components/ui/B2bEcommerceLeadSection.as
     items: [
       {
         t: 'Shop essenziale',
+        price: from('shop'),
         time: '3–4 settimane',
         d: 'Per chi vende un catalogo contenuto e vuole partire rapidamente.',
         bullets: ['Fino a 100 prodotti', 'Pagamenti e spedizioni', 'Email automatiche'],
       },
       {
         t: 'E-commerce su misura',
+        price: from('ecommerce'),
         time: '4–8 settimane',
         d: 'Catalogo ampio, filtri avanzati e integrazione con i tuoi strumenti.',
         bullets: [
@@ -113,6 +116,7 @@ import B2bEcommerceLeadSection from '../components/ui/B2bEcommerceLeadSection.as
       },
       {
         t: 'B2B & multi-canale',
+        price: from('b2b'),
         time: '6–12 settimane',
         d: 'Per produttori e distributori che vendono a privati e rivenditori.',
         bullets: [
@@ -142,8 +146,7 @@ import B2bEcommerceLeadSection from '../components/ui/B2bEcommerceLeadSection.as
     },
     {
       question: 'Quanto costa un e-commerce?',
-      answer:
-        'Dipende da catalogo, integrazioni e funzioni. Dopo la call gratuita ricevi un preventivo modulare a prezzo fisso: parti dall’essenziale e aggiungi il resto quando serve.',
+      answer: `Uno shop fino a 100 prodotti parte da ${euro(prices.shop.from)}, un e-commerce su misura da ${euro(prices.ecommerce.from)}, un portale B2B da ${euro(prices.b2b.from)}, IVA esclusa. Dopo la call gratuita ricevi un prezzo fisso: parti dall’essenziale e aggiungi il resto quando serve.`,
     },
     {
       question: 'Shopify, WooCommerce o su misura?',

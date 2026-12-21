@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import ServiceLanding from '../components/ui/ServiceLanding.astro';
+import { prices, euro, from } from '../data/pricing';
 ---
 
 <ServiceLanding
@@ -99,12 +100,14 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
     items: [
       {
         t: 'App per il team',
+        price: from('appTeam'),
         time: 'primo rilascio in 4–8 settimane',
         d: 'Per tecnici, agenti e dipendenti: rapportini, ordini, presenze, accessi.',
         bullets: ['Distribuzione privata', 'Offline e sincronizzazione', 'Collegata al gestionale'],
       },
       {
         t: 'App per i clienti',
+        price: from('appClienti'),
         time: '6–12 settimane',
         d: 'Fidelizzazione, prenotazioni, ordini e notifiche per chi compra da te.',
         bullets: ['Pubblicata sugli store', 'Notifiche push', 'Pagamenti in app', 'Area personale'],
@@ -139,8 +142,7 @@ import ServiceLanding from '../components/ui/ServiceLanding.astro';
     },
     {
       question: 'Quanto costa sviluppare un’app?',
-      answer:
-        'Dipende da funzioni, integrazioni e backend. Dopo la call gratuita ricevi una proposta a fasi con un primo rilascio utilizzabile e costi chiari.',
+      answer: `Un’app per il team parte da ${euro(prices.appTeam.from)}, un’app per i clienti pubblicata sugli store da ${euro(prices.appClienti.from)}, IVA esclusa. Dopo la call gratuita ricevi una proposta a fasi, con un primo rilascio utilizzabile e un prezzo fisso.`,
     },
     {
       question: 'Pubblicate voi sugli store?',

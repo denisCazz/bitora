@@ -15,6 +15,8 @@ interface WorkMeta {
   mock?: 'dashboard' | 'phone' | 'access';
   og?: string;
   kinds: WorkKind[];
+  /** Cosa abbiamo fatto e per chi, in una riga: è il titolo del caso. */
+  headline?: string;
 }
 
 const meta: Record<string, WorkMeta> = {
@@ -22,20 +24,72 @@ const meta: Record<string, WorkMeta> = {
     shot: '/work/shopnfc.webp',
     og: '/og/shopnfc.jpg',
     kinds: ['ecommerce', 'nfc'],
+    headline: 'Un negozio online di tessere e tag NFC, per privati e rivenditori',
   },
-  ricambixstufe: { shot: '/work/ricambixstufe.webp', kinds: ['ecommerce'] },
-  'garavella-7-gestionale': { mock: 'dashboard', kinds: ['software'] },
-  'garavella-7': { shot: '/work/garavella-7.webp', kinds: ['siti'] },
-  'mistral-gestionale': { mock: 'dashboard', kinds: ['software'] },
-  dalina: { shot: '/work/dalina.webp', kinds: ['siti'] },
-  'simone-contegiacomo': { shot: '/work/simone-contegiacomo.webp', kinds: ['siti'] },
-  'sergio-contegiacomo': { shot: '/work/sergio-contegiacomo.webp', kinds: ['siti', 'nfc'] },
-  'mistral-impianti': { shot: '/work/mistral-impianti.webp', kinds: ['siti', 'nfc'] },
-  'agriturismo-la-natura': { shot: '/work/agriturismo-la-natura.webp', kinds: ['siti'] },
-  'sartoria-kristina': { shot: '/work/sartoria-kristina.webp', kinds: ['siti', 'nfc'] },
-  'speedy-pizza': { shot: '/work/speedy-pizza.webp', kinds: ['siti', 'nfc'] },
-  'bar-chantilly': { shot: '/work/bar-chantilly.webp', kinds: ['siti', 'nfc'] },
-  'barbara-toffano': { kinds: ['siti', 'ecommerce'] },
+  ricambixstufe: {
+    shot: '/work/ricambixstufe.webp',
+    kinds: ['ecommerce'],
+    headline: 'Un e-commerce per trovare il ricambio giusto della stufa',
+  },
+  'garavella-7-gestionale': {
+    mock: 'dashboard',
+    kinds: ['software'],
+    headline: 'Magazzino, menu, cassa e presenze di un bar in un solo gestionale',
+  },
+  'garavella-7': {
+    shot: '/work/garavella-7.webp',
+    kinds: ['siti'],
+    headline: 'Il sito di un bar con il menu che si aggiorna da solo',
+  },
+  'mistral-gestionale': {
+    mock: 'dashboard',
+    kinds: ['software'],
+    headline: 'Il gestionale di un’azienda di impianti, con i preventivi preparati dall’AI',
+  },
+  dalina: {
+    shot: '/work/dalina.webp',
+    kinds: ['siti'],
+    headline: 'Il sito di un ristorante pizzeria nel Roero, con il menu online',
+  },
+  'simone-contegiacomo': {
+    shot: '/work/simone-contegiacomo.webp',
+    kinds: ['siti'],
+    headline: 'Il sito personale di un professionista della finanza a Bra',
+  },
+  'sergio-contegiacomo': {
+    shot: '/work/sergio-contegiacomo.webp',
+    kinds: ['siti', 'nfc'],
+    headline: 'Il sito di un consulente patrimoniale di Bra, con biglietti da visita NFC',
+  },
+  'mistral-impianti': {
+    shot: '/work/mistral-impianti.webp',
+    kinds: ['siti', 'nfc'],
+    headline: 'Il sito di un’azienda di impianti elettrici e antincendio',
+  },
+  'agriturismo-la-natura': {
+    shot: '/work/agriturismo-la-natura.webp',
+    kinds: ['siti'],
+    headline: 'Il sito in più lingue di un agriturismo a Savigliano',
+  },
+  'sartoria-kristina': {
+    shot: '/work/sartoria-kristina.webp',
+    kinds: ['siti', 'nfc'],
+    headline: 'Il sito di una sartoria di Carmagnola, con le creazioni in vetrina',
+  },
+  'speedy-pizza': {
+    shot: '/work/speedy-pizza.webp',
+    kinds: ['siti', 'nfc'],
+    headline: 'Il sito di una pizzeria con menu online e recensioni a un tocco',
+  },
+  'bar-chantilly': {
+    shot: '/work/bar-chantilly.webp',
+    kinds: ['siti', 'nfc'],
+    headline: 'Il sito di un bar tabacchi storico, con menu e recensioni NFC',
+  },
+  'barbara-toffano': {
+    kinds: ['siti', 'ecommerce'],
+    headline: 'Marchio e sito web per una professionista',
+  },
 };
 
 export type WorkItem = CaseStudy & WorkMeta;

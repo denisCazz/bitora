@@ -1,13 +1,14 @@
+import { prices, euro } from './pricing';
+
 export const homeFaq = [
   {
     question: 'Quanto costa un progetto con Bitora?',
-    answer:
-      'Dipende da cosa serve davvero. Dopo una call gratuita di 30 minuti ricevi un preventivo diviso in fasi: parti da ciò che porta risultati subito e decidi tu se e quando proseguire.',
+    answer: `Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}, IVA esclusa. Dopo una call gratuita di 30 minuti ricevi il prezzo esatto, fisso e diviso in fasi, e per siti ed e-commerce anche una bozza gratuita della tua home: decidi tu se e quando proseguire.`,
   },
   {
     question: 'In quanto tempo è pronto?',
     answer:
-      'Una landing page in 1–2 settimane, un sito completo in 2–6 settimane, un e-commerce in 3–8. Per gestionali e app rilasciamo il primo modulo utilizzabile in poche settimane e poi cresciamo per fasi.',
+      'Una landing page in 1–2 settimane, un sito vetrina in 2–4 settimane, un e-commerce in 3–8. Per gestionali e app rilasciamo il primo modulo utilizzabile in poche settimane e poi cresciamo per fasi.',
   },
   {
     question: 'Lavorate solo in Piemonte?',

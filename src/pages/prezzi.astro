@@ -1,0 +1,377 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
+import { prices, care, euro, from, offerNode, type PriceId } from '../data/pricing';
+import { ORG_ID } from '../data/seo';
+
+const groups: { title: string; ids: PriceId[] }[] = [
+  { title: 'Siti web', ids: ['landing', 'sito', 'sitoEvoluto'] },
+  { title: 'E-commerce', ids: ['shop', 'ecommerce', 'b2b'] },
+  { title: 'Software, app e AI', ids: ['ai', 'gestionale', 'appTeam', 'appClienti'] },
+];
+
+const more = [
+  {
+    t: 'Quante cose deve fare',
+    d: 'Prenotazioni, pagamenti, aree riservate, più lingue. È la voce che pesa di più.',
+  },
+  {
+    t: 'Con cosa deve parlare',
+    d: 'Collegare un gestionale, un magazzino o un corriere richiede tempo e prove.',
+  },
+  {
+    t: 'Da dove si parte',
+    d: 'Testi, foto e dati già in ordine fanno risparmiare. Se mancano li prepariamo insieme.',
+  },
+];
+
+const ask = [
+  {
+    q: 'Il prezzo è fisso o può salire?',
+    a: 'Fisso, scritto per ogni fase. Se vuoi aggiungere qualcosa, sai quanto costa prima.',
+  },
+  {
+    q: 'Testi, SEO locale e scheda Google sono compresi?',
+    a: 'Sì, in ogni sito vetrina. Spesso sono le voci che mancano nel preventivo più basso.',
+  },
+  {
+    q: 'Vedo qualcosa prima di firmare?',
+    a: 'Sì. Per siti ed e-commerce, dopo la chiamata ti prepariamo una bozza della tua home, gratis. Se non ti convince, non ci devi niente.',
+  },
+  {
+    q: 'Dominio, codice e dati sono miei?',
+    a: 'Sì. Se un giorno cambi fornitore ti consegniamo tutto.',
+  },
+  {
+    q: 'Con chi parlo quando ho un problema?',
+    a: 'Con Denis, che il progetto lo ha seguito dall’inizio. Al telefono o su WhatsApp.',
+  },
+  {
+    q: 'Posso vedere siti che avete già fatto?',
+    a: 'Sì, sono online, con il nome del cliente.',
+  },
+];
+
+const faq = [
+  {
+    question: 'Quanto costa un sito web per una piccola attività?',
+    answer: `Con Bitora una landing page parte da ${euro(prices.landing.from)} e un sito vetrina fino a 8 pagine da ${euro(prices.sito.from)}, IVA esclusa. Sono compresi testi, SEO locale e scheda Google. Il prezzo esatto lo ricevi per iscritto dopo una call gratuita di 30 minuti.`,
+  },
+  {
+    question: 'La bozza gratuita mi impegna?',
+    answer:
+      'No. Dopo la call gratuita di 30 minuti prepariamo una bozza della tua home page, per siti ed e-commerce. La guardi con il prezzo davanti e decidi: se non ti convince, non ci devi niente.',
+  },
+  {
+    question: 'Quanto costa un e-commerce?',
+    answer: `Uno shop fino a 100 prodotti parte da ${euro(prices.shop.from)}, un e-commerce su misura da ${euro(prices.ecommerce.from)} e un portale B2B con listini per cliente da ${euro(prices.b2b.from)}, IVA esclusa. Le commissioni di Stripe o PayPal le paghi direttamente a loro.`,
+  },
+  {
+    question: 'Quanto costa un gestionale su misura?',
+    answer: `Il primo modulo parte da ${euro(prices.gestionale.from)}, IVA esclusa, ed è utilizzabile da solo: per esempio i preventivi, il magazzino o gli interventi. Gli altri moduli si aggiungono dopo, solo se servono.`,
+  },
+  {
+    question: 'Ci sono costi ogni mese?',
+    answer: `L’assistenza con hosting, backup e aggiornamenti parte da ${euro(care[0].from)} al mese per un sito, ${euro(care[1].from)} per un e-commerce e ${euro(care[2].from)} per gestionali e app, IVA esclusa. Se hai già un tuo hosting possiamo usare quello.`,
+  },
+  {
+    question: 'Usate l’intelligenza artificiale?',
+    answer:
+      'Sì, per le parti ripetitive. È anche così che riusciamo a tenere bassi i prezzi di partenza e brevi i tempi. Quello che pubblichiamo lo controlla sempre una persona, che ne risponde.',
+  },
+  {
+    question: 'Perché dovrei spendere di più di un sito fai da te?',
+    answer:
+      'Se ti basta essere online, un sito fai da te va bene. Un sito fatto da noi serve quando deve portarti chiamate, prenotazioni o ordini: testi, velocità, posizionamento in zona e percorso verso il contatto sono la parte che non trovi in un modello.',
+  },
+];
+
+const url = 'https://bitora.it/prezzi/';
+const schema = [
+  {
+    '@type': 'OfferCatalog',
+    '@id': `${url}#listino`,
+    name: 'Prezzi Bitora',
+    url,
+    provider: { '@id': ORG_ID },
+    itemListElement: groups.flatMap(g => g.ids).map(offerNode),
+  },
+];
+---
+
+<Layout
+  title="Prezzi: quanto costa un sito o un e-commerce | Bitora"
+  description={`Siti web ${from('sito')}, e-commerce ${from('shop')}, gestionali su misura ${from('gestionale')}. Prezzi di partenza, tempi e cosa è compreso. Bitora, Carmagnola (TO).`}
+  schema={schema}
+>
+  <BreadcrumbListSchema
+    crumbs={[
+      { name: 'Home', item: 'https://bitora.it/' },
+      { name: 'Prezzi', item: url },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Prezzi"
+    title='Quanto costa un sito, un <span style="white-space:nowrap">e-commerce</span> o un gestionale'
+    lede={`Un sito vetrina parte da ${euro(prices.sito.from)}, un e-commerce da ${euro(prices.shop.from)}, il primo modulo di un gestionale da ${euro(prices.gestionale.from)}. Il prezzo esatto è fisso e lo sai prima di cominciare. Per siti ed e-commerce vedi gratis anche la bozza della tua home.`}
+    crumbs={[{ name: 'Prezzi', href: '/prezzi/' }]}
+    primary={{ label: 'Chiedi il tuo prezzo', href: '#preventivo', track: 'prezzi_hero' }}
+    secondary={{ label: 'Guarda il listino', href: '#listino' }}
+  />
+
+  <section class="b-section" id="listino">
+    <div class="b-shell">
+      <div class="b-head">
+        <h2 class="b-h2">Da quanto si parte</h2>
+        <p class="b-text">Prezzi di partenza, IVA esclusa.</p>
+      </div>
+      <table class="pl">
+        <thead>
+          <tr>
+            <th scope="col">Cosa</th>
+            <th scope="col">Cosa comprende</th>
+            <th scope="col">Tempi</th>
+            <th scope="col">Prezzo</th>
+          </tr>
+        </thead>
+        {groups.map(g => (
+          <tbody>
+            <tr class="pl__group">
+              <th scope="rowgroup" colspan="4">
+                {g.title}
+              </th>
+            </tr>
+            {g.ids.map(id => (
+              <tr>
+                <th scope="row">
+                  <a href={prices[id].href}>{prices[id].name}</a>
+                </th>
+                <td class="pl__inc">{prices[id].includes}</td>
+                <td class="pl__time">{prices[id].time}</td>
+                <td class="pl__price">{from(id)}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  </section>
+
+  <section class="b-section b-dark ask">
+    <div class="b-shell">
+      <div class="b-head">
+        <h2 class="b-h2">Sei domande da fare a chi ti manda un preventivo</h2>
+        <p class="b-lede">Falle a tutti, anche a noi. Queste sono le nostre risposte.</p>
+      </div>
+      <dl class="ask__list">
+        {ask.map(x => (
+          <div>
+            <dt class="b-h3">{x.q}</dt>
+            <dd>{x.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="b-cta-row">
+        <a
+          href="#preventivo"
+          class="b-btn b-btn--primary b-btn--lg"
+          data-track="cta_click"
+          data-track-location="prezzi_confronto"
+        >
+          Chiedi il tuo prezzo
+        </a>
+        <a href="/lavori/" class="b-btn b-btn--ghost b-btn--lg">
+          Guarda i lavori
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-section b-section--alt">
+    <div class="b-shell care">
+      <div>
+        <h2 class="b-h2">Dopo il lancio non resti solo</h2>
+        <p class="b-lede">
+          Hosting, backup, aggiornamenti e una persona che risponde su WhatsApp. Se hai già il tuo
+          hosting possiamo usare quello.
+        </p>
+      </div>
+      <dl>
+        {care.map(c => (
+          <div>
+            <dt>{c.name}</dt>
+            <dd>da {euro(c.from)} al mese</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="b-section">
+    <div class="b-shell">
+      <h2 class="b-h2">Cosa fa salire il prezzo</h2>
+      <dl class="txt">
+        {more.map(m => (
+          <div>
+            <dt class="b-h3">{m.t}</dt>
+            <dd>{m.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <FaqList items={faq} title="Domande sui prezzi" />
+</Layout>
+
+<style>
+  .b-head .b-text {
+    margin-top: 1rem;
+  }
+  .pl {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .pl th,
+  .pl td {
+    padding: 1.1rem 1.5rem 1.1rem 0;
+    border-bottom: 1px solid var(--b-line);
+    vertical-align: baseline;
+  }
+  .pl thead th {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--b-fg-2);
+  }
+  .pl__group th {
+    padding-top: 2.75rem;
+    font-family: var(--f-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-stretch: 82%;
+    border-bottom: 2px solid var(--b-fg);
+  }
+  .pl th[scope='row'] {
+    width: 24%;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .pl th a {
+    color: var(--b-fg);
+  }
+  .pl__time {
+    white-space: nowrap;
+    color: var(--b-fg-2);
+  }
+  .pl .pl__price {
+    padding-right: 0;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--b-fg);
+  }
+  .pl thead th:last-child {
+    padding-right: 0;
+    text-align: right;
+  }
+  @media (max-width: 759px) {
+    .pl,
+    .pl tbody {
+      display: block;
+    }
+    .pl thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .pl tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.3rem 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--b-line);
+    }
+    .pl tr.pl__group {
+      padding: 2.25rem 0 0.6rem;
+      border-bottom: 2px solid var(--b-fg);
+    }
+    .pl th,
+    .pl th[scope='row'],
+    .pl td,
+    .pl .pl__group th {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    .pl .pl__price {
+      grid-area: 1 / 2;
+      font-size: 1.2rem;
+    }
+    .pl__inc,
+    .pl__time {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .care {
+    display: grid;
+    gap: 2.5rem;
+  }
+  @media (min-width: 960px) {
+    .care {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+  }
+  .care dl {
+    margin: 0;
+  }
+  .care dl div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--b-line);
+    font-size: 1.15rem;
+  }
+  .care dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .ask {
+    background: #0f3d28;
+  }
+  .txt,
+  .ask__list {
+    display: grid;
+    gap: 2rem 3rem;
+    margin: 2rem 0 0;
+  }
+  .ask__list {
+    margin: 0 0 2.75rem;
+  }
+  @media (min-width: 760px) {
+    .txt {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .ask__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .txt dd,
+  .ask__list dd {
+    max-width: 34rem;
+    margin: 0.4rem 0 0;
+    color: var(--b-fg-2);
+  }
+</style>

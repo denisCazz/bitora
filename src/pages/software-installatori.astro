@@ -1,0 +1,95 @@
+---
+export const prerender = true;
+import SectorPage from '../components/ui/SectorPage.astro';
+import { from, prices, euro } from '../data/pricing';
+---
+
+<SectorPage
+  path="/software-installatori/"
+  name="Siti e software per installatori"
+  seo={{
+    title: 'Software e siti per installatori e impiantisti | Bitora',
+    description:
+      'Preventivi, rapportini, scadenze e magazzino in un gestionale fatto per chi installa e ripara impianti. Il caso di Mistral Impianti e i prezzi di partenza.',
+  }}
+  hero={{
+    title: 'Meno sere in ufficio a scrivere preventivi',
+    lede: 'Preventivi, rapportini, scadenze e magazzino in un posto solo, e un sito che ti fa sembrare serio quanto sei. Lo facciamo per impiantisti, installatori e centri assistenza.',
+  }}
+  casesTitle="Chi lavora con gli impianti lo usa già"
+  cases={[
+    {
+      slug: 'mistral-gestionale',
+      need: 'Preventivi scritti da zero, documenti sparsi in cartelle, scadenze tenute a memoria.',
+      done: [
+        'L’AI prepara la bozza del preventivo dai lavori simili, l’ufficio la controlla',
+        'Rapportini d’intervento con firma e magazzino con codici a barre dal telefono',
+        'Avvisi automatici via email prima delle scadenze',
+      ],
+    },
+    {
+      slug: 'mistral-impianti',
+      need: 'Un’azienda di impianti attiva dal 1988, con un sito che non le rendeva giustizia.',
+      done: [
+        'Sito con servizi, storia e certificazioni in evidenza',
+        'Tessere NFC per lasciare i contatti in fiera e nei sopralluoghi',
+      ],
+    },
+    {
+      slug: 'ricambixstufe',
+      need: 'Tecnici e clienti che cercano il ricambio giusto per codice o per modello di stufa.',
+      done: [
+        'Catalogo con ricerca per marca, modello e compatibilità',
+        'Ordini e pagamenti online, a ogni ora',
+        'Collegamento per rivenditori e centri assistenza',
+      ],
+    },
+  ]}
+  needsTitle="Da dove puoi partire, e da quanto"
+  needs={[
+    {
+      t: 'Il sito dell’azienda',
+      d: 'Servizi, lavori fatti, certificazioni e richiesta di sopralluogo. Con SEO per la tua zona.',
+      price: from('sito'),
+      href: '/siti-web-professionali/',
+    },
+    {
+      t: 'I preventivi più veloci',
+      d: 'Una bozza pronta a partire dai lavori che hai già fatto. Tu controlli e invii.',
+      price: from('ai'),
+      href: '/intelligenza-artificiale/',
+    },
+    {
+      t: 'Il primo modulo del gestionale',
+      d: 'Interventi, magazzino o scadenze: scegli quello che oggi ti fa perdere più tempo.',
+      price: from('gestionale'),
+      href: '/sistemi-aziendali/',
+    },
+  ]}
+  faq={[
+    {
+      question: 'Quanto costa un gestionale per installatori?',
+      answer: `Il primo modulo su misura parte da ${euro(prices.gestionale.from)}, IVA esclusa, e si usa da solo. Se ti servono solo interventi e rapportini puoi partire dalla nostra piattaforma già pronta: chiedi una demo e ti diciamo il prezzo.`,
+    },
+    {
+      question: 'I tecnici devono essere bravi col telefono?',
+      answer:
+        'No. In cantiere vedono solo quello che serve: l’intervento, le foto, i materiali e la firma del cliente. Li formiamo noi all’inizio.',
+    },
+    {
+      question: 'Il preventivo fatto con l’AI è affidabile?',
+      answer:
+        'È una bozza. Parte dai tuoi documenti e dai lavori simili già fatti, poi una persona dell’ufficio la controlla, la corregge e decide se inviarla.',
+    },
+    {
+      question: 'Posso tenere il programma di fatturazione che uso?',
+      answer:
+        'Di solito sì: se permette di importare o scambiare dati lo colleghiamo. Lo verifichiamo prima di farti il prezzo.',
+    },
+    {
+      question: 'Dove lavorate?',
+      answer:
+        'Abbiamo sede a Carmagnola (TO) e possiamo venire in azienda nelle province di Torino e Cuneo. Con le altre lavoriamo da remoto in tutta Italia.',
+    },
+  ]}
+/>
