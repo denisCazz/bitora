@@ -47,7 +47,6 @@ const NAMES: Record<string, string> = {
   ricambixstufe: 'RicambiXStufe',
   'mistral-impianti': 'Mistral Impianti',
   'mistral-gestionale': 'Mistral Impianti',
-  'accessi-aziendali-franchina': 'Società Agricola Franchina',
   'simone-contegiacomo': 'Simone Contegiacomo',
   'sergio-contegiacomo': 'Sergio Contegiacomo',
   'agriturismo-la-natura': 'Agriturismo La Natura',
@@ -55,11 +54,11 @@ const NAMES: Record<string, string> = {
 const BY_SECTOR: Record<SectorId, string[]> = {
   ristorazione: ['speedy-pizza', 'bar-chantilly', 'dalina'],
   negozio: ['sartoria-kristina', 'bar-chantilly'],
-  b2b: ['ricambixstufe', 'mistral-impianti', 'accessi-aziendali-franchina'],
-  tecnici: ['mistral-gestionale', 'accessi-aziendali-franchina'],
+  b2b: ['ricambixstufe', 'mistral-impianti'],
+  tecnici: ['mistral-gestionale', 'mistral-impianti'],
   professionista: ['simone-contegiacomo', 'sergio-contegiacomo'],
   ospitalita: ['agriturismo-la-natura', 'dalina'],
-  altro: ['garavella-7-gestionale', 'mistral-gestionale', 'accessi-aziendali-franchina'],
+  altro: ['garavella-7-gestionale', 'mistral-gestionale'],
 };
 const QUOTE_COMPANY: Record<string, string> = {
   'speedy-pizza': 'Speedy Pizza',
@@ -247,6 +246,13 @@ const config = {
         <p class="st__proof-title">Vicino a te l’hanno già fatto</p>
         <ul data-st-proof-list></ul>
       </div>
+
+      <p class="st__sector-link" data-st-sector-link="ospitalita" hidden>
+        Hai un agriturismo o un’azienda agricola?{' '}
+        <a href="/aziende-agricole/" data-track="cta_click" data-track-location="studio_agricole">
+          Guarda cosa facciamo per le aziende agricole →
+        </a>
+      </p>
 
       <div class="st__close">
         <p class="st__almost">
@@ -800,6 +806,19 @@ const config = {
     color: var(--b-fg-3);
     white-space: nowrap;
   }
+  .st__sector-link {
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+    color: var(--b-fg-2);
+  }
+  .st__sector-link a {
+    color: var(--b-cyan);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .st__sector-link a:hover {
+    text-decoration: underline;
+  }
   .st__proof {
     margin: 0 0 1rem;
     padding: 0.85rem 0.95rem;
@@ -1316,6 +1335,9 @@ const config = {
         list.appendChild(li);
       });
       proofBox.hidden = !proof.length;
+      root.querySelectorAll<HTMLElement>('[data-st-sector-link]').forEach(el => {
+        el.hidden = el.dataset.stSectorLink !== p.sector;
+      });
       show('result');
       setProgress(80);
       hintText.textContent = 'Tocca i pezzi per aggiungerli o toglierli · trascina per ruotare';

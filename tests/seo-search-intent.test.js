@@ -106,13 +106,11 @@ test.describe('Organic search intent', () => {
     await expect(page.getByText(/zero commissioni/i).first()).toBeVisible();
   });
 
-  test('Sbarre Franchina case study exposes step-by-step promotional walkthrough without tokens or subscriptions', async ({
-    page,
-  }) => {
-    await page.goto('/progetti/accessi-aziendali-franchina/');
-    await expect(page.locator('h1')).toContainText(/accessi aziendali/i);
-    await expect(page.locator('#passo-dopo-passo')).toBeVisible();
-    await expect(page.locator('#zero-token')).toBeVisible();
-    await expect(page.getByText(/senza comprare token e senza abbonamenti/i).first()).toBeVisible();
+  test('archived access case study redirects to the farms page', async ({ request }) => {
+    const res = await request.get('/progetti/accessi-aziendali-franchina/', {
+      maxRedirects: 0,
+    });
+    expect(res.status()).toBe(301);
+    expect(res.headers()['location']).toContain('/aziende-agricole/');
   });
 });

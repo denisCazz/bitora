@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import StudioSection from '../studio/StudioSection.astro';
 import PageHero from './PageHero.astro';
 import ProjectCard from './ProjectCard.astro';
+import AccessMock from './AccessMock.astro';
 import FaqList from './FaqList.astro';
 import ServiceSchema from '../schema/Service.astro';
 import BreadcrumbListSchema from '../schema/BreadcrumbList.astro';
@@ -30,7 +31,21 @@ export interface Props {
   signals: { title: string; items: Item[] };
   deliverables: { title: string; lede?: string; items: Item[] };
   formats?: { title: string; items: { t: string; time: string; d: string; bullets: string[] }[] };
-  feature?: { slug: string; eyebrow: string; title: string; text: string; points: string[] };
+  /**
+   * Caso o piattaforma in evidenza: con `slug` mostra la card del progetto e il link
+   * al caso; senza, mostra il mockup della piattaforma e il link `href` (se presente).
+   */
+  feature?: {
+    slug?: string;
+    id?: string;
+    mock?: 'access';
+    href?: string;
+    linkLabel?: string;
+    eyebrow: string;
+    title: string;
+    text: string;
+    points: string[];
+  };
   projects: string[];
   steps?: (Item & { n: string })[];
   stack?: string[];
@@ -73,7 +88,8 @@ const {
 const current = pillars.find(p => p.id === pillar)!;
 const others = pillars.filter(p => p.id !== pillar);
 const work = getWorkBySlugs(projects);
-const featureWork = feature ? getWorkBySlugs([feature.slug])[0] : undefined;
+const featureWork = feature?.slug ? getWorkBySlugs([feature.slug])[0] : undefined;
+const featureHref = featureWork ? `/progetti/${featureWork.slug}/` : feature?.href;
 const ctaHref = `/contattaci/?topic=${topic}`;
 // Ogni pagina servizio apre lo Studio con il suo modulo già montato.
 const STUDIO: Record<string, { preset: ModuleId[]; sector?: SectorId }> = {
@@ -167,11 +183,11 @@ const pageUrl = `https://bitora.it${current.href}`;
     </div>
   </section>
 
-  {feature && featureWork && (
-    <section class="b-section b-section--line">
+  {feature && (featureWork || feature.mock) && (
+    <section class="b-section b-section--line" id={feature.id}>
       <div class="b-shell sl-feature">
         <div data-reveal>
-          <ProjectCard item={featureWork} size="lg" />
+          {featureWork ? <ProjectCard item={featureWork} size="lg" /> : <AccessMock />}
         </div>
         <div data-reveal data-reveal-delay="1">
           <p class="b-eyebrow">{feature.eyebrow}</p>
@@ -182,9 +198,11 @@ const pageUrl = `https://bitora.it${current.href}`;
               <li>{p}</li>
             ))}
           </ul>
-          <a href={`/progetti/${featureWork.slug}/`} class="b-link">
-            Leggi il caso completo <span aria-hidden="true">→</span>
-          </a>
+          {featureHref && (
+            <a href={featureHref} class="b-link">
+              {feature.linkLabel ?? 'Leggi il caso completo'} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

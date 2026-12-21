@@ -17,9 +17,12 @@ const navLinks = [
   { name: 'Blog', url: '/blog/' },
 ];
 
+// Pagine per settore, nel menu Soluzioni sopra le piattaforme.
+const sectorLinks = [{ name: 'Aziende agricole', url: '/aziende-agricole/' }];
+
 const platformLinks = [
   { name: 'E-commerce B2B', url: '/e-commerce-b2b/' },
-  { name: 'App Sbarre & Varchi', url: '/progetti/accessi-aziendali-franchina/' },
+  { name: 'App Sbarre & Varchi', url: '/app-mobile/#sbarre-varchi' },
   { name: 'Gestione interventi', url: '/gestione-interventi/' },
   { name: 'Rapportini digitali', url: '/rapportini/' },
   { name: 'Ticketing', url: '/ticketing/' },
@@ -39,6 +42,7 @@ const STUDIO_PAGES = [
   '/rapportini',
   '/ticketing',
   '/bitora-crm',
+  '/aziende-agricole',
 ];
 const ctaHref =
   path === '/' || path === '/progetta'
@@ -56,6 +60,7 @@ function isActive(url: string) {
 const solutionsActive =
   pillars.some(p => isActive(p.href)) ||
   platformLinks.some(l => isActive(l.url)) ||
+  sectorLinks.some(l => isActive(l.url)) ||
   path === '/servizi';
 ---
 
@@ -110,6 +115,14 @@ const solutionsActive =
               ))}
             </div>
             <aside class="hdr__mega-side">
+              <p class="b-eyebrow">Per settore</p>
+              <ul>
+                {sectorLinks.map(l => (
+                  <li>
+                    <a href={l.url}>{l.name}</a>
+                  </li>
+                ))}
+              </ul>
               <p class="b-eyebrow">Piattaforme pronte</p>
               <ul>
                 {platformLinks.map(l => (
@@ -207,6 +220,9 @@ const solutionsActive =
           >
             {l.name}
           </a>
+        ))}
+        {sectorLinks.map(l => (
+          <a href={l.url}>{l.name}</a>
         ))}
         <a href="/gestione-interventi/">Piattaforme</a>
         <a href="/contattaci/">Contatti</a>

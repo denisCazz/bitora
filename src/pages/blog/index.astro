@@ -13,11 +13,7 @@ import { FOUNDER_ID, ORG_ID, SITE } from '../../data/seo';
 const articles = await listPublishedArticles();
 const [featured, ...rest] = articles;
 const topics = TOPIC_PILLARS.filter(p => articles.some(a => a.topic === p.id));
-const projects = getWorkBySlugs([
-  'mistral-gestionale',
-  'garavella-7',
-  'accessi-aziendali-franchina',
-]);
+const projects = getWorkBySlugs(['mistral-gestionale', 'garavella-7', 'ricambixstufe']);
 
 const blogSchema = {
   '@type': 'Blog',
