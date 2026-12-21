@@ -1,5 +1,5 @@
 /**
- * Bitora Studio: catalogo condiviso tra server (API AI) e browser (scena 3D).
+ * Bitora Studio: catalogo condiviso tra server (API AI) e browser (scena).
  *
  * Contiene i moduli che Bitora realizza, i settori riconosciuti e un
  * pianificatore a regole usato quando l'AI non è disponibile (chiave mancante,
@@ -27,7 +27,7 @@ export const MODULES: StudioModule[] = [
     short: 'Ti trovano su Google e ti contattano',
     href: '/siti-web-professionali/',
     topic: 'siti-web',
-    color: '#22d3ee',
+    color: '#cc2d18',
   },
   {
     id: 'ecommerce',
@@ -35,7 +35,7 @@ export const MODULES: StudioModule[] = [
     short: 'Vendi e ricevi ordini online',
     href: '/e-commerce/',
     topic: 'e-commerce',
-    color: '#38bdf8',
+    color: '#d98a00',
   },
   {
     id: 'gestionale',
@@ -43,7 +43,7 @@ export const MODULES: StudioModule[] = [
     short: 'Clienti, ordini e interventi in un posto solo',
     href: '/sistemi-aziendali/',
     topic: 'gestionali-crm',
-    color: '#34d399',
+    color: '#17633d',
   },
   {
     id: 'app',
@@ -51,7 +51,7 @@ export const MODULES: StudioModule[] = [
     short: 'Sul telefono di clienti e collaboratori',
     href: '/app-mobile/',
     topic: 'app-mobile',
-    color: '#a78bfa',
+    color: '#1f6f8b',
   },
   {
     id: 'ai',
@@ -59,7 +59,7 @@ export const MODULES: StudioModule[] = [
     short: 'Il lavoro ripetitivo si fa da solo',
     href: '/intelligenza-artificiale/',
     topic: 'intelligenza-artificiale',
-    color: '#f0abfc',
+    color: '#7a4fa3',
   },
   {
     id: 'nfc',
@@ -67,7 +67,7 @@ export const MODULES: StudioModule[] = [
     short: 'Recensioni e contatti con un tap',
     href: '/nfc-ecosystem/',
     topic: 'nfc',
-    color: '#fbbf24',
+    color: '#b5492c',
   },
 ];
 

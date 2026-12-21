@@ -50,7 +50,7 @@ export function renderAdminEmail(data: ContactEmailData): string {
   const isDemo = data.formType === 'demo';
 
   const header = isDemo ? 'Bitora · Nuova richiesta demo' : 'Bitora · Nuovo contatto';
-  const preheader = `Nuovo messaggio da ${data.nome} (${data.email})`;
+  const preheader = `Nuovo messaggio da ${data.nome} (${data.email || telefono})`;
 
   return `<!doctype html>
 <html lang="it">

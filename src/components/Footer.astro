@@ -1,6 +1,7 @@
 ---
 import { pillars, whatsappLink, phoneDisplay, phoneHref, email } from '../data/services';
 import { normalizePath, topicFor, TOPIC_VALUE } from '../data/cta';
+import { testimonials } from '../data/testimonials';
 import QuoteForm from './lead/QuoteForm.astro';
 
 const year = new Date().getFullYear();
@@ -8,13 +9,22 @@ const path = normalizePath(Astro.url.pathname);
 // Pagine che hanno già un loro modulo o un loro invito all'azione.
 const hideCta = ['/contattaci', '/richiedi-demo', '/e-commerce-b2b', '/landing'].includes(path);
 const topic = topicFor(path);
+// Accanto al modulo parla un cliente: chi cerca un software sente un'azienda
+// che lo usa, gli altri un negozio come il loro.
+const SOFTWARE = ['sistemi', 'interventi', 'crm', 'app', 'ai', 'agricole'];
+const voice = SOFTWARE.includes(topic ?? '')
+  ? 'Mistral Impianti'
+  : path === '/'
+    ? 'Bar Chantilly Carmagnola'
+    : 'Sartoria Kristina';
+const quote = testimonials.find(t => t.company === voice);
 const selected = topic ? TOPIC_VALUE[topic] : '';
 ---
 
 {!hideCta && (
   <section class="fcta" id="preventivo" aria-labelledby="fcta-title">
     <div class="b-shell fcta__inner">
-      <div>
+      <div class="b-dark">
         <h2 id="fcta-title" class="b-h1">
           Dicci cosa ti serve. Ti diciamo quanto costa.
         </h2>
@@ -42,6 +52,14 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
             Chiama {phoneDisplay}
           </a>
         </div>
+        {quote && (
+          <figure class="fcta__quote">
+            <blockquote>{quote.quote}</blockquote>
+            <figcaption>
+              <strong>{quote.author}</strong>, {quote.company}
+            </figcaption>
+          </figure>
+        )}
       </div>
       <div class="fcta__form">
         <QuoteForm selected={selected} location={`footer:${path}`} />
@@ -136,7 +154,7 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
             <a href="/lavori/">Lavori</a>
           </li>
           <li>
-            <a href="/progetta/">Studio 3D</a>
+            <a href="/progetta/">Scopri cosa ti serve</a>
           </li>
           <li>
             <a href="/servizi/">Servizi e metodo</a>
@@ -188,7 +206,7 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
 <style>
   .fcta {
     padding-block: clamp(3.5rem, 7.5vw, 6.5rem);
-    background: var(--b-yellow);
+    background: var(--b-green);
     scroll-margin-top: var(--b-hdr);
   }
   .fcta__inner {
@@ -209,6 +227,22 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
     line-height: 1.5;
     color: var(--b-fg);
   }
+  .fcta__quote {
+    max-width: 32rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+  .fcta__quote blockquote {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .fcta__quote figcaption {
+    margin-top: 0.75rem;
+    color: var(--b-fg-2);
+  }
+  .fcta__quote strong {
+    color: var(--b-yellow);
+  }
   .fcta__form {
     padding: clamp(1.25rem, 3vw, 2.25rem);
     border-radius: var(--b-radius);
@@ -217,7 +251,7 @@ const selected = topic ? TOPIC_VALUE[topic] : '';
 
   .ftr {
     padding: clamp(3rem, 6vw, 4.5rem) 0 calc(1.5rem + 76px);
-    background: var(--b-green);
+    background: #0a2a1b;
   }
   @media (min-width: 768px) {
     .ftr {

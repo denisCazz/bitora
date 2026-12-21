@@ -77,37 +77,29 @@ const timings = ['Sto valutando', 'Il prima possibile', 'Entro 1–2 mesi', 'Ent
       </p>
     </div>
     <div class="b-field">
-      <label class="b-label" for="email">
-        Email
+      <label class="b-label" for="recapito">
+        Telefono o email
       </label>
       <input
         class="b-input"
-        type="email"
-        id="email"
-        name="email"
+        type="text"
+        id="recapito"
+        name="recapito"
         required
-        autocomplete="email"
-        aria-describedby="email-err"
+        autocomplete="tel"
+        aria-describedby="recapito-err"
       />
-      <p id="email-err" class="qf__err" data-err="email" hidden>
-        Controlla l’indirizzo, per esempio nome@azienda.it
+      <p id="recapito-err" class="qf__err" data-err="recapito" hidden>
+        Controlla: serve un numero o un’email a cui risponderti
       </p>
     </div>
   </div>
 
-  <div class="qf__row">
-    <div class="b-field">
-      <label class="b-label" for="telefono">
-        Telefono <span>(facoltativo)</span>
-      </label>
-      <input class="b-input" type="tel" id="telefono" name="telefono" autocomplete="tel" />
-    </div>
-    <div class="b-field">
-      <label class="b-label" for="azienda">
-        Attività <span>(facoltativo)</span>
-      </label>
-      <input class="b-input" type="text" id="azienda" name="azienda" autocomplete="organization" />
-    </div>
+  <div class="b-field">
+    <label class="b-label" for="azienda">
+      Nome dell’attività <span>(facoltativo)</span>
+    </label>
+    <input class="b-input" type="text" id="azienda" name="azienda" autocomplete="organization" />
   </div>
 
   {detailed && (
@@ -137,20 +129,15 @@ const timings = ['Sto valutando', 'Il prima possibile', 'Entro 1–2 mesi', 'Ent
 
   <div class="b-field">
     <label class="b-label" for="messaggio">
-      Raccontaci in due righe
+      Raccontaci in due righe <span>(facoltativo)</span>
     </label>
     <textarea
       class="b-input"
       id="messaggio"
       name="messaggio"
       rows={detailed ? 5 : 3}
-      required
       placeholder="Che attività hai e cosa vorresti ottenere"
-      aria-describedby="messaggio-err"
     ></textarea>
-    <p id="messaggio-err" class="qf__err" data-err="messaggio" hidden>
-      Bastano poche parole, almeno 10 caratteri
-    </p>
   </div>
 
   <div>

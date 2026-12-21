@@ -12,7 +12,6 @@
  * nascosta e su mobile disegna a 30 fps.
  */
 import {
-  AdditiveBlending,
   AmbientLight,
   BoxGeometry,
   BufferAttribute,
@@ -39,8 +38,6 @@ import {
   SRGBColorSpace,
   Scene,
   SphereGeometry,
-  Sprite,
-  SpriteMaterial,
   TorusGeometry,
   Vector2,
   Vector3,
@@ -48,6 +45,7 @@ import {
   type Material,
   type Object3D,
 } from 'three';
+import { drawSite, fitText } from '../street/miniSite';
 import { MODULES, type ModuleId, type SectorId } from '../../lib/studio/catalog';
 
 export interface StudioSceneOptions {
@@ -74,55 +72,22 @@ const back = (t: number) => {
   return 1 + (c + 1) * x * x * x + c * x * x;
 };
 
-let glowTex: CanvasTexture | null = null;
-function glow(color: string | number, scale: number, opacity: number): Sprite {
-  if (!glowTex) {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const g = c.getContext('2d')!;
-    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grd.addColorStop(0, 'rgba(255,255,255,1)');
-    grd.addColorStop(0.3, 'rgba(255,255,255,0.4)');
-    grd.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grd;
-    g.fillRect(0, 0, 64, 64);
-    glowTex = new CanvasTexture(c);
-  }
-  const s = new Sprite(
-    new SpriteMaterial({
-      map: glowTex,
-      color: new Color(color),
-      transparent: true,
-      opacity,
-      blending: AdditiveBlending,
-      depthWrite: false,
-    })
-  );
-  s.scale.setScalar(scale);
-  return s;
-}
-
 /* —————————————————— Materiali condivisi —————————————————— */
 const M = {
   wall: new MeshStandardMaterial({ color: 0xe8eef2, roughness: 0.75, flatShading: true }),
-  wall2: new MeshStandardMaterial({ color: 0x9fb3c1, roughness: 0.8, flatShading: true }),
-  roof: new MeshStandardMaterial({ color: 0x1e2a33, roughness: 0.6, flatShading: true }),
+  wall2: new MeshStandardMaterial({ color: 0xcfd8c9, roughness: 0.8, flatShading: true }),
+  roof: new MeshStandardMaterial({ color: 0xb5492c, roughness: 0.8, flatShading: true }),
   glass: new MeshStandardMaterial({
-    color: 0x0b3a46,
-    emissive: 0x22d3ee,
-    emissiveIntensity: 0.55,
-    roughness: 0.2,
-    metalness: 0.3,
+    color: 0x8fb3a5,
+    roughness: 0.4,
   }),
-  warm: new MeshStandardMaterial({ color: 0xfde68a, emissive: 0xfbbf24, emissiveIntensity: 0.7 }),
-  red: new MeshStandardMaterial({ color: 0xef4444, roughness: 0.6, flatShading: true }),
+  warm: new MeshStandardMaterial({ color: 0xffe08a, emissive: 0xffc61a, emissiveIntensity: 0.25 }),
+  red: new MeshStandardMaterial({ color: 0xcc2d18, roughness: 0.6, flatShading: true }),
   white: new MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6, flatShading: true }),
-  dark: new MeshStandardMaterial({ color: 0x111827, roughness: 0.5, metalness: 0.4 }),
-  green: new MeshStandardMaterial({ color: 0x22c55e, roughness: 0.8, flatShading: true }),
+  dark: new MeshStandardMaterial({ color: 0x10291c, roughness: 0.7 }),
+  green: new MeshStandardMaterial({ color: 0x2f7d4c, roughness: 0.8, flatShading: true }),
   water: new MeshStandardMaterial({
     color: 0x0ea5e9,
-    emissive: 0x0ea5e9,
-    emissiveIntensity: 0.35,
     roughness: 0.1,
   }),
 };
@@ -256,28 +221,20 @@ function sign(name: string): Group {
   c.width = 512;
   c.height = 160;
   const g2 = c.getContext('2d')!;
-  const grd = g2.createLinearGradient(0, 0, 512, 160);
-  grd.addColorStop(0, '#0e7490');
-  grd.addColorStop(1, '#0b1419');
-  g2.fillStyle = grd;
+  g2.fillStyle = '#ffc61a';
   g2.fillRect(0, 0, 512, 160);
-  g2.strokeStyle = '#67e8f9';
-  g2.lineWidth = 8;
-  g2.strokeRect(4, 4, 504, 152);
-  g2.fillStyle = '#ffffff';
-  let size = 64;
-  g2.font = `700 ${size}px system-ui, sans-serif`;
-  while (g2.measureText(name).width > 460 && size > 26) {
-    size -= 4;
-    g2.font = `700 ${size}px system-ui, sans-serif`;
-  }
+  g2.strokeStyle = '#10291c';
+  g2.lineWidth = 12;
+  g2.strokeRect(6, 6, 500, 148);
+  g2.fillStyle = '#10291c';
+  fitText(g2, name, 450, 92, 26, 850);
   g2.textAlign = 'center';
   g2.textBaseline = 'middle';
   g2.fillText(name, 256, 84);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
   const face = new MeshBasicMaterial({ map: tex });
-  const side = new MeshBasicMaterial({ color: 0x0b1419 });
+  const side = new MeshBasicMaterial({ color: 0x10291c });
   const board = new Mesh(new BoxGeometry(1.5, 0.47, 0.05), [side, side, side, side, face, face]);
   board.position.y = 1.05;
   const g = new Group();
@@ -290,14 +247,15 @@ function sign(name: string): Group {
 /* —————————————————— Modelli dei moduli —————————————————— */
 function moduleModel(
   id: ModuleId,
-  color: Color
+  color: Color,
+  site: Material
 ): { g: Group; spin?: Object3D; anim?: (t: number) => void } {
   const g = new Group();
   const accent = new MeshStandardMaterial({
     color,
     emissive: color,
-    emissiveIntensity: 0.65,
-    roughness: 0.35,
+    emissiveIntensity: 0.15,
+    roughness: 0.6,
     flatShading: true,
   });
   switch (id) {
@@ -306,7 +264,7 @@ function moduleModel(
       g.add(box(0.45, 0.04, 0.3, M.dark));
       const scr = box(1.0, 0.64, 0.06, M.dark, 0, 0.35);
       g.add(scr);
-      g.add(box(0.9, 0.54, 0.01, accent, 0, 0.4, 0.035));
+      g.add(box(0.94, 0.58, 0.01, site, 0, 0.38, 0.035));
       return { g };
     }
     case 'ecommerce': {
@@ -367,8 +325,6 @@ function moduleModel(
         })
       );
       g.add(ring);
-      g.add(Object.assign(glow(color.getHex(), 1.6, 0.4), {}));
-      g.children[g.children.length - 1].position.y = 0.6;
       return { g, spin: ring, anim: t => core.rotation.set(t * 0.6, t * 0.9, 0) };
     }
     case 'nfc': {
@@ -417,11 +373,11 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(34, 1, 0.1, 100);
-  scene.add(new AmbientLight(0xbfd8e6, 0.9));
-  const sun = new DirectionalLight(0xffffff, 1.6);
+  scene.add(new AmbientLight(0xfff6e4, 1.9));
+  const sun = new DirectionalLight(0xffffff, 2);
   sun.position.set(5, 9, 6);
   scene.add(sun);
-  const rim = new DirectionalLight(0x22d3ee, 0.8);
+  const rim = new DirectionalLight(0xffffff, 0.5);
   rim.position.set(-6, 3, -5);
   scene.add(rim);
 
@@ -431,17 +387,17 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   // Piattaforma "blueprint"
   const base = new Mesh(
     new CylinderGeometry(4.3, 4.45, 0.28, 64),
-    new MeshStandardMaterial({ color: 0x0b1419, roughness: 0.8, metalness: 0.2 })
+    new MeshStandardMaterial({ color: 0xe9e3d3, roughness: 0.95 })
   );
   base.position.y = -0.14;
   world.add(base);
   const edge = new Mesh(
-    new TorusGeometry(4.32, 0.02, 6, 128),
-    new MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.8 })
+    new TorusGeometry(4.32, 0.035, 6, 128),
+    new MeshBasicMaterial({ color: 0x10291c })
   );
   edge.rotation.x = Math.PI / 2;
   world.add(edge);
-  const gridMat = new LineBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.12 });
+  const gridMat = new LineBasicMaterial({ color: 0xb9ae94, transparent: true, opacity: 0.6 });
   const gridPts: number[] = [];
   for (let i = -4; i <= 4; i++) {
     const h = Math.sqrt(Math.max(0, 4.2 * 4.2 - i * i));
@@ -452,7 +408,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   world.add(new LineSegments(gridGeo, gridMat));
   const shadow = new Mesh(
     new CircleGeometry(1.7, 40),
-    new MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35 })
+    new MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12 })
   );
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.01;
@@ -462,7 +418,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   const scan = new Mesh(
     new RingGeometry(0.2, 4.2, 64, 1, 0, 0.6),
     new MeshBasicMaterial({
-      color: 0x22d3ee,
+      color: 0x17633d,
       transparent: true,
       opacity: 0,
       side: 2,
@@ -482,7 +438,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   function makeBuilding(sector: SectorId | null, name?: string) {
     const g = building(sector);
     const wire: LineSegments[] = [];
-    const wireMat = new LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.9 });
+    const wireMat = new LineBasicMaterial({ color: 0x10291c, transparent: true, opacity: 0.9 });
     g.traverse(o => {
       const m = o as Mesh;
       if (m.isMesh && m.geometry) {
@@ -517,6 +473,13 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   current = makeBuilding(null);
   site.add(current.g);
 
+  // Sullo schermo del sito c'è la bozza con il nome dell'attività.
+  const siteCanvas = document.createElement('canvas');
+  drawSite(siteCanvas, 'La tua attività');
+  const siteTex = new CanvasTexture(siteCanvas);
+  siteTex.colorSpace = SRGBColorSpace;
+  const siteMat = new MeshBasicMaterial({ map: siteTex });
+
   // Piazzole e moduli
   interface Pad {
     id: ModuleId;
@@ -539,7 +502,7 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     const z = Math.sin(angle) * PAD_R;
     const pad = new Mesh(
       new CylinderGeometry(0.62, 0.66, 0.06, 32),
-      new MeshStandardMaterial({ color: 0x0f1a20, emissive: color, emissiveIntensity: 0.08 })
+      new MeshStandardMaterial({ color: 0xffffff, emissive: color, emissiveIntensity: 0.08 })
     );
     pad.position.set(x, 0.03, z);
     world.add(pad);
@@ -560,9 +523,8 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
     const holder = new Group();
     holder.position.set(x, 0.06, z);
     holder.rotation.y = -angle + Math.PI / 2;
-    const model = moduleModel(m.id, color);
+    const model = moduleModel(m.id, color, siteMat);
     holder.add(model.g);
-    holder.add(Object.assign(glow(m.color, 1.8, 0.25), {}));
     holder.scale.setScalar(0.001);
     world.add(holder);
     const bg = new BufferGeometry();
@@ -595,12 +557,11 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
   const confetti = new Points(
     confGeo,
     new PointsMaterial({
-      color: 0xa5f3fc,
-      size: 0.09,
+      color: 0xcc2d18,
+      size: 0.12,
       transparent: true,
       opacity: 0,
       depthWrite: false,
-      blending: AdditiveBlending,
     })
   );
   world.add(confetti);
@@ -847,6 +808,8 @@ export function mountStudioScene(opts: StudioSceneOptions): StudioScene {
         leaving = { g: current.g, t: 0 };
       }
       blueprint = false;
+      drawSite(siteCanvas, name?.trim() || 'La tua attività', sector ?? 'altro');
+      siteTex.needsUpdate = true;
       current = makeBuilding(sector, name?.trim().slice(0, 32) || undefined);
       current.g.scale.y = 0.02;
       site.add(current.g);

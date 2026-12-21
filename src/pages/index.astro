@@ -98,7 +98,7 @@ const steps = [
             data-track="cta_click"
             data-track-location="home_hero"
           >
-            Preventivo gratuito in 24 ore
+            Preventivo in 24 ore
           </a>
           <a
             href={whatsappLink('Ciao Bitora, vorrei informazioni per un progetto.')}
@@ -177,8 +177,8 @@ const steps = [
       <div class="b-head">
         <h2 class="b-h2">Non sai da dove partire? Provalo sulla tua attività.</h2>
         <p class="b-lede">
-          Dicci che lavoro fai: in un minuto lo Studio sceglie i pezzi che ti servono e te li mostra
-          in 3D. Gratis, senza registrarti.
+          Dicci che lavoro fai: in un minuto vedi se ti servono un sito, un e-commerce, un
+          gestionale o altro. E cosa puoi lasciare perdere.
         </p>
       </div>
       <AiStudio variant="hero" />
@@ -254,14 +254,14 @@ const steps = [
   .hero {
     display: block;
     min-height: 0;
-    padding-top: calc(var(--b-hdr) + clamp(2rem, 5vw, 4.25rem));
+    padding-top: calc(var(--b-hdr) + clamp(1.75rem, 3vw, 2.75rem));
     background: var(--b-yellow);
     overflow: hidden;
   }
   .hero__copy {
     display: grid;
     gap: 1.5rem;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   }
   @media (min-width: 1000px) {
     .hero__copy {
@@ -269,6 +269,9 @@ const steps = [
       gap: 3.5rem;
       align-items: end;
     }
+  }
+  .hero h1 {
+    font-size: clamp(2.7rem, 5.6vw, 5.25rem);
   }
   .hero__nb {
     white-space: nowrap;
@@ -281,6 +284,15 @@ const steps = [
   }
   .hero__side .b-cta-row {
     margin-top: 1.5rem;
+  }
+  @media (max-width: 640px) {
+    .hero__side .b-cta-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .hero__side .b-btn {
+      padding-inline: 0.75rem;
+    }
   }
 
   .needs__title,

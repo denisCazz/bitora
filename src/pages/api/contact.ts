@@ -5,6 +5,7 @@ import { renderAdminEmail } from '../../emails/adminNotification';
 import { renderCustomerReplyEmail } from '../../emails/customerReply';
 import { checkSubmission, logBlocked } from '../../lib/spamGuard';
 import { runLeadPipeline } from '../../lib/leadPipeline';
+import { isEmail, isPlausiblePhone, splitRecapito } from '../../lib/recapito';
 
 export const prerender = false;
 
@@ -15,10 +16,6 @@ function escapeHtml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#039;');
-}
-
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 function pick(data: FormData, key: string): string {
@@ -50,8 +47,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     }
 
     const nome = pick(data, 'nome');
-    const email = pick(data, 'email');
-    const telefono = pick(data, 'telefono');
+    // I moduli brevi hanno un campo solo, "telefono o email".
+    const recapito = splitRecapito(pick(data, 'recapito'));
+    const email = pick(data, 'email') || recapito.email;
+    const telefono = pick(data, 'telefono') || recapito.telefono;
     const argomento = pick(data, 'argomento');
     const messaggio = pick(data, 'messaggio');
     const formType = pick(data, 'form_type') || 'contact';
@@ -73,9 +72,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const gclid = pick(data, 'gclid');
     const fbclid = pick(data, 'fbclid');
 
-    if (!nome || !email || !messaggio) {
+    if (!nome || !(email || telefono) || !messaggio) {
       return new Response(
-        JSON.stringify({ ok: false, error: 'Nome, email e messaggio sono obbligatori' }),
+        JSON.stringify({ ok: false, error: 'Servono nome, messaggio e un telefono o un’email' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -97,11 +96,27 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       }
     }
 
-    if (!isValidEmail(email)) {
+    if (formType === 'demo' && !email) {
+      return new Response(JSON.stringify({ ok: false, error: 'Inserisci la tua email' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (email && !isEmail(email)) {
       return new Response(
         JSON.stringify({ ok: false, error: 'Inserisci un indirizzo email valido' }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
+    }
+
+    // Un numero scritto male va detto a chi scrive: il filtro antispam
+    // risponderebbe "ricevuto" e la richiesta andrebbe persa.
+    if (telefono && !isPlausiblePhone(telefono)) {
+      return new Response(JSON.stringify({ ok: false, error: 'Controlla il numero di telefono' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
 
     const guard = checkSubmission({
@@ -114,7 +129,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       texts: [messaggio, azienda, ruolo, esigenza, strumentiAttuali],
     });
     if (!guard.ok) {
-      logBlocked('contact', guard, email);
+      logBlocked('contact', guard, email || telefono);
       return guard.rateLimited
         ? new Response(
             JSON.stringify({ ok: false, error: 'Troppi tentativi. Riprova più tardi.' }),
@@ -135,7 +150,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const minuteBucket = Math.floor(Date.now() / 60_000);
     const idempotencyKey = crypto
       .createHash('sha256')
-      .update(`${email}|${minuteBucket}|${nome}|${argomentoClean}|${formType}`.toLowerCase())
+      .update(
+        `${email || telefono}|${minuteBucket}|${nome}|${argomentoClean}|${formType}`.toLowerCase()
+      )
       .digest('hex');
 
     const siteUrl = 'https://bitora.it';
@@ -215,27 +232,29 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         from: mailFrom,
         to: mailTo,
         cc: mailCc || undefined,
-        replyTo: email,
+        replyTo: email || undefined,
         subject,
         html: adminHtml,
         headers: { 'Idempotency-Key': idempotencyKey },
       }),
-      resend.emails.send({
-        from: mailFrom,
-        to: email,
-        replyTo: mailTo,
-        subject:
-          formType === 'demo'
-            ? 'Bitora · Richiesta demo ricevuta'
-            : 'Bitora · Abbiamo ricevuto la tua richiesta',
-        html: customerHtml,
-        headers: { 'Idempotency-Key': `${idempotencyKey}-reply` },
-      }),
+      email
+        ? resend.emails.send({
+            from: mailFrom,
+            to: email,
+            replyTo: mailTo,
+            subject:
+              formType === 'demo'
+                ? 'Bitora · Richiesta demo ricevuta'
+                : 'Bitora · Abbiamo ricevuto la tua richiesta',
+            html: customerHtml,
+            headers: { 'Idempotency-Key': `${idempotencyKey}-reply` },
+          })
+        : null,
     ]);
 
     await pipeline;
     if (adminResult.error) throw adminResult.error;
-    if (customerResult.error) console.error('Errore conferma cliente:', customerResult.error);
+    if (customerResult?.error) console.error('Errore conferma cliente:', customerResult.error);
 
     return new Response(JSON.stringify({ ok: true }), {
       status: 200,

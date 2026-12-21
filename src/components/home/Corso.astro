@@ -1,9 +1,16 @@
 ---
 /**
  * Il corso: una fila di negozi dove ogni vetrina è un sito vero fatto da
- * Bitora. Insegna = attività, vetrina = schermata del sito, targa = paese.
+ * Bitora, più un negozio libero che prende il nome di chi visita.
+ *
+ * L'elenco HTML c'è sempre (motori di ricerca, tastiera, dispositivi senza
+ * WebGL); quando la pagina è ferma arriva la stessa via disegnata in 3D
+ * (scripts/street/scene.ts).
  */
 import { getWorkBySlugs } from '../../data/work';
+import { SECTORS } from '../../lib/studio/catalog';
+import { whatsappNumber } from '../../data/services';
+import QuickLead from '../lead/QuickLead.astro';
 
 const look: Record<
   string,
@@ -48,37 +55,478 @@ const look: Record<
   },
 };
 const shops = getWorkBySlugs(Object.keys(look)).map(w => ({ ...w, ...look[w.slug] }));
+/** Posto del negozio libero: il secondo, così si vede subito anche dal telefono. */
+const OWN = 1;
+const short: Record<string, string> = {
+  ristorazione: 'Ristorante o bar',
+  negozio: 'Negozio',
+  b2b: 'Azienda B2B',
+  tecnici: 'Installatore',
+  professionista: 'Studio',
+  ospitalita: 'Hotel',
+};
 ---
 
-<ul class="corso" aria-label="Siti fatti da Bitora" tabindex="0">
-  {shops.map((s, i) => (
-    <li style={`--wall:${s.wall};--ink:${s.text};--awning:${s.awning};--h:${s.h}rem`}>
-      <a
-        href={`/progetti/${s.slug}/`}
-        data-track="work_click"
-        data-track-location={`home_corso_${s.slug}`}
-      >
-        <span class="corso__sign">
-          <strong>{s.sign}</strong>
-          <span>{s.location.split('·')[0].trim()}</span>
-        </span>
-        <span class="corso__awning" aria-hidden="true" />
-        <span class="corso__window">
-          <img
-            src={s.shot}
-            alt={`Il sito di ${s.sign}`}
-            width="1200"
-            height="750"
-            loading={i < 3 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </span>
+<div class="via" data-via data-own={OWN} data-wa={whatsappNumber}>
+  <form class="b-shell via__ask" data-via-ask>
+    <label for="via-nome">C’è un posto libero in vetrina. Come si chiama la tua attività?</label>
+    <div class="via__row">
+      <input
+        id="via-nome"
+        name="business"
+        maxlength="32"
+        autocomplete="organization"
+        placeholder="Es. Pizzeria da Mario"
+      />
+      <button type="submit" class="b-btn">
+        Guarda il tuo sito
+      </button>
+    </div>
+  </form>
+
+  <div class="via__street">
+    <ul class="corso" aria-label="Siti fatti da Bitora" tabindex="0" data-via-list>
+      {shops.map((s, i) => (
+        <>
+          {i === OWN && (
+            <li class="corso__own" style="--wall:#fff;--ink:#10291c;--awning:#cc2d18;--h:8rem">
+              <div data-via-own>
+                <span class="corso__sign">
+                  <strong data-via-sign>Il tuo nome qui</strong>
+                </span>
+                <span class="corso__awning" aria-hidden="true" />
+                <span class="corso__window">
+                  <canvas width="1200" height="750" data-via-site aria-hidden="true" />
+                </span>
+              </div>
+            </li>
+          )}
+          <li
+            style={`--wall:${s.wall};--ink:${s.text};--awning:${s.awning};--h:${s.h}rem`}
+            data-via-shop
+            data-rise={((s.h - 6.5) * 0.3).toFixed(2)}
+          >
+            <a
+              href={`/progetti/${s.slug}/`}
+              data-track="work_click"
+              data-track-location={`home_corso_${s.slug}`}
+            >
+              <span class="corso__sign">
+                <strong>{s.sign}</strong>
+                <span>{s.location.split('·')[0].trim()}</span>
+              </span>
+              <span class="corso__awning" aria-hidden="true" />
+              <span class="corso__window">
+                <img
+                  src={s.shot}
+                  alt={`Il sito di ${s.sign}`}
+                  width="1200"
+                  height="750"
+                  loading={i < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </span>
+            </a>
+          </li>
+        </>
+      ))}
+    </ul>
+    <canvas class="via__canvas" data-via-canvas aria-hidden="true"></canvas>
+    <div class="via__nav" data-via-nav hidden>
+      <button type="button" data-via-step="-1" aria-label="Negozi precedenti">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6"></path>
+        </svg>
+      </button>
+      <button type="button" data-via-step="1" aria-label="Negozi successivi">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="via__card" data-via-card hidden>
+    <div data-via-offer>
+      <h2 class="b-h3" tabindex="-1" data-via-title></h2>
+      <p>È solo una bozza. Quello vero lo disegniamo insieme, sul tuo lavoro.</p>
+      <div class="via__sectors" role="group" aria-label="Che attività è?">
+        {SECTORS.map(s => (
+          <button type="button" data-via-sector={s.id} aria-pressed="false">
+            {short[s.id] ?? s.label}
+          </button>
+        ))}
+      </div>
+      <QuickLead
+        id="via-lead"
+        location="home_vetrina"
+        topic="siti-web"
+        button="Dimmi quanto costa"
+      />
+      <p class="via__fine">Ti rispondiamo entro 24 ore lavorative. Nessun impegno.</p>
+    </div>
+    <div data-via-done hidden>
+      <h2 class="b-h3" tabindex="-1">
+        Richiesta ricevuta.
+      </h2>
+      <p>
+        Ti rispondiamo entro 24 ore lavorative. Intanto puoi scegliere cosa ti serve: arriviamo alla
+        chiamata già preparati.
+      </p>
+      <a class="b-btn b-btn--ghost" href="#studio" data-via-studio>
+        Scegli cosa ti serve
       </a>
-    </li>
-  ))}
-</ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getProject, setProject } from '../../scripts/project';
+  import { drawSite } from '../../scripts/street/miniSite';
+  import type { Street } from '../../scripts/street/scene';
+  import type { SectorId } from '../../lib/studio/catalog';
+
+  const root = document.querySelector<HTMLElement>('[data-via]')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const track = (name: string, props: Record<string, string> = {}) =>
+    window.bitoraTrack?.(name, { location: 'home_vetrina', ...props });
+
+  const ask = $<HTMLFormElement>('[data-via-ask]');
+  const input = $<HTMLInputElement>('#via-nome');
+  const card = $('[data-via-card]');
+  const own = Number(root.dataset.own);
+  const wide = window.matchMedia('(min-width: 960px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let street: Street | null = null;
+  let sector: SectorId | undefined;
+  let opened = false;
+
+  function paint() {
+    const name = input.value.trim();
+    $('[data-via-sign]').textContent = name || 'Il tuo nome qui';
+    if (opened) drawSite($('[data-via-site]'), name, sector);
+    street?.setName(name);
+  }
+  function focusOwn() {
+    if (street) street.focusOwn(wide.matches ? -0.3 : 0);
+    else {
+      const li = $('.corso__own');
+      $('[data-via-list]').scrollTo({ left: li.offsetLeft - 20, behavior: 'smooth' });
+    }
+  }
+  function open() {
+    opened = true;
+    root.dataset.open = '';
+    card.hidden = false;
+    $('[data-via-title]').textContent = `${input.value.trim()} è in vetrina.`;
+    paint();
+    street?.open();
+    focusOwn();
+  }
+
+  input.addEventListener('input', () => {
+    paint();
+    if (opened && input.value.trim())
+      $('[data-via-title]').textContent = `${input.value.trim()} è in vetrina.`;
+  });
+  // Mentre si scrive, il negozio libero viene in primo piano.
+  input.addEventListener('focus', () => street?.focusOwn(opened && wide.matches ? -0.3 : 0));
+  ask.addEventListener('submit', e => {
+    e.preventDefault();
+    const business = input.value.trim();
+    if (business.length < 2) {
+      input.focus();
+      return;
+    }
+    setProject({ business });
+    if (!opened) track('vetrina_nome');
+    open();
+    input.blur();
+    $('.via__street').scrollIntoView({
+      behavior: reduced ? 'auto' : 'smooth',
+      block: wide.matches ? 'nearest' : 'center',
+    });
+  });
+
+  root.querySelectorAll<HTMLElement>('[data-via-sector]').forEach(b =>
+    b.addEventListener('click', () => {
+      sector = b.dataset.viaSector as SectorId;
+      root
+        .querySelectorAll('[data-via-sector]')
+        .forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      setProject({ sector });
+      street?.setSector(sector);
+      paint();
+      track('vetrina_settore', { sector });
+    })
+  );
+
+  root.addEventListener('bitora:sent', () => {
+    $('[data-via-offer]').hidden = true;
+    const done = $('[data-via-done]');
+    done.hidden = false;
+    done.querySelector<HTMLElement>('h2')!.focus();
+  });
+  $('[data-via-studio]').addEventListener('click', () =>
+    document.dispatchEvent(new CustomEvent('bitora:studio'))
+  );
+
+  // Con la scheda davanti un solo invito alla volta: via la barra fissa.
+  new IntersectionObserver(
+    ([e]) => document.documentElement.classList.toggle('studio-focus', e.isIntersecting),
+    { threshold: 0.15 }
+  ).observe(card);
+
+  // Chi torna in home ritrova la sua vetrina.
+  const saved = getProject();
+  if (saved.business) {
+    input.value = saved.business;
+    sector = saved.sector;
+    root.querySelector(`[data-via-sector="${saved.sector}"]`)?.setAttribute('aria-pressed', 'true');
+    open();
+  }
+
+  // —— La via in 3D: a pagina caricata, solo dove ha senso ——
+  async function load() {
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (net?.saveData) return;
+    const canvas = $<HTMLCanvasElement>('[data-via-canvas]');
+    const items = [...root.querySelectorAll<HTMLElement>('[data-via-shop]')];
+    try {
+      const imgs = items.map(li => li.querySelector('img')!);
+      imgs.forEach(i => (i.loading = 'eager'));
+      const [{ mountStreet }] = await Promise.all([
+        import('../../scripts/street/scene'),
+        ...imgs.map(i => i.decode().catch(() => null)),
+      ]);
+      const css = (el: HTMLElement, v: string) => el.style.getPropertyValue(v).trim();
+      const shops = items.map((li, i) => ({
+        sign: li.querySelector('strong')!.textContent!,
+        place: li.querySelector('.corso__sign > span')!.textContent!,
+        wall: css(li, '--wall'),
+        ink: css(li, '--ink'),
+        awning: css(li, '--awning'),
+        rise: Number(li.dataset.rise),
+        img: imgs[i].naturalWidth ? imgs[i] : undefined,
+      }));
+      shops.splice(own, 0, {
+        sign: '',
+        place: '',
+        wall: '#fff',
+        ink: '#10291c',
+        awning: '#cc2d18',
+        rise: 0.2,
+        img: undefined,
+      });
+      const links = items.map(li => li.querySelector('a')!);
+      const [prev, next] = root.querySelectorAll<HTMLButtonElement>('[data-via-step]');
+      street = await mountStreet({
+        canvas,
+        shops,
+        own,
+        reduced,
+        onOpen(i) {
+          if (i === own) input.focus();
+          else links[i > own ? i - 1 : i].click();
+        },
+        onMove(canPrev, canNext) {
+          prev.disabled = !canPrev;
+          next.disabled = !canNext;
+        },
+      });
+      [prev, next].forEach(b =>
+        b.addEventListener('click', () => street!.step(Number(b.dataset.viaStep) as 1 | -1))
+      );
+      $('[data-via-nav]').hidden = false;
+      root.dataset.live = '';
+      if (sector) street.setSector(sector);
+      street.setName(input.value);
+      if (opened) {
+        street.open();
+        focusOwn();
+      }
+      canvas.addEventListener('webglcontextlost', () => {
+        delete root.dataset.live;
+        street = null;
+      });
+    } catch {
+      /* niente WebGL: resta la via in HTML */
+    }
+  }
+  const idle = () =>
+    'requestIdleCallback' in window
+      ? requestIdleCallback(() => void load(), { timeout: 2500 })
+      : setTimeout(load, 600);
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+</script>
 
 <style>
+  .via {
+    position: relative;
+  }
+  .via__ask {
+    display: grid;
+    gap: 0.6rem;
+    position: relative;
+    z-index: 2;
+  }
+  .via__ask label {
+    font-weight: 650;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.3;
+  }
+  .via__row {
+    display: flex;
+    max-width: 34rem;
+    border: 2px solid #10291c;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .via__row:focus-within {
+    box-shadow: 0 0 0 4px rgb(16 41 28 / 0.25);
+  }
+  .via__row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 1.05rem;
+    color: #10291c;
+    outline: none;
+  }
+  .via__row input::placeholder {
+    color: #5a6e62;
+  }
+  .via__row .b-btn {
+    flex: none;
+    border-radius: 0;
+    background: #10291c;
+    color: #fff;
+  }
+  .via__street {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(23rem, 48vh, 34rem);
+    margin-top: 0.75rem;
+  }
+  .via__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: pan-y;
+    transition: opacity 0.5s;
+  }
+  .via[data-live] .via__canvas {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* L'elenco resta per tastiera e lettori di schermo: torna visibile quando
+     riceve il focus da tastiera. */
+  .via[data-live] .corso {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  .via[data-live] .via__street:has(.corso:focus-visible, .corso :focus-visible) {
+    .corso {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .via__canvas {
+      opacity: 0;
+    }
+  }
+  .via__nav {
+    position: absolute;
+    left: calc((100% - var(--b-shell)) / 2);
+    bottom: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+  .via__nav[hidden] {
+    display: none;
+  }
+  .via__nav button {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #10291c;
+    cursor: pointer;
+  }
+  .via__nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .via__card {
+    padding: 1.5rem max(1.25rem, calc((100% - var(--b-shell)) / 2)) 2rem;
+    background: #fff;
+  }
+  .via__card p {
+    margin: 0.4rem 0 1rem;
+    line-height: 1.45;
+    color: var(--b-fg-2);
+  }
+  .via__card h2:focus {
+    outline: none;
+  }
+  .via__card .via__fine {
+    margin: 0.7rem 0 0;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+  .via__sectors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .via__sectors button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--b-line-2);
+    border-radius: 8px;
+    background: none;
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--b-fg);
+    cursor: pointer;
+  }
+  .via__sectors button:hover {
+    border-color: var(--b-fg);
+  }
+  .via__sectors button[aria-pressed='true'] {
+    border-color: var(--b-accent);
+    background: var(--b-accent);
+    color: #fff;
+  }
+  @media (min-width: 960px) {
+    .via[data-open] .via__street {
+      min-height: 35rem;
+    }
+    .via__card {
+      position: absolute;
+      right: calc((100% - var(--b-shell)) / 2);
+      bottom: 1.75rem;
+      z-index: 2;
+      width: 25rem;
+      padding: 1.4rem 1.5rem 1.2rem;
+      border-radius: var(--b-radius);
+      box-shadow: 0 10px 30px rgb(16 41 28 / 0.3);
+    }
+  }
+
   .corso {
     display: flex;
     align-items: flex-end;
@@ -100,7 +548,8 @@ const shops = getWorkBySlugs(Object.keys(look)).map(w => ({ ...w, ...look[w.slug
     flex: 0 0 clamp(17rem, 27vw, 24rem);
     scroll-snap-align: start;
   }
-  .corso a {
+  .corso a,
+  .corso__own > div {
     display: block;
     background: var(--wall);
     color: var(--ink);
@@ -159,12 +608,31 @@ const shops = getWorkBySlugs(Object.keys(look)).map(w => ({ ...w, ...look[w.slug
     border-bottom: 0;
     background: #10291c;
   }
-  .corso__window img {
+  .corso__window img,
+  .corso__window canvas {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 11;
     object-fit: cover;
     object-position: top;
+  }
+  /* Negozio libero: insegna gialla, serranda giù finché non ha un nome. */
+  .corso__own .corso__sign {
+    justify-content: flex-end;
+    padding: 1rem;
+  }
+  .corso__own strong {
+    padding: 0.7rem 0.9rem 0.8rem;
+    border: 4px solid #10291c;
+    background: var(--b-yellow);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .via:not([data-open]) .corso__own .corso__awning {
+    visibility: hidden;
+  }
+  .via:not([data-open]) .corso__own canvas {
+    background: repeating-linear-gradient(#b9c4bc 0 0.7rem, #94a399 0.7rem 0.9rem);
   }
   @media (max-width: 640px) {
     .corso li {

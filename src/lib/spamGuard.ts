@@ -1,3 +1,7 @@
+import { isPlausiblePhone } from './recapito';
+
+export { isPlausiblePhone };
+
 const MIN_FILL_MS = 3_000;
 const MAX_FILL_MS = 24 * 60 * 60_000;
 
@@ -74,16 +78,6 @@ function isBlockedIp(ip: string): boolean {
     .map(s => s.trim())
     .filter(Boolean);
   return [...DEFAULT_BLOCKED_IP_PREFIXES, ...extra].some(prefix => ip.startsWith(prefix));
-}
-
-/** Accepts Italian numbers (3xx mobile, 0x landline) and explicit international ones (+ / 00). */
-export function isPlausiblePhone(phone: string): boolean {
-  const compact = phone.replace(/[\s().\-/]/g, '');
-  if (!/^\+?\d+$/.test(compact)) return false;
-  const digits = compact.replace(/^\+/, '');
-  if (digits.length < 6 || digits.length > 15) return false;
-  if (compact.startsWith('+') || digits.startsWith('00')) return true;
-  return /^[03]/.test(digits);
 }
 
 function hostOf(value: string | null): string | null {

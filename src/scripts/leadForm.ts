@@ -1,15 +1,19 @@
-/** Invio dei moduli di richiesta (`form[data-lead-form]`) a /api/contact/. */
+/**
+ * Invio dei moduli di richiesta (`form[data-lead-form]`) a /api/contact/.
+ * Con `data-inline` la conferma resta nella pagina (evento `bitora:sent`),
+ * altrimenti si va su /contattaci/?inviato=1.
+ */
+import { isEmail, isPlausiblePhone } from '../lib/recapito';
+import { getProject } from './project';
+
 type Tracker = Window & {
   bitoraTrack?: (n: string, p?: Record<string, string>) => Promise<void> | void;
 };
 
-const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
 type Field = HTMLInputElement | HTMLTextAreaElement;
 const RULES: Record<string, (f: Field) => boolean> = {
   nome: f => f.value.trim().length >= 2,
-  email: f => isEmail(f.value.trim()),
-  messaggio: f => f.value.trim().length >= 10,
+  recapito: f => isEmail(f.value.trim()) || isPlausiblePhone(f.value.trim()),
   privacy: f => (f as HTMLInputElement).checked,
 };
 
@@ -53,6 +57,17 @@ function addAttribution(data: FormData) {
   if (ref) data.set('referrer', ref);
 }
 
+/** Nome dell'attività e progetto già raccontati altrove nel sito. */
+function addProject(data: FormData) {
+  const { business, city, summary } = getProject();
+  if (!data.get('azienda') && business) data.set('azienda', business);
+  const parts = [
+    String(data.get('messaggio') || '').trim(),
+    summary ?? [business, city].filter(Boolean).join(', '),
+  ].filter(Boolean);
+  data.set('messaggio', parts.join('\n\n') || 'Chiede di essere ricontattato per un preventivo.');
+}
+
 function bind(form: HTMLFormElement) {
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const errorEl = form.querySelector<HTMLElement>('[data-form-error]')!;
@@ -61,6 +76,15 @@ function bind(form: HTMLFormElement) {
 
   const ts = form.elements.namedItem('_ts') as HTMLInputElement | null;
   if (ts) ts.value = String(Date.now());
+
+  const azienda = form.elements.namedItem('azienda') as HTMLInputElement | null;
+  const prefill = () => {
+    const { business } = getProject();
+    if (azienda && business && azienda.dataset.typed !== '1') azienda.value = business;
+  };
+  azienda?.addEventListener('input', () => (azienda.dataset.typed = '1'));
+  document.addEventListener('bitora:project', prefill);
+  prefill();
 
   for (const name of names) {
     const field = form.elements.namedItem(name) as Field;
@@ -88,6 +112,7 @@ function bind(form: HTMLFormElement) {
     errorEl.hidden = true;
 
     const data = new FormData(form);
+    addProject(data);
     addAttribution(data);
     try {
       const res = await fetch('/api/contact/', {
@@ -102,7 +127,11 @@ function bind(form: HTMLFormElement) {
           location: form.dataset.location || 'page',
           argomento: String(data.get('argomento') || ''),
         });
-        window.location.href = '/contattaci/?inviato=1';
+        if (form.hasAttribute('data-inline')) {
+          form.dispatchEvent(new CustomEvent('bitora:sent', { bubbles: true }));
+        } else {
+          window.location.href = '/contattaci/?inviato=1';
+        }
         return;
       }
       fail(
