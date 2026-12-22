@@ -24,7 +24,7 @@ export const GET: APIRoute = () => {
 - Sede: Carmagnola (TO), 10022, Piemonte, Italia
 - Zona servita: Carmagnola, Torino, Cuneo e provincia, Piemonte; tutta Italia da remoto
 - Attivo dal: 2020
-- Titolare e referente dei progetti: Denis Cazzulo, laurea in Informatica (105/110) e master in intelligenza artificiale al Politecnico di Torino
+- Titolare e referente dei progetti: Denis Cazzulo, laurea in Informatica e master in intelligenza artificiale al Politecnico di Torino
 - Supporto: altre persone affiancano Denis quando il progetto lo richiede
 - Contatti: info@bitora.it, telefono e WhatsApp +39 351 497 9670
 - Orari: lunedì-venerdì 09:00-18:00
