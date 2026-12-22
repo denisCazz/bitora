@@ -331,7 +331,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
     coverAlt: 'Passaggio da documenti sparsi a un gestionale organizzato',
     readTime: '8 min',
     ctaVariant: 'roi',
-    caseStudySlugs: ['garavella-7-gestionale', 'mistral-gestionale'],
+    caseStudySlugs: ['garavella-7-gestionale'],
     visualHints: ['processo', 'magazzino'],
     publishedAt: '2026-03-15T08:00:00.000Z',
     sources: [{ title: 'Sistemi aziendali Bitora', url: 'https://bitora.it/sistemi-aziendali/' }],
@@ -858,7 +858,7 @@ export const SEED_ARTICLES: SeedArticle[] = [
     coverAlt: 'Gestionale su misura con preventivi, magazzino e interventi',
     readTime: '7 min',
     ctaVariant: 'roi',
-    caseStudySlugs: ['mistral-gestionale', 'garavella-7-gestionale'],
+    caseStudySlugs: ['garavella-7-gestionale'],
     visualHints: ['moduli', 'roi'],
     publishedAt: '2026-11-20T09:00:00.000Z',
     sources: [
@@ -934,9 +934,9 @@ export const SEED_ARTICLES: SeedArticle[] = [
         },
         {
           type: 'case',
-          slug: 'mistral-gestionale',
+          slug: 'garavella-7-gestionale',
           lesson:
-            'Preventivi, clienti e interventi in un unico gestionale, con l’AI che prepara le bozze dei preventivi: si è partiti dal processo che rubava più ore.',
+            'Magazzino, menu, cassa e presenze in un unico gestionale, collegato in tempo reale al sito pubblico: scorte e carta online restano allineate senza doppio lavoro.',
           stageId: 'field',
         },
         {

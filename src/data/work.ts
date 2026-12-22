@@ -50,11 +50,6 @@ const meta: Record<string, WorkMeta> = {
     kinds: ['siti'],
     headline: 'Il sito di un bar con il menu che si aggiorna da solo',
   },
-  'mistral-gestionale': {
-    mock: 'dashboard',
-    kinds: ['software'],
-    headline: 'Il gestionale di un’azienda di impianti, con i preventivi preparati dall’AI',
-  },
   dalina: {
     shot: '/work/dalina.webp',
     kinds: ['siti'],

@@ -48,7 +48,6 @@ const NAMES: Record<string, string> = {
   'sartoria-kristina': 'Sartoria Kristina',
   ricambixstufe: 'RicambiXStufe',
   'mistral-impianti': 'Mistral Impianti',
-  'mistral-gestionale': 'Mistral Impianti',
   'simone-contegiacomo': 'Simone Contegiacomo',
   'sergio-contegiacomo': 'Sergio Contegiacomo',
   'agriturismo-la-natura': 'Agriturismo La Natura',
@@ -57,17 +56,16 @@ const BY_SECTOR: Record<SectorId, string[]> = {
   ristorazione: ['speedy-pizza', 'bar-chantilly', 'dalina'],
   negozio: ['sartoria-kristina', 'bar-chantilly'],
   b2b: ['ricambixstufe', 'mistral-impianti'],
-  tecnici: ['mistral-gestionale', 'mistral-impianti'],
+  tecnici: ['mistral-impianti'],
   professionista: ['simone-contegiacomo', 'sergio-contegiacomo'],
   ospitalita: ['agriturismo-la-natura', 'dalina'],
-  altro: ['accessi-aziendali-franchina', 'mistral-gestionale'],
+  altro: ['accessi-aziendali-franchina'],
 };
 const QUOTE_COMPANY: Record<string, string> = {
   'speedy-pizza': 'Speedy Pizza',
   'bar-chantilly': 'Bar Chantilly Carmagnola',
   'sartoria-kristina': 'Sartoria Kristina',
   'mistral-impianti': 'Mistral Impianti',
-  'mistral-gestionale': 'Mistral Impianti',
 };
 const cases = getPublicCaseStudies();
 const proof = Object.fromEntries(

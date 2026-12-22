@@ -105,6 +105,7 @@ export default defineConfig({
     '/progetti/wine-cafe/': '/lavori/',
     '/progetti/myzone/': '/lavori/',
     '/progetti/tropini-service/': '/lavori/',
+    '/progetti/mistral-gestionale/': '/lavori/',
     // Legacy ai.bitora.it paths (prerendered fallback does not run middleware)
     '/automazioni/': '/intelligenza-artificiale/',
     '/formazione/': '/intelligenza-artificiale/',
