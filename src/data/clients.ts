@@ -24,6 +24,12 @@ export const clientLogos: ClientLogo[] = [
     location: 'Roreto di Cherasco',
   },
   {
+    name: 'Società Agricola Franchina',
+    logo: '/work/franchina-logo.webp',
+    tier: 'premium',
+    location: 'Carmagnola',
+  },
+  {
     name: 'RicambiXStufe',
     logo: '/logo_eva.png',
     tier: 'premium',

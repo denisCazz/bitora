@@ -56,13 +56,16 @@ const projectSchema = {
   },
   ...(hasSite ? { sameAs: item.siteUrl } : {}),
 };
-const topic = item.kinds.includes('software')
-  ? 'sistemi'
-  : item.kinds.includes('app')
-    ? 'app'
-    : item.kinds.includes('ecommerce')
-      ? 'ecommerce'
-      : 'sito';
+const topic =
+  item.mock === 'access'
+    ? 'sbarre'
+    : item.kinds.includes('software')
+      ? 'sistemi'
+      : item.kinds.includes('app')
+        ? 'app'
+        : item.kinds.includes('ecommerce')
+          ? 'ecommerce'
+          : 'sito';
 ---
 
 <Layout
@@ -141,7 +144,7 @@ const topic = item.kinds.includes('software')
         <dl>
           <div>
             <dt>Cliente</dt>
-            <dd>{item.title}</dd>
+            <dd>{client}</dd>
           </div>
           <div>
             <dt>Settore</dt>

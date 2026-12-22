@@ -59,6 +59,7 @@ Per siti ed e-commerce, dopo la call gratuita di 30 minuti Bitora prepara una bo
 - [Gestione interventi](${SITE}/gestione-interventi/): piattaforma per assistenza tecnica e manutenzioni
 - [Rapportini digitali](${SITE}/rapportini/): rapporti di intervento da smartphone con firma e PDF
 - [Ticketing e pratiche](${SITE}/ticketing/): richieste, ticket e pratiche digitalizzate
+- [Bitora Social](${SITE}/bitora-social/): programma con AI che scrive, illustra e pubblica i post sui social per negozi, locali e piccole attività; piani da 25 € al mese, 14 giorni di prova gratis, oggi in lista d'attesa su https://social.bitora.it/
 - [Bitora CRM](${SITE}/bitora-crm/): CRM per lead e clienti
 - [Shop NFC Bitora](https://shopnfc.bitora.it/): tessere, tag e espositori NFC per recensioni Google, menu e contatti
 

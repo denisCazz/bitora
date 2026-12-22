@@ -106,11 +106,14 @@ test.describe('Organic search intent', () => {
     await expect(page.getByText(/zero commissioni/i).first()).toBeVisible();
   });
 
-  test('archived access case study redirects to the farms page', async ({ request }) => {
-    const res = await request.get('/progetti/accessi-aziendali-franchina/', {
-      maxRedirects: 0,
-    });
-    expect(res.status()).toBe(301);
-    expect(res.headers()['location']).toContain('/aziende-agricole/');
+  test('access case study is published with its own canonical', async ({ page }) => {
+    const res = await page.goto('/progetti/accessi-aziendali-franchina/');
+    expect(res.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://bitora.it/progetti/accessi-aziendali-franchina/'
+    );
+    await expect(page.locator('h1')).toContainText('sbarre');
+    await expect(page.locator('main, body').first()).toContainText('Società Agricola Franchina');
   });
 });
