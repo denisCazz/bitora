@@ -111,7 +111,7 @@ const logs = [
     overflow: hidden;
     border-radius: 14px;
     border: 1px solid var(--b-line-2);
-    background: #050816;
+    background: #0f3d28;
     container-type: inline-size;
     color: #f8fafc;
     font-family: var(--f-body);
@@ -119,22 +119,12 @@ const logs = [
   .am__bg {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(ellipse 60% 70% at 78% 30%, rgba(16, 185, 129, 0.22), transparent 65%),
-      radial-gradient(ellipse 55% 60% at 15% 85%, rgb(var(--b-acc) / 0.14), transparent 60%),
-      linear-gradient(160deg, #0b1324 0%, #050816 70%);
+    background: #0f3d28;
   }
   .am__shade {
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(
-        90deg,
-        rgba(5, 8, 22, 0.88) 0%,
-        rgba(5, 8, 22, 0.5) 50%,
-        rgba(5, 8, 22, 0.05) 100%
-      ),
-      linear-gradient(0deg, rgba(5, 8, 22, 0.6), transparent 45%);
+    background: none;
   }
 
   .am__console {
@@ -148,11 +138,11 @@ const logs = [
     flex-direction: column;
     gap: 1.1cqw;
     border-radius: 2.2cqw;
-    background: rgba(15, 23, 42, 0.62);
+    background: #0a2a1b;
     border: 1px solid rgb(var(--b-on) / 0.12);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 3cqw 6cqw -2cqw rgba(0, 0, 0, 0.6);
+    box-shadow: 0 3cqw 6cqw -2cqw rgba(0, 0, 0, 0.3);
   }
   .am__head {
     display: flex;
@@ -249,7 +239,7 @@ const logs = [
     background: rgba(16, 185, 129, 0.14);
   }
   .am__state.is-off {
-    color: #fbbf24;
+    color: #ffc61a;
     background: rgba(251, 191, 36, 0.12);
   }
   .am__log {
@@ -282,11 +272,11 @@ const logs = [
     aspect-ratio: 9 / 18.5;
     padding: 0.8cqw;
     border-radius: 4.2cqw;
-    background: #1d232c;
+    background: #10291c;
     box-shadow:
       0 0 0 1px rgb(var(--b-on) / 0.08),
-      0 4cqw 8cqw -2cqw rgba(0, 0, 0, 0.8),
-      0 0 8cqw -2cqw rgba(16, 185, 129, 0.35);
+      0 4cqw 8cqw -2cqw rgba(0, 0, 0, 0.35),
+      0 0 0 transparent;
     transform: rotate(-3deg);
   }
   .am__screen {
@@ -298,8 +288,7 @@ const logs = [
     gap: 1.4cqw;
     border-radius: 3.5cqw;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 80% 0%, rgba(16, 185, 129, 0.22), transparent 55%), #050816;
+    background: #0a2a1b;
   }
   .am__notch {
     position: absolute;
@@ -334,8 +323,8 @@ const logs = [
     font-weight: 700;
     padding: 0.3cqw 0.8cqw;
     border-radius: 99px;
-    color: #a5b4fc;
-    background: rgba(129, 140, 248, 0.16);
+    color: #10291c;
+    background: #ffc61a;
   }
   .am__card {
     position: relative;
@@ -347,8 +336,7 @@ const logs = [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, transparent 62%, rgba(15, 23, 42, 0.9) 62%),
-      linear-gradient(160deg, #1e3a5f 0%, #0f766e 100%);
+      linear-gradient(180deg, transparent 62%, #0a2a1b 62%), linear-gradient(#dfe9e1, #dfe9e1);
   }
   .am__card-art i {
     position: absolute;
@@ -357,7 +345,7 @@ const logs = [
     width: 66%;
     height: 1.4cqw;
     border-radius: 0.7cqw;
-    background: repeating-linear-gradient(90deg, #f8fafc 0 3cqw, #ef4444 3cqw 6cqw);
+    background: repeating-linear-gradient(90deg, #f8fafc 0 3cqw, #cc2d18 3cqw 6cqw);
     transform-origin: left center;
     transform: rotate(-14deg);
     box-shadow: 0 0.4cqw 1.2cqw rgba(0, 0, 0, 0.35);
@@ -369,7 +357,7 @@ const logs = [
     bottom: 0.8cqw;
     padding: 1cqw 1.2cqw;
     border-radius: 1.5cqw;
-    background: rgba(15, 23, 42, 0.62);
+    background: #0a2a1b;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgb(var(--b-on) / 0.12);
@@ -434,7 +422,7 @@ const logs = [
     border-radius: 99px;
     font-size: 1.3cqw;
     font-weight: 600;
-    background: rgba(5, 8, 22, 0.85);
+    background: #0a2a1b;
     border: 1px solid rgba(52, 211, 153, 0.4);
     box-shadow: 0 1.5cqw 4cqw -1cqw rgba(0, 0, 0, 0.7);
     animation: am-toast 4s var(--b-ease) infinite;

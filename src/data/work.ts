@@ -33,6 +33,12 @@ const meta: Record<string, WorkMeta> = {
     kinds: ['ecommerce'],
     headline: 'Un e-commerce per trovare il ricambio giusto della stufa',
   },
+  'accessi-aziendali-franchina': {
+    mock: 'access',
+    og: '/og/accessi-aziendali-franchina.jpg',
+    kinds: ['app', 'software'],
+    headline: 'Le sbarre di un’azienda agricola si aprono dal telefono',
+  },
   'garavella-7-gestionale': {
     mock: 'dashboard',
     modules: ['Magazzino', 'Menu', 'Promozioni', 'Cassa', 'Presenze'],
