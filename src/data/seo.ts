@@ -135,7 +135,7 @@ export function founderNode() {
     name: 'Denis Cazzulo',
     jobTitle: 'Titolare e sviluppatore',
     description:
-      'Titolare e referente di Bitora. Laurea in Informatica (105/110) e master in intelligenza artificiale al Politecnico di Torino.',
+      'Titolare e referente di Bitora. Laurea in Informatica e master in intelligenza artificiale al Politecnico di Torino.',
     knowsAbout: ['Sviluppo web', 'E-commerce', 'Software gestionali', 'Intelligenza artificiale'],
     worksFor: { '@id': ORG_ID },
     url: `${SITE}/chi-siamo/`,
