@@ -1,0 +1,351 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import FaqList from '../components/ui/FaqList.astro';
+import BreadcrumbListSchema from '../components/schema/BreadcrumbList.astro';
+import { euro } from '../data/pricing';
+import { ORG_ID } from '../data/seo';
+
+const url = 'https://bitora.it/bitora-social/';
+const app = 'https://social.bitora.it/?utm_source=bitora.it&utm_medium=referral&utm_campaign=sito';
+
+/** Gli stessi piani di social.bitora.it: se cambiano lì, vanno cambiati qui. */
+const plans = [
+  {
+    name: 'Bottega',
+    price: 25,
+    who: 'Un negozio, i suoi social, ogni settimana',
+    what: '5 account, 60 post e 40 immagini AI al mese',
+  },
+  {
+    name: 'Pro',
+    price: 49,
+    who: 'Contenuti tutti i giorni, anche video',
+    what: '15 account, 300 post, 200 immagini e 20 video AI al mese',
+  },
+  {
+    name: 'Agenzia',
+    price: 129,
+    who: 'Più clienti da un unico posto',
+    what: '60 account, post illimitati, 800 immagini e 80 video AI al mese',
+  },
+];
+
+const steps = [
+  {
+    t: 'Colleghi i tuoi social',
+    d: 'Una volta sola, dal sito ufficiale di ognuno. Le password restano tue: noi non le vediamo.',
+  },
+  {
+    t: 'Scrivi l’idea',
+    d: 'Due righe, come le diresti a un amico. L’AI scrive un post diverso per ogni social e, se ti serve, crea la foto.',
+  },
+  {
+    t: 'Dai l’ok',
+    d: 'Correggi quello che vuoi e scegli il giorno. Il post esce da solo all’ora giusta.',
+  },
+];
+
+const does = [
+  {
+    t: 'Tiene pieno il calendario',
+    d: 'Il pilota automatico prepara i post delle prossime due settimane. Puoi approvarli uno a uno oppure lasciarli uscire da soli.',
+  },
+  {
+    t: 'Crea foto e video',
+    d: 'Descrivi quello che ti serve e l’AI lo crea. I video sono compresi dal piano Pro.',
+  },
+  {
+    t: 'Pubblica ovunque insieme',
+    d: 'Instagram, Facebook, LinkedIn, TikTok, YouTube, X, Threads, Pinterest e Google Business.',
+  },
+  {
+    t: 'Ti avvisa se qualcosa non va',
+    d: 'Se un post non esce ricevi un’email, e nello storico trovi il link a tutto quello che hai pubblicato.',
+  },
+];
+
+const faq = [
+  {
+    question: 'Che cos’è Bitora Social?',
+    answer:
+      'È il programma di Bitora che scrive, illustra e pubblica i post sui social con l’intelligenza artificiale. È pensato per bar, negozi, parrucchieri e piccole attività che non hanno tempo di farlo ogni giorno.',
+  },
+  {
+    question: 'Quando posso usarlo?',
+    answer:
+      'È in lista d’attesa: facciamo entrare le attività un po’ alla volta, in ordine di iscrizione. Iscriversi è gratis e non impegna. Chi è in lista ha il prezzo di lancio.',
+  },
+  {
+    question: 'Pubblica senza che io controlli?',
+    answer:
+      'Solo se lo scegli tu. Di norma l’AI prepara le bozze e tu le approvi. Se attivi l’uscita automatica, i post vanno in coda almeno 24 ore prima e puoi ancora modificarli o fermarli.',
+  },
+  {
+    question: 'Quanto costa?',
+    answer:
+      'I primi 14 giorni sono gratis e senza carta. Poi il piano Bottega costa 25 € al mese, Pro 49 € e Agenzia 129 €. Se non attivi un piano non paghi nulla.',
+  },
+  {
+    question: 'Con quale AI crea foto e video?',
+    answer:
+      'Immagini e video nascono con Higgsfield, le voci con ElevenLabs. Sono compresi nei limiti di ogni piano.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#app`,
+    name: 'Bitora Social',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: 'https://social.bitora.it/',
+    inLanguage: 'it-IT',
+    description:
+      'Scrive, illustra e pubblica con l’AI i post per Instagram, Facebook, LinkedIn, TikTok e altri social. Per negozi, locali e piccole attività.',
+    publisher: { '@id': ORG_ID },
+    offers: plans.map(p => ({
+      '@type': 'Offer',
+      name: p.name,
+      price: String(p.price),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/PreOrder',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(p.price),
+        priceCurrency: 'EUR',
+        unitText: 'MONTH',
+      },
+    })),
+  },
+];
+---
+
+<Layout
+  title="Bitora Social: l’AI che pubblica sui tuoi social"
+  description="Scrivi l’idea, l’AI prepara post, foto e video e li pubblica su Instagram, Facebook, TikTok e LinkedIn. Per negozi e locali, da 25 € al mese. 14 giorni gratis."
+  schema={schema}
+>
+  <BreadcrumbListSchema
+    crumbs={[
+      { name: 'Home', item: 'https://bitora.it/' },
+      { name: 'Bitora Social', item: url },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Bitora Social"
+    title="Tu hai l’idea. L’AI pubblica sui tuoi social."
+    lede="Scrivi due righe: l’AI prepara il post per ogni social, crea la foto e lo fa uscire all’ora giusta. Tu dai solo l’ok."
+    crumbs={[{ name: 'Bitora Social', href: '/bitora-social/' }]}
+    primary={{ label: 'Entra in lista, è gratis', href: app, track: 'social_hero' }}
+    secondary={{ label: 'Guarda i prezzi', href: '#piani' }}
+  >
+    <div slot="media" class="so">
+      <p class="so__idea">
+        <span>La tua idea</span>
+        Sabato focaccia al rosmarino appena sfornata, dalle 8
+      </p>
+      <div class="so__post">
+        <img
+          src="/bitora-social-post.webp"
+          alt="Esempio di foto creata dall’AI: focaccia al rosmarino"
+          width="640"
+          height="640"
+          fetchpriority="high"
+        />
+        <p>Focaccia al rosmarino, calda dalle 8. Passa a prenderla prima che finisca!</p>
+        <p class="so__when">Esce sabato alle 8:00 su Instagram e Facebook</p>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="b-section">
+    <div class="b-shell">
+      <h2 class="b-h2">Come funziona</h2>
+      <ol class="so-steps">
+        {steps.map(s => (
+          <li>
+            <h3 class="b-h3">{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="b-section b-section--alt">
+    <div class="b-shell so-does">
+      <h2 class="b-h2">I social restano vivi anche quando hai il negozio pieno</h2>
+      <dl>
+        {does.map(d => (
+          <div>
+            <dt class="b-h3">{d.t}</dt>
+            <dd>{d.d}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="b-section" id="piani">
+    <div class="b-shell">
+      <div class="b-head">
+        <h2 class="b-h2">Prova 14 giorni gratis, senza carta</h2>
+        <p class="b-lede">Poi scegli il piano. Chi è in lista d’attesa ha il prezzo di lancio.</p>
+      </div>
+      <ul class="so-plans">
+        {plans.map(p => (
+          <li>
+            <h3 class="b-h3">{p.name}</h3>
+            <p>
+              {p.who}.<br />
+              {p.what}.
+            </p>
+            <strong>
+              {euro(p.price)} <span>al mese</span>
+            </strong>
+          </li>
+        ))}
+      </ul>
+      <div class="b-cta-row">
+        <a
+          href={app}
+          class="b-btn b-btn--primary b-btn--lg"
+          data-track="cta_click"
+          data-track-location="social_piani"
+        >
+          Entra in lista, è gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqList items={faq} title="Domande su Bitora Social" />
+</Layout>
+
+<style>
+  .so {
+    width: min(100%, 25rem);
+    margin-inline: auto;
+    color: #10291c;
+  }
+  .so p {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .so__idea {
+    position: relative;
+    z-index: 1;
+    width: 88%;
+    padding: 1rem 1.15rem;
+    border: 3px solid #10291c;
+    background: var(--b-yellow);
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+  .so__idea span {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .so__post {
+    margin: -0.8rem 0 0 1.75rem;
+    border: 3px solid #10291c;
+    border-bottom: 0;
+    background: #fff;
+  }
+  .so__post img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+  }
+  .so__post p {
+    padding: 0.9rem 1.1rem;
+  }
+  .so__post .so__when {
+    background: #17633d;
+    color: #fff;
+    font-weight: 650;
+  }
+
+  .so-steps {
+    display: grid;
+    gap: 1.75rem 3rem;
+    margin: clamp(1.75rem, 3.5vw, 2.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: s;
+  }
+  .so-steps li {
+    counter-increment: s;
+  }
+  .so-steps li::before {
+    content: counter(s);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 2.6rem;
+    font-weight: 850;
+    font-stretch: 78%;
+    line-height: 1;
+    color: var(--b-accent);
+  }
+  .so-steps p,
+  .so-does dd,
+  .so-plans p {
+    margin: 0.45rem 0 0;
+    line-height: 1.5;
+    color: var(--b-fg-2);
+  }
+  .so-does {
+    display: grid;
+    gap: 2rem;
+  }
+  .so-does dl {
+    margin: 0;
+  }
+  .so-does dl div {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--b-line);
+  }
+  .so-plans {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .so-plans li {
+    display: grid;
+    gap: 0.4rem 2rem;
+    padding: 1.4rem 0;
+    border-top: 2px solid var(--b-fg);
+  }
+  .so-plans p {
+    margin: 0;
+  }
+  .so-plans strong {
+    font-size: 1.7rem;
+    font-weight: 850;
+    white-space: nowrap;
+  }
+  .so-plans strong span {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  @media (min-width: 860px) {
+    .so-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .so-does {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 5rem;
+    }
+    .so-plans li {
+      grid-template-columns: 12rem 1fr auto;
+      align-items: baseline;
+    }
+  }
+</style>
