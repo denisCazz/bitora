@@ -19,7 +19,7 @@ const values = [
   },
   {
     t: 'Ci mettiamo la faccia',
-    d: 'Chi progetta è chi sviluppa ed è chi ti risponde al telefono. Nessun passaggio di mano, nessun call center.',
+    d: 'Il tuo referente è Denis, titolare di Bitora, dalla prima chiamata all’assistenza. Se il progetto chiede più mani si aggiungono altre persone, ma tu parli sempre con lui.',
   },
   {
     t: 'Misuriamo',
@@ -83,8 +83,16 @@ const stack = [
         <p class="ab__name">Bitora</p>
         <dl>
           <div>
-            <dt>Fondatore</dt>
+            <dt>Titolare e referente</dt>
             <dd>Denis Cazzulo</dd>
+          </div>
+          <div>
+            <dt>Laurea</dt>
+            <dd>Informatica, 105/110</dd>
+          </div>
+          <div>
+            <dt>Master</dt>
+            <dd>AI, Politecnico di Torino</dd>
           </div>
           <div>
             <dt>Sede</dt>
@@ -109,10 +117,11 @@ const stack = [
         <h2 class="b-h2">Dal sito per il bar sotto casa al gestionale con l’AI.</h2>
         <div class="ab__text">
           <p class="b-text">
-            Bitora è l’attività di <strong>Denis Cazzulo</strong>, sviluppatore e progettista. È
-            iniziata con i siti per le attività di Carmagnola e dintorni: bar, ristoranti,
-            artigiani, professionisti. Lavorando a contatto con i titolari, è diventato chiaro che
-            il sito era solo la punta dell’iceberg.
+            Bitora è l’azienda di <strong>Denis Cazzulo</strong>, laureato in Informatica con
+            105/110 e con un master in intelligenza artificiale al Politecnico di Torino. È iniziata
+            con i siti per le attività di Carmagnola e dintorni: bar, ristoranti, artigiani,
+            professionisti. Lavorando a contatto con i titolari, è diventato chiaro che il sito era
+            solo la punta dell’iceberg.
           </p>
           <p class="b-text">
             Dietro c’erano magazzini gestiti a mano, rapportini di carta, preventivi riscritti ogni
@@ -122,6 +131,10 @@ const stack = [
           <p class="b-text">
             Il metodo è rimasto lo stesso: ascoltare, capire il lavoro vero e costruire lo strumento
             più semplice che risolve il problema. Poi restare, per farlo crescere.
+          </p>
+          <p class="b-text">
+            Denis è il referente di ogni progetto. Quando il lavoro lo richiede lo affiancano altre
+            persone di supporto.
           </p>
         </div>
       </div>
@@ -225,6 +238,7 @@ const stack = [
   .ab__card dl div {
     display: flex;
     justify-content: space-between;
+    gap: 1rem;
     padding: 0.85rem 0;
     border-top: 1px solid var(--b-line);
     font-size: 0.92rem;
@@ -234,6 +248,7 @@ const stack = [
   }
   .ab__card dd {
     margin: 0;
+    text-align: right;
     color: var(--b-fg);
     font-weight: 500;
   }
