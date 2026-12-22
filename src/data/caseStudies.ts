@@ -337,63 +337,6 @@ export const caseStudies: CaseStudy[] = [
   },
 
   {
-    id: 'mistral-gestionale',
-    slug: 'mistral-gestionale',
-    title: 'Gestionale Mistral Impianti',
-    client: 'Mistral Impianti',
-    subtitle: 'Gestionale unificato con preventivi AI',
-    category: 'Software • AI',
-    location: 'Roreto di Cherasco (CN)',
-    imageUrl: '/mistral.jpg',
-    siteUrl: '#',
-    featured: true,
-    isWip: false,
-
-    clientDescription: `Mistral Impianti progetta, installa e manutiene impianti elettrici, speciali e antincendio dal 1988. Oltre al sito istituzionale, Bitora ha sviluppato il gestionale interno che usa ogni giorno l’ufficio tecnico e amministrativo.`,
-
-    problema: `Preventivi scritti partendo da zero, documenti e certificazioni sparsi tra cartelle, scadenze controllate a memoria, presenze e costi del personale su fogli separati, magazzino senza codici. Ogni informazione esisteva, ma nessuno strumento la teneva insieme.`,
-
-    soluzione: [
-      {
-        titolo: 'Preventivi generati con l’AI',
-        descrizione:
-          'L’AI prepara una bozza di preventivo partendo dai documenti aziendali e dai lavori simili già fatti. L’ufficio la rivede, la versiona e la esporta in PDF o Word con un clic.',
-      },
-      {
-        titolo: 'Archivio documenti interrogabile',
-        descrizione:
-          'Documenti caricati in cloud, testo estratto e indicizzato: si cerca per contenuto e si fanno domande in linguaggio naturale all’archivio, invece di aprire cartella per cartella.',
-      },
-      {
-        titolo: 'Scadenze, persone, magazzino e rapportini',
-        descrizione:
-          'Scadenze lette da nomi file e cartelle con avvisi email automatici. Anagrafica dipendenti con presenze e costi, magazzino con codici EAN e scanner barcode da smartphone, rapportini d’intervento con firma.',
-      },
-    ],
-
-    risultati: [
-      'Un solo gestionale per preventivi, documenti, scadenze, personale e magazzino',
-      'Bozze di preventivo pronte in pochi minuti invece che da scrivere da zero',
-      'Avvisi automatici sulle scadenze, senza controlli a memoria',
-      'Ruoli separati per amministrazione e operatori tecnici',
-    ],
-
-    tecnologie: [
-      'Next.js',
-      'PostgreSQL',
-      'Prisma',
-      'OpenAI',
-      'RAG',
-      'Cloudflare R2',
-      'Scanner barcode',
-    ],
-
-    metricsPreview: ['Preventivi con AI', 'Archivio interrogabile'],
-
-    fonti: [],
-  },
-
-  {
     id: 'dalina',
     slug: 'dalina',
     title: "D'Alina",
