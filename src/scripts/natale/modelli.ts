@@ -292,7 +292,7 @@ export type Acconciatura = 'meringa' | 'mirtilla' | 'cannella';
 const STILI = {
   meringa: { pelle: '#ffd9c2', capelli: '#fff0dc', abito: '#8fd6c1', orlo: '#fff8ef' },
   mirtilla: { pelle: '#e8b48f', capelli: '#2c2a63', abito: '#7a6fe0', orlo: '#d8d2ff' },
-  cannella: { pelle: '#8d5637', capelli: '#3b1d1a', abito: '#ff9355', orlo: '#ffe0b8' },
+  cannella: { pelle: '#ffe0cf', capelli: '#8a4527', abito: '#ff9355', orlo: '#ffe0b8' },
 };
 
 export function creaPrincipessa(stile: Acconciatura): Principessa {
