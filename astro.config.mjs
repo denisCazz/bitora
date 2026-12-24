@@ -24,6 +24,8 @@ const SITEMAP_EXCLUDE = new Set([
   'https://bitora.it/gestionali/',
   'https://bitora.it/casi-studio/',
   'https://bitora.it/contatti/',
+  'https://bitora.it/natale_desy/',
+  'https://bitora.it/desy_natale/',
 ]);
 
 // https://astro.build/config
@@ -114,6 +116,7 @@ export default defineConfig({
     '/gestionali/': '/sistemi-aziendali/',
     '/casi-studio/': '/lavori/',
     '/contatti/': '/contattaci/',
+    '/desy_natale/': '/natale_desy/',
   },
   // Production fix: prevent false-positive CSRF blocks behind proxies/CDNs
   // (e.g. apex vs www, https termination). If you later ensure correct

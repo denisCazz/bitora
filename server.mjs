@@ -8,7 +8,9 @@
 //   applies to `astro dev` / `astro preview`, never to the production server)
 // - long browser cache for files in public/ (the adapter sends max-age=0)
 // - graceful shutdown on SIGTERM so a redeploy does not cut open requests
+import { createReadStream } from 'node:fs';
 import http from 'node:http';
+import { pipeline } from 'node:stream';
 
 process.env.ASTRO_NODE_AUTOSTART = 'disabled';
 const { handler } = await import('./dist/server/entry.mjs');
@@ -50,6 +52,27 @@ function firstHeader(value) {
     .split(',')[0]
     .trim()
     .toLowerCase();
+}
+
+// Il video di /natale_desy/ passa dal controllo password in Astro, che risponde
+// con X-Invia-File: qui il file viene inviato dal disco senza tenerlo in memoria.
+function inviaFile(req, res) {
+  const writeHead = res.writeHead.bind(res);
+  const end = res.end.bind(res);
+  let invio = null;
+  res.writeHead = (status, headers = {}) => {
+    const { 'x-invia-file': file, ...altri } = headers;
+    if (file) invio = JSON.parse(file);
+    return writeHead(status, altri);
+  };
+  res.end = (...args) => {
+    if (!invio || req.method === 'HEAD') return end(...args);
+    const { file, start, end: fine } = invio;
+    invio = null;
+    res.end = end;
+    pipeline(createReadStream(file, { start, end: fine }), res, () => {});
+    return res;
+  };
 }
 
 let shuttingDown = false;
@@ -95,6 +118,8 @@ const server = http.createServer((req, res) => {
   if (PUBLIC_FILE.test(url.split('?')[0]) && !url.startsWith('/assets/')) {
     res.setHeader('Cache-Control', PUBLIC_CACHE);
   }
+
+  if (url.split('?')[0] === '/natale_desy/video.mp4') inviaFile(req, res);
 
   handler(req, res);
 });

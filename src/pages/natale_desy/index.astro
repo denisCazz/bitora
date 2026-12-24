@@ -1,0 +1,133 @@
+---
+export const prerender = false;
+import { apriAccesso, haAccesso, passwordCorretta } from '../../lib/natale/natale';
+
+let errore = false;
+if (Astro.request.method === 'POST') {
+  const dati = await Astro.request.formData().catch(() => null);
+  if (passwordCorretta(String(dati?.get('password') ?? ''))) {
+    apriAccesso(Astro.cookies);
+    return Astro.redirect('/natale_desy/', 303);
+  }
+  errore = true;
+  Astro.response.status = 401;
+}
+
+const aperto = haAccesso(Astro.cookies);
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#10291f" />
+    <title>Buon Natale Desy</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <main>
+      <h1>Buon Natale Desy</h1>
+      {aperto ? (
+        <video src="/natale_desy/video.mp4" controls playsinline preload="metadata" />
+      ) : (
+        <form method="post" action="/natale_desy/">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autofocus
+            autocapitalize="none"
+            autocomplete="current-password"
+            aria-describedby={errore ? 'errore' : undefined}
+          />
+          {errore && (
+            <p id="errore" role="alert">
+              Password sbagliata, riprova.
+            </p>
+          )}
+          <button type="submit">Apri</button>
+        </form>
+      )}
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: #10291f;
+    color: #f7f1e3;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  main {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    justify-items: center;
+    gap: 28px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-weight: 400;
+    text-align: center;
+  }
+  video {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 8px;
+    background: #000;
+  }
+  form {
+    width: 100%;
+    max-width: 320px;
+    display: grid;
+    gap: 12px;
+  }
+  input,
+  button {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1.1rem;
+  }
+  input {
+    border: 1px solid #8fa89b;
+    background: #fffdf7;
+    color: #10291f;
+  }
+  button {
+    border: 0;
+    background: #b3262e;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #c9313a;
+  }
+  input:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #e9c46a;
+    outline-offset: 2px;
+  }
+  #errore {
+    margin: 0;
+    color: #ffc9c4;
+  }
+</style>
