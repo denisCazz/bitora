@@ -58,6 +58,26 @@ export function inizia(): void {
     return b;
   }
 
+  function riproduci(): void {
+    // L'errore puo' essere avvenuto prima che lo script fosse in ascolto.
+    if (video.error) video.load();
+    video.play().catch((e: DOMException) => {
+      if (e.name === 'NotAllowedError') $('parti').hidden = false;
+    });
+  }
+
+  async function spiegaErrore(): Promise<void> {
+    const r = await fetch(video.src, { method: 'HEAD' }).catch(() => null);
+    $('video-errore').textContent = !r
+      ? 'Il video non si è caricato: controlla la connessione e ricarica la pagina.'
+      : r.status === 404
+        ? 'Il video non è ancora stato caricato sul server.'
+        : r.status === 403
+          ? 'L’accesso è scaduto: ricarica la pagina e riscrivi la parola magica.'
+          : 'Questo telefono non riesce a leggere il formato del video.';
+    $('video-errore').hidden = false;
+  }
+
   function mostraVideo(): void {
     if (finito) return;
     finito = true;
@@ -65,13 +85,17 @@ export function inizia(): void {
     musica.ferma(1);
     corpo.dataset.fase = 'video';
     $('teatro').hidden = false;
-    // Se il browser blocca l'avvio automatico restano i comandi del video.
-    void video.play().catch(() => undefined);
+    riproduci();
     video.focus();
     window.setTimeout(() => finito && mondo?.pausa(), 1500);
   }
 
-  video.addEventListener('error', () => ($('video-errore').hidden = false));
+  video.addEventListener('error', () => void spiegaErrore());
+  video.addEventListener('playing', () => {
+    $('parti').hidden = true;
+    $('video-errore').hidden = true;
+  });
+  $('parti').addEventListener('click', riproduci);
   video.addEventListener('ended', () => {
     if (document.fullscreenElement) void document.exitFullscreen();
     $('saluto').hidden = false;
@@ -82,7 +106,7 @@ export function inizia(): void {
     $('saluto').hidden = true;
     musica.ferma(0.6);
     video.currentTime = 0;
-    void video.play().catch(() => undefined);
+    riproduci();
   });
   $('ricomincia').addEventListener('click', () => location.reload());
   salta.addEventListener('click', mostraVideo);
@@ -258,7 +282,11 @@ export function inizia(): void {
       suTocco = null;
       azioni.replaceChildren();
       racconta('', '');
-      video.load();
+      // Safari concede l'avvio solo dentro un tocco: lo sblocchiamo qui, il video
+      // parte davvero dopo l'animazione.
+      if (video.error) video.load();
+      void video.play().catch(() => undefined);
+      video.pause();
       await m.apriDono();
       mostraVideo();
     };

@@ -1,4 +1,5 @@
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { open } from 'node:fs/promises';
 import path from 'node:path';
 import type { AstroCookies } from 'astro';
 import { env, opsSessionSecret } from '../ops/env';
@@ -21,6 +22,28 @@ export function cartellaNatale(): string {
 export function fileVideo(): string {
   return path.join(cartellaNatale(), 'video.mp4');
 }
+
+// Una riga nei log al primo accesso: dice se il video c'e' e se e' adatto al web.
+async function diagnosiVideo(): Promise<string> {
+  const f = await open(fileVideo(), 'r').catch(() => null);
+  if (!f) return 'assente';
+  try {
+    const { size } = await f.stat();
+    const pezzo = Buffer.alloc(Math.min(size, 4 * 1024 * 1024));
+    await f.read(pezzo, 0, pezzo.length, 0);
+    const testa = pezzo.toString('latin1');
+    await f.read(pezzo, 0, pezzo.length, size - pezzo.length);
+    const tutto = testa + pezzo.toString('latin1');
+    const codec = ['avc1', 'hvc1', 'hev1', 'av01', 'vp09'].filter(c => tutto.includes(c));
+    return `${size} byte, codec ${codec.join('/') || '?'}, indice ${testa.includes('moov') ? 'in testa' : 'in coda'}`;
+  } finally {
+    await f.close();
+  }
+}
+void diagnosiVideo().then(
+  esito => console.info(`[natale] video: ${esito}`),
+  () => undefined
+);
 
 // Maiuscole e minuscole sono equivalenti.
 export function passwordCorretta(valore: string): boolean {
