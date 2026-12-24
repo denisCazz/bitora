@@ -1,0 +1,231 @@
+---
+// Il viaggio 3D di /natale_desy/, mostrato solo dopo la password.
+---
+
+<canvas id="scena" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+
+<nav class="alto" aria-label="Comandi">
+  <button id="salta" type="button">
+    Vai al video
+  </button>
+  <button id="audio" type="button" aria-pressed="true">
+    Musica: sì
+  </button>
+</nav>
+
+<section id="soglia">
+  <h1>Buon Natale Desy</h1>
+  <p>Stanotte la neve è rosa e c’è un regalo che ti cerca.</p>
+  <button id="entra" type="button" class="bottone">
+    Entra nella magia
+  </button>
+  <small>Alza il volume</small>
+</section>
+
+<section id="racconto" aria-live="polite">
+  <h2 id="titolo"></h2>
+  <p id="testo"></p>
+  <div id="azioni"></div>
+</section>
+
+<section id="teatro" hidden>
+  <div class="cornice">
+    <video id="video" src="/natale_desy/video.mp4" controls playsinline preload="metadata"></video>
+    <p id="video-errore" role="alert" hidden>
+      Il video non si è caricato. Controlla la connessione e ricarica la pagina.
+    </p>
+  </div>
+  <div id="saluto" hidden>
+    <h2>Buon Natale Desy</h2>
+    <div class="fila">
+      <button id="rivedi" type="button" class="bottone">
+        Rivedi il video
+      </button>
+      <button id="ricomincia" type="button" class="bottone chiaro">
+        Rivivi il viaggio
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { inizia } from '../../scripts/natale/viaggio';
+  inizia();
+</script>
+
+<style is:global>
+  body[data-fase] {
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #scena,
+  .velo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .velo {
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgb(43 12 50 / 0.88),
+      rgb(43 12 50 / 0.5) 24%,
+      transparent 46%
+    );
+    transition: background-color 1.2s;
+  }
+  [data-fase='soglia'] .velo {
+    background-color: rgb(43 12 50 / 0.45);
+  }
+  [data-fase='video'] .velo {
+    background-color: rgb(43 12 50 / 0.72);
+  }
+  .alto {
+    position: fixed;
+    z-index: 3;
+    top: max(12px, env(safe-area-inset-top));
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .alto button {
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: #ffe9f2;
+    font: 600 0.9rem var(--testo);
+    text-shadow: 0 1px 6px rgb(43 12 50 / 0.9);
+    cursor: pointer;
+  }
+  [data-fase='soglia'] .alto,
+  [data-fase='video'] .alto {
+    visibility: hidden;
+  }
+  #soglia {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    transition:
+      opacity 0.9s,
+      visibility 0.9s;
+  }
+  #soglia p {
+    margin: 0 0 10px;
+    max-width: 26ch;
+    font-size: 1.2rem;
+    text-wrap: balance;
+  }
+  body:not([data-fase='soglia']) #soglia {
+    opacity: 0;
+    visibility: hidden;
+  }
+  #racconto {
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    justify-items: center;
+    padding: 0 20px max(26px, env(safe-area-inset-bottom));
+    text-align: center;
+    pointer-events: none;
+  }
+  body:not([data-fase='viaggio']) #racconto {
+    visibility: hidden;
+  }
+  #racconto h2,
+  #saluto h2 {
+    margin: 0 0 6px;
+    font: 400 clamp(1.7rem, 6vw, 2.7rem) / 1.1 var(--fiaba);
+    text-wrap: balance;
+  }
+  #racconto p {
+    margin: 0;
+    max-width: 44ch;
+    font-size: clamp(1.02rem, 2.6vw, 1.2rem);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  #azioni,
+  .fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    min-height: 52px;
+  }
+  #azioni {
+    pointer-events: auto;
+  }
+  .carica {
+    touch-action: none;
+    background-image: linear-gradient(#ffd27a, #ffd27a);
+    background-repeat: no-repeat;
+    background-size: calc(var(--carica, 0) * 100%) 100%;
+  }
+  #teatro {
+    position: fixed;
+    z-index: 4;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: 20px;
+    animation: svela 1.2s ease-out;
+  }
+  #teatro[hidden],
+  #saluto[hidden] {
+    display: none;
+  }
+  #teatro video {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    max-height: 72svh;
+    border-radius: 14px;
+    background: #1c0822;
+    box-shadow:
+      0 0 0 6px #ff9cc3,
+      0 0 90px rgb(255 160 195 / 0.55);
+  }
+  #saluto {
+    text-align: center;
+  }
+  @keyframes svela {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+      filter: brightness(3);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #teatro {
+      animation: none;
+    }
+  }
+  @media (max-height: 480px) {
+    #racconto {
+      padding-bottom: 12px;
+    }
+    #azioni {
+      margin-top: 8px;
+    }
+  }
+</style>

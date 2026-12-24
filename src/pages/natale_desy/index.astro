@@ -1,5 +1,8 @@
 ---
 export const prerender = false;
+import '@fontsource/berkshire-swash/400.css';
+import '@fontsource-variable/quicksand';
+import Esperienza from '../../components/natale/Esperienza.astro';
 import { apriAccesso, haAccesso, passwordCorretta } from '../../lib/natale/natale';
 
 let errore = false;
@@ -22,20 +25,20 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="theme-color" content="#10291f" />
+    <meta name="theme-color" content="#2b0c32" />
     <title>Buon Natale Desy</title>
     <link rel="icon" href="/favicon.ico" />
   </head>
-  <body>
-    <main>
-      <h1>Buon Natale Desy</h1>
-      {aperto ? (
-        <video src="/natale_desy/video.mp4" controls playsinline preload="metadata" />
-      ) : (
+  <body data-fase={aperto ? 'soglia' : undefined}>
+    {aperto ? (
+      <Esperienza />
+    ) : (
+      <main>
+        <h1>Buon Natale Desy</h1>
         <form method="post" action="/natale_desy/">
-          <label for="password">Password</label>
+          <label for="password">La parola magica</label>
           <input
             id="password"
             name="password"
@@ -48,17 +51,23 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
           />
           {errore && (
             <p id="errore" role="alert">
-              Password sbagliata, riprova.
+              Non è la parola giusta, riprova.
             </p>
           )}
-          <button type="submit">Apri</button>
+          <button type="submit" class="bottone">
+            Apri
+          </button>
         </form>
-      )}
-    </main>
+      </main>
+    )}
   </body>
 </html>
 
 <style is:global>
+  :root {
+    --fiaba: 'Berkshire Swash', Georgia, serif;
+    --testo: 'Quicksand Variable', system-ui, sans-serif;
+  }
   * {
     box-sizing: border-box;
   }
@@ -68,66 +77,67 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     min-height: 100svh;
     display: grid;
     place-items: center;
-    padding: 24px 16px;
-    background: #10291f;
-    color: #f7f1e3;
-    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(#1a0a2b, #5c1c4d 62%, #d9597f) fixed;
+    color: #fff3f7;
+    font-family: var(--testo);
+    font-weight: 500;
   }
   main {
     width: 100%;
-    max-width: 1100px;
+    max-width: 380px;
+    padding: 24px;
     display: grid;
-    justify-items: center;
     gap: 28px;
   }
   h1 {
     margin: 0;
-    font-size: clamp(2rem, 7vw, 3.5rem);
-    font-weight: 400;
+    font: 400 clamp(2.7rem, 11vw, 5.2rem) / 1 var(--fiaba);
     text-align: center;
-  }
-  video {
-    display: block;
-    max-width: 100%;
-    max-height: 78vh;
-    border-radius: 8px;
-    background: #000;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgb(255 127 176 / 0.6);
   }
   form {
-    width: 100%;
-    max-width: 320px;
     display: grid;
     gap: 12px;
   }
-  input,
-  button {
+  input {
     width: 100%;
-    padding: 14px 16px;
-    border-radius: 8px;
+    padding: 14px 18px;
+    border: 2px solid #ff9cc3;
+    border-radius: 14px;
+    background: #fff8fb;
+    color: #2b0c32;
     font: inherit;
     font-size: 1.1rem;
   }
-  input {
-    border: 1px solid #8fa89b;
-    background: #fffdf7;
-    color: #10291f;
-  }
-  button {
+  .bottone {
+    min-height: 52px;
+    padding: 12px 26px;
     border: 0;
-    background: #b3262e;
-    color: #fff;
+    border-radius: 26px;
+    background-color: #ff9cc3;
+    color: #3a0f36;
+    font: 700 1.08rem var(--testo);
     cursor: pointer;
+    transition: background-color 0.2s;
   }
-  button:hover {
-    background: #c9313a;
+  .bottone:hover {
+    background-color: #ffb9d5;
+  }
+  .bottone.chiaro {
+    background-color: #fff0f6;
+  }
+  .bottone:disabled {
+    opacity: 0.45;
+    cursor: default;
   }
   input:focus-visible,
   button:focus-visible {
-    outline: 3px solid #e9c46a;
-    outline-offset: 2px;
+    outline: 3px solid #ffd27a;
+    outline-offset: 3px;
   }
   #errore {
     margin: 0;
-    color: #ffc9c4;
+    color: #ffd9d2;
   }
 </style>
