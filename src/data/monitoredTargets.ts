@@ -207,6 +207,21 @@ export const monitoredSites: MonitoredSite[] = [
     umamiWebsiteId: 'f8941898-16bc-4bbe-9f3b-43979b3a22c3',
   },
   {
+    id: 'accessi-franchina',
+    name: 'Accessi Franchina',
+    url: 'https://accessifranchina.bitora.it/',
+    group: 'gestionali',
+    healthUrl: 'https://accessifranchina.bitora.it/salute',
+  },
+  {
+    id: 'borsa-franchina',
+    name: 'Borsa Franchina',
+    url: 'https://borsafranchina.bitora.it/',
+    group: 'gestionali',
+    // Protetto da password: senza credenziali 401 è la risposta sana, 200 vorrebbe dire che è aperto a tutti.
+    okStatuses: [401],
+  },
+  {
     id: 'sito-franchina',
     name: 'Società Agricola Franchina',
     url: 'https://franchina.bitora.it/',
