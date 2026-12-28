@@ -32,6 +32,12 @@ test.describe('Canonical apex and robots', () => {
     });
   }
 
+  test('old NFC shop address redirects permanently to the shop subdomain', async ({ request }) => {
+    const response = await request.get('/shop/', { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe('https://shopnfc.bitora.it/');
+  });
+
   test('404 is noindex', async ({ page }) => {
     const response = await page.goto('/pagina-inesistente-seo-test/');
     expect(response?.status()).toBe(404);
