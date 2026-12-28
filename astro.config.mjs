@@ -87,7 +87,8 @@ export default defineConfig({
   redirects: {
     '/cmms/': '/gestione-interventi/',
     '/services/': '/servizi/',
-    '/shop/': '/e-commerce/',
+    // Il vecchio negozio di tessere NFC: ora è su un sottodominio dedicato
+    '/shop/': 'https://shopnfc.bitora.it/',
     '/demo/': '/richiedi-demo/',
     '/progetti/hololux/': '/lavori/',
     '/progetti/kristina/': '/progetti/sartoria-kristina/',
