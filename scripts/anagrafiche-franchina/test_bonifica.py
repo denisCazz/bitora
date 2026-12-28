@@ -170,3 +170,11 @@ def test_stessa_via():
     from merge_contatti import _stessa_via
     assert _stessa_via("VIA G. FERRARI", "VIA G. FERRARI 19")
     assert not _stessa_via("VIA ROMA", "CORSO FRANCIA 3")
+
+
+def test_elenco_indirizzo():
+    from elenco_clienti import indirizzo, piva_ok
+    assert indirizzo("VIA GRANGE N.44", "") == "VIA GRANGE 44"
+    assert indirizzo("REG. PASCHERE, 31-B", "CERVIGNASCO") == "REG. PASCHERE 31-B - CERVIGNASCO"
+    assert indirizzo("VIA RIVAROSSA S.N", "") == "VIA RIVAROSSA SNC"
+    assert piva_ok("01654010345") and not piva_ok("01654010346")
