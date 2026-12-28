@@ -17,10 +17,10 @@ from openpyxl.utils import get_column_letter
 
 from telefoni import analizza
 
-COLONNE = ["Tipo conto", "Codice conto", "Rag. sociale", "Codice fiscale", "Partita IVA", "Cod. destinazione",
-           "Nome destinatario", "Tipo sede", "Indirizzo", "Località", "CAP", "Provincia", "E-mail", "Telefono",
-           "Cellulare", "Note"]
-LARGHEZZE = [6, 10, 45, 18, 13, 12, 45, 6, 40, 24, 7, 6, 36, 14, 14, 22]
+# stesso tracciato dei file Franchina inviati (da_inviare)
+COLONNE = ["Tipo conto", "Codice conto", "Rag. sociale", "Cod. destinazione", "Nome destinatario", "Tipo sede",
+           "Indirizzo", "Località", "Provincia", "E-mail", "Telefono", "Cellulare", "Note", "Partita IVA"]
+LARGHEZZE = [6, 10, 42, 11, 42, 6, 34, 24, 6, 34, 14, 14, 20, 14]
 
 
 def spazi(s):
@@ -113,10 +113,10 @@ def excel(base_json, out, risultati):
         # CF vuoto: per le società coincide con la P.IVA, per le ditte individuali no → lo si lascia vuoto
         societa = re.search(r"\b(S\.?R\.?L|S\.?P\.?A|S\.?N\.?C|S\.?A\.?S|S\.?S|SOC|COOP|CONSORZIO)\b", r["rs"])
         cf = r["cf"] or (r["piva"] if societa and piva_ok(r["piva"]) else "")
-        ws.append(["C", "", r["rs"], cf, r["piva"], "0000000010", r["rs"], "GE", r["ind"], r["loc"], r["cap"],
-                   r["prov"], email, tel, cell, f"cod. orig. {r['cod']}"])
+        ws.append(["C", "", r["rs"], "0000000010", r["rs"], "GE", r["ind"], r["loc"], r["prov"],
+                   email, tel, cell, f"cod. orig. {r['cod']}", r["piva"] or cf])
     for row in ws.iter_rows(min_row=2):
-        for i in (3, 4, 5, 10, 13, 14):
+        for i in (3, 10, 11, 13):
             row[i].number_format = "@"
     for i, w in enumerate(LARGHEZZE, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
@@ -124,8 +124,8 @@ def excel(base_json, out, risultati):
     ws.auto_filter.ref = ws.dimensions
     wb.save(out)
     piene = lambda col: sum(1 for c in ws[col][1:] if c.value)
-    return {"righe": ws.max_row - 1, "email": piene("M"), "telefono o cellulare":
-            sum(1 for a, b in zip(ws["N"][1:], ws["O"][1:]) if a.value or b.value)}
+    return {"righe": ws.max_row - 1, "email": piene("J"), "telefono o cellulare":
+            sum(1 for a, b in zip(ws["K"][1:], ws["L"][1:]) if a.value or b.value)}
 
 
 if __name__ == "__main__":
