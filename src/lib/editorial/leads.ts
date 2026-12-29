@@ -127,13 +127,7 @@ export async function submitBlogLead(
       to: input.email,
       replyTo: mailTo,
       subject: 'Bitora · Abbiamo ricevuto la tua richiesta',
-      html: renderCustomerReplyEmail({
-        nome: input.name,
-        email: input.email,
-        argomento: input.topic || input.cta,
-        messaggio,
-        siteUrl: 'https://bitora.it',
-      }),
+      html: renderCustomerReplyEmail({ nome: input.name, siteUrl: 'https://bitora.it' }),
       headers: { 'Idempotency-Key': `${idempotencyKey}-reply` },
     }),
   ]);

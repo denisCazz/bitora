@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSubmission, isPlausiblePhone } from './spamGuard';
+import {
+  blockedResponse,
+  checkSubmission,
+  greetingName,
+  isPlausiblePhone,
+  safeFigure,
+} from './spamGuard';
+import { renderCustomerReplyEmail } from '../emails/customerReply';
 
 let ipCounter = 0;
 const req = (headers: Record<string, string> = { origin: 'https://bitora.it' }) =>
@@ -111,4 +118,57 @@ test('limite per IP anche cambiando email', () => {
     results.push(r.ok);
   }
   assert.equal(results.filter(Boolean).length, 3);
+});
+
+test('blocca la campagna dei finti premi', async () => {
+  for (const text of [
+    'Your entry has been flagged for review',
+    'Your entry is now qualified for a grand prize',
+    'Congratulations, claim your cash prize',
+    'See telegra.ph/abc-12-29',
+  ]) {
+    const r = checkSubmission({
+      request: req(),
+      timestamp: ago(20_000),
+      name: 'lisa Adams',
+      texts: [text],
+    });
+    assert.equal(r.ok, false, text);
+    assert.equal(blockedResponse(r).status, 200);
+  }
+});
+
+test('link fuori da un messaggio in italiano: errore visibile, non scarto silenzioso', () => {
+  const send = (text: string) =>
+    checkSubmission({
+      request: req(),
+      timestamp: ago(20_000),
+      name: 'Patricia miller',
+      texts: [text, 'HSBC'],
+    });
+  for (const text of ['Please check https://share.google/abc123', 'open share.google/abc123 now']) {
+    const r = send(text);
+    assert.equal(r.reason, 'link-not-italian', text);
+    assert.equal(blockedResponse(r).status, 400);
+  }
+  for (const text of [
+    'Buongiorno, questo è il nostro negozio: https://share.google/abc123',
+    'Vorremmo rifare il sito www.esempio.it, attività a Torino',
+    'Hello, I need a website for my restaurant',
+  ]) {
+    assert.equal(send(text).ok, true, text);
+  }
+});
+
+test('le email automatiche non riportano testo scritto da chi compila', () => {
+  assert.equal(greetingName(" Nicolò D'Angelo "), "Nicolò D'Angelo");
+  for (const n of ['evil.com', 'Win 1000$ now', 'You have won a big prize', 'a'.repeat(60)]) {
+    assert.equal(greetingName(n), '', n);
+  }
+  assert.match(renderCustomerReplyEmail({ nome: 'Mario' }), /Ciao Mario, grazie/);
+  assert.match(renderCustomerReplyEmail({ nome: 'evil.com' }), /Ciao, grazie/);
+  assert.equal(safeFigure('1.200 €'), '1.200 €');
+  assert.equal(safeFigure('3,5 mesi'), '3,5 mesi');
+  assert.equal(safeFigure('vai su evil.com'), '—');
+  assert.equal(safeFigure('https://evil.example'), '—');
 });

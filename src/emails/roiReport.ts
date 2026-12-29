@@ -1,3 +1,5 @@
+import { greetingName } from '../lib/spamGuard';
+
 export interface RoiReportData {
   nome: string;
   email: string;
@@ -21,6 +23,7 @@ function esc(s: string): string {
 
 export function renderRoiReportEmail(data: RoiReportData): string {
   const siteUrl = data.siteUrl ?? 'https://bitora.it';
+  const nome = greetingName(data.nome);
 
   return `<!doctype html>
 <html lang="it">
@@ -42,7 +45,7 @@ export function renderRoiReportEmail(data: RoiReportData): string {
             </tr>
             <tr>
               <td style="padding:28px;color:#0F172A;">
-                <h2 style="margin:0 0 12px 0;font-size:18px;">Ciao ${esc(data.nome)}, ecco la tua stima ROI</h2>
+                <h2 style="margin:0 0 12px 0;font-size:18px;">Ciao${nome ? ` ${esc(nome)}` : ''}, ecco la tua stima ROI</h2>
                 <p style="margin:0 0 20px 0;font-size:14px;line-height:1.6;color:#334155;">
                   Risultati calcolati con il tool Bitora. Valori indicativi sui parametri inseriti.
                 </p>

@@ -3,7 +3,7 @@ import { Resend } from 'resend';
 import crypto from 'node:crypto';
 import { renderAdminEmail } from '../../emails/adminNotification';
 import { renderCustomerReplyEmail } from '../../emails/customerReply';
-import { checkSubmission, logBlocked } from '../../lib/spamGuard';
+import { blockedResponse, checkSubmission, logBlocked } from '../../lib/spamGuard';
 import { runLeadPipeline } from '../../lib/leadPipeline';
 import { isEmail, isPlausiblePhone, splitRecapito } from '../../lib/recapito';
 
@@ -126,19 +126,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       name: nome,
       email,
       phone: telefono,
-      texts: [messaggio, azienda, ruolo, esigenza, strumentiAttuali],
+      texts: [messaggio, azienda, ruolo, esigenza, strumentiAttuali, argomento, budget, tempi],
     });
     if (!guard.ok) {
       logBlocked('contact', guard, email || telefono);
-      return guard.rateLimited
-        ? new Response(
-            JSON.stringify({ ok: false, error: 'Troppi tentativi. Riprova più tardi.' }),
-            { status: 429, headers: { 'Content-Type': 'application/json' } }
-          )
-        : new Response(JSON.stringify({ ok: true }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
+      return blockedResponse(guard);
     }
     const ip = guard.ip;
 
@@ -189,13 +181,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       fbclid,
     });
 
-    const customerHtml = renderCustomerReplyEmail({
-      nome,
-      email,
-      argomento: argomentoClean,
-      messaggio,
-      siteUrl,
-    });
+    const customerHtml = renderCustomerReplyEmail({ nome, siteUrl });
 
     // DB + Telegram + AI Caller in parallelo alle email: il lead non si perde
     // anche se Resend fallisce.
