@@ -24,11 +24,20 @@ const SPAM_PATTERNS: RegExp[] = [
   /\bwollte\s+(ihren|deinen)\s+preis/i,
   /\bvoulais\s+conna[iî]tre\s+votre\s+prix/i,
   /\bqueria\s+saber\s+o\s+seu\s+pre[cç]o/i,
+  /\b(grand|cash)\s+(prize|reward)s?\b/i,
+  /\b(claim|redeem)\s+(your|the)\s+(\w+\s+)?(prize|reward|bonus|gift|winnings?)\b/i,
+  /\byour\s+(entry|e-?mail|registration)\s+(has|is|was)\b.{0,60}\b(flagged|qualified|selected|eligible|granted)\b/i,
+  /\b(telegra\.ph|graph\.org)\//i,
 ];
 
 const DEFAULT_BLOCKED_IP_PREFIXES = ['80.94.95.'];
 
 const URL_PATTERN = /(https?:\/\/|www\.)\S+/gi;
+/** Link con o senza schema: https://..., www..., dominio.tld/percorso */
+const LINK = /https?:\/\/|www\.|\b[a-z0-9-]+\.[a-z]{2,}\/\S/i;
+/** Parole che un messaggio scritto in italiano contiene quasi sempre. */
+const ITALIAN_WORDS =
+  /\b(il|gli|di|del|della|dei|delle|che|sono|siamo|ho|abbiamo|vorrei|vorremmo|cerco|chiede|serve|sito|nostro|nostra|mio|mia|azienda|negozio|attività|ciao|buongiorno|buonasera|salve|grazie|preventivo|questo|questa|anche|perché)(?![\p{L}])/giu;
 const NON_LATIN =
   /[\u0400-\u04FF\u0590-\u06FF\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
 
@@ -62,6 +71,8 @@ export type SpamCheckResult = {
   ip: string;
   reason?: string;
   rateLimited?: boolean;
+  /** Da mostrare a chi scrive: il caso è dubbio e una persona vera può correggere. */
+  userError?: string;
 };
 
 export function getClientIp(request: Request, clientAddress?: string): string {
@@ -116,7 +127,7 @@ function hitLimit(
 
 function contentReason(name: string, texts: string[]): string | null {
   if (name.length > 80) return 'name-too-long';
-  if (/https?:\/\/|www\./i.test(name)) return 'url-in-name';
+  if (LINK.test(name)) return 'url-in-name';
 
   const all = [name, ...texts].join('\n');
   if (NON_LATIN.test(all)) return 'non-latin-script';
@@ -130,9 +141,30 @@ function contentReason(name: string, texts: string[]): string | null {
   return null;
 }
 
+function looksItalian(text: string): boolean {
+  const found = text.match(ITALIAN_WORDS) || [];
+  return new Set(found.map(w => w.toLowerCase())).size >= 2;
+}
+
 /**
- * Bot submissions get `ok: false` without `rateLimited`: callers should answer 200 so the bot
- * cannot tell it was filtered. Rate-limited submissions should get a 429.
+ * Nome da usare nei saluti delle email automatiche. Quelle email partono verso
+ * un indirizzo scritto da chiunque: se il nome non sembra un nome torna vuoto.
+ */
+export function greetingName(name: string): string {
+  const clean = name.trim();
+  const plausible = /^[\p{L}\p{M}'’ .-]{2,40}$/u.test(clean) && !/\.\p{L}/u.test(clean);
+  return plausible && clean.split(/\s+/).length <= 4 ? clean : '';
+}
+
+/** Valore numerico del report ROI (es. "1.200 €", "3,5 mesi"), mai testo libero o link. */
+export function safeFigure(value: unknown): string {
+  const text = String(value ?? '').trim();
+  return text && text.length <= 24 && !/[/:@]|\.\p{L}/u.test(text) ? text : '—';
+}
+
+/**
+ * Bot submissions get `ok: false` without `rateLimited` or `userError`: `blockedResponse` answers
+ * 200 so the bot cannot tell it was filtered.
  */
 export function checkSubmission(input: SpamCheckInput): SpamCheckResult {
   const ip = getClientIp(input.request, input.clientAddress);
@@ -147,11 +179,19 @@ export function checkSubmission(input: SpamCheckInput): SpamCheckResult {
   if (elapsed < MIN_FILL_MS) return { ok: false, ip, reason: 'too-fast' };
   if (elapsed > MAX_FILL_MS) return { ok: false, ip, reason: 'stale-form' };
 
-  const reason = contentReason(
-    (input.name || '').trim(),
-    (input.texts || []).map(t => (t || '').trim()).filter(Boolean)
-  );
+  const texts = (input.texts || []).map(t => (t || '').trim()).filter(Boolean);
+  const reason = contentReason((input.name || '').trim(), texts);
   if (reason) return { ok: false, ip, reason };
+
+  const body = texts.join('\n');
+  if (LINK.test(body) && !looksItalian(body)) {
+    return {
+      ok: false,
+      ip,
+      reason: 'link-not-italian',
+      userError: 'Per evitare lo spam non accettiamo questo link: toglilo dal messaggio e riprova',
+    };
+  }
 
   const phone = (input.phone || '').trim();
   if (phone && !isPlausiblePhone(phone)) return { ok: false, ip, reason: 'bad-phone' };
@@ -179,4 +219,17 @@ export function logBlocked(source: string, result: SpamCheckResult, email?: stri
   console.warn(
     `[spam-guard] ${source} bloccato: ${result.reason} ip=${result.ip} email=${email || '-'}`
   );
+}
+
+/** Risposta unica per gli invii bloccati, uguale in tutti i form. */
+export function blockedResponse(result: SpamCheckResult): Response {
+  const [status, body] = result.rateLimited
+    ? [429, { ok: false, error: 'Troppi tentativi. Riprova più tardi.' }]
+    : result.userError
+      ? [400, { ok: false, error: result.userError }]
+      : [200, { ok: true }];
+  return new Response(JSON.stringify(body), {
+    status: status as number,
+    headers: { 'Content-Type': 'application/json' },
+  });
 }

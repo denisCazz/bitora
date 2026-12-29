@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { submitBlogLead } from '../../../lib/editorial/leads';
-import { checkSubmission, logBlocked } from '../../../lib/spamGuard';
+import { blockedResponse, checkSubmission, logBlocked } from '../../../lib/spamGuard';
 
 export const prerender = false;
 
@@ -28,13 +28,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     name,
     email,
     phone: pick('phone') || pick('telefono'),
-    texts: [message, company],
+    texts: [message, company, pick('topic'), pick('cta'), pick('magnet'), pick('answers')],
   });
   if (!guard.ok) {
     logBlocked('blog-lead', guard, email);
-    return guard.rateLimited
-      ? json({ ok: false, error: 'Troppi tentativi. Riprova più tardi.' }, 429)
-      : json({ ok: true }, 200);
+    return blockedResponse(guard);
   }
 
   let answers: unknown;

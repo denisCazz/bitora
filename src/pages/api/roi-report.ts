@@ -3,7 +3,7 @@ import { Resend } from 'resend';
 import crypto from 'node:crypto';
 import { renderRoiReportEmail } from '../../emails/roiReport';
 import { renderAdminEmail } from '../../emails/adminNotification';
-import { checkSubmission, logBlocked } from '../../lib/spamGuard';
+import { blockedResponse, checkSubmission, logBlocked, safeFigure } from '../../lib/spamGuard';
 
 export const prerender = false;
 
@@ -62,28 +62,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     });
     if (!guard.ok) {
       logBlocked('roi-report', guard, email);
-      return guard.rateLimited
-        ? new Response(
-            JSON.stringify({ ok: false, error: 'Troppi tentativi. Riprova più tardi.' }),
-            {
-              status: 429,
-              headers: { 'Content-Type': 'application/json' },
-            }
-          )
-        : new Response(JSON.stringify({ ok: true }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          });
+      return blockedResponse(guard);
     }
     const ip = guard.ip;
 
     const report = {
-      savedHours: String(body.savedHours ?? '—'),
-      grossSaving: String(body.grossSaving ?? '—'),
-      netMonthly: String(body.netMonthly ?? '—'),
-      netYearly: String(body.netYearly ?? '—'),
-      roiMonthly: String(body.roiMonthly ?? '—'),
-      payback: String(body.payback ?? '—'),
+      savedHours: safeFigure(body.savedHours),
+      grossSaving: safeFigure(body.grossSaving),
+      netMonthly: safeFigure(body.netMonthly),
+      netYearly: safeFigure(body.netYearly),
+      roiMonthly: safeFigure(body.roiMonthly),
+      payback: safeFigure(body.payback),
     };
 
     const resend = new Resend(apiKey);

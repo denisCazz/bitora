@@ -1,8 +1,11 @@
+import { greetingName } from '../lib/spamGuard';
+
+/**
+ * L'indirizzo lo scrive chi compila il form, che può metterci quello di un altro:
+ * qui non va mai riportato il testo della richiesta, o il sito spedisce spam per conto terzi.
+ */
 export interface CustomerReplyData {
   nome: string;
-  email: string;
-  argomento?: string;
-  messaggio: string;
   siteUrl?: string;
 }
 
@@ -17,7 +20,7 @@ function esc(s: string): string {
 
 export function renderCustomerReplyEmail(data: CustomerReplyData): string {
   const siteUrl = data.siteUrl ?? 'https://bitora.it';
-  const argomento = (data.argomento ?? '').trim();
+  const nome = greetingName(data.nome);
   const preheader = 'Abbiamo ricevuto la tua richiesta. Risposta entro 24 ore.';
 
   return `<!doctype html>
@@ -42,23 +45,10 @@ export function renderCustomerReplyEmail(data: CustomerReplyData): string {
             </tr>
             <tr>
               <td style="padding:28px;color:#0F172A;">
-                <h2 style="margin:0 0 10px 0;font-size:18px;line-height:1.35;">Ciao ${esc(data.nome)}, grazie.</h2>
+                <h2 style="margin:0 0 10px 0;font-size:18px;line-height:1.35;">Ciao${nome ? ` ${esc(nome)}` : ''}, grazie.</h2>
                 <p style="margin:0 0 16px 0;font-size:14px;line-height:1.6;color:#334155;">
                   Il tuo messaggio è arrivato correttamente. Ti rispondiamo <strong>entro 24 ore</strong> con una proposta chiara e modulare.
                 </p>
-
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:16px 16px 14px 16px;">
-                  <tr>
-                    <td style="color:#64748B;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;padding-bottom:8px;">
-                      Riepilogo richiesta${argomento ? ` · ${esc(argomento)}` : ''}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="font-size:14px;line-height:1.6;color:#0F172A;">
-                      ${esc(data.messaggio).replace(/\\n/g, '<br/>')}
-                    </td>
-                  </tr>
-                </table>
 
                 <div style="margin-top:18px;">
                   <a href="https://wa.me/393514979670?text=Ciao%2C%20ho%20appena%20inviato%20una%20richiesta%20dal%20sito%20bitora.it" style="display:inline-block;background:#0369A1;color:#ffffff;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 18px;font-size:13px;">
