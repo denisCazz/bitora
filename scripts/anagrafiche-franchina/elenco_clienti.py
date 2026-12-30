@@ -6,6 +6,8 @@ Uso:
       normalizza le righe e prende e-mail/telefoni già noti (stessa P.IVA) dalle anagrafiche indicate
   elenco_clienti.py excel <base.json> <uscita.xlsx> [risultati.json ...]
       aggiunge i contatti trovati (chiave P.IVA o CF) e scrive l'Excel con il solo foglio Clienti
+  elenco_clienti.py filtra <base.json> <base_filtrata.json> <esclusi.xlsx> [nome dir_dati proposte.json ...]
+      toglie i clienti già presenti come Clienti nelle anagrafiche ERP (stessa P.IVA)
 """
 import json
 import re
@@ -128,6 +130,50 @@ def excel(base_json, out, risultati):
             sum(1 for a, b in zip(ws["K"][1:], ws["L"][1:]) if a.value or b.value)}
 
 
+def filtra_esistenti(base_json, out_json, out_esclusi_xlsx, anagrafiche):
+    """Toglie dalla base i clienti già presenti come Clienti nelle anagrafiche ERP (stessa P.IVA).
+    Chi è presente solo come fornitore resta, ma viene segnalato."""
+    from export_xlsx import carica_griglia, testo
+    dove = {}
+    for nome, dati, prop in zip(anagrafiche[::3], anagrafiche[1::3], anagrafiche[2::3]):
+        d = json.load(open(prop))
+        for foglio, fname in (("Cli", "cli"), ("For", "for")):
+            for n, r in carica_griglia(dati, fname, foglio, d).items():
+                piva = (testo(r[12]) or "").lstrip("'")
+                if n > 1 and piva:
+                    dove.setdefault(piva, set()).add((nome, foglio, testo(r[1])))
+    righe = json.load(open(base_json))
+    tenute, esclusi, solo_for = [], [], []
+    for r in righe:
+        trov = dove.get(r["piva"], set())
+        if any(f == "Cli" for _, f, _ in trov):
+            esclusi.append((r, trov))
+        else:
+            if trov:
+                solo_for.append((r, trov))
+            tenute.append(r)
+    json.dump(tenute, open(out_json, "w"), ensure_ascii=False, indent=1)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Già in ERP"
+    ws.append(["Partita IVA", "Rag. sociale (ElencoClienti)", "Cod. orig.", "Presente in ERP come", "Esito"])
+    for r, trov in esclusi + solo_for:
+        dettaglio = "; ".join(f"{n} {'cliente' if f == 'Cli' else 'fornitore'} {c}" for n, f, c in sorted(trov))
+        esito = "tolto dal file di inserimento" if any(f == "Cli" for _, f, _ in trov) else "lasciato: in ERP solo come fornitore"
+        ws.append([r["piva"], r["rs"], r["cod"], dettaglio, esito])
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    for i, w in enumerate([13, 45, 10, 60, 38], 1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    wb.save(out_esclusi_xlsx)
+    return {"in": len(righe), "tenute": len(tenute), "tolte": len(esclusi), "solo fornitori": len(solo_for)}
+
+
 if __name__ == "__main__":
     cmd, *a = sys.argv[1:]
-    print(base(a[0], a[1], a[2:]) if cmd == "base" else excel(a[0], a[1], a[2:]))
+    if cmd == "base":
+        print(base(a[0], a[1], a[2:]))
+    elif cmd == "filtra":
+        print(filtra_esistenti(a[0], a[1], a[2], a[3:]))
+    else:
+        print(excel(a[0], a[1], a[2:]))
